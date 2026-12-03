@@ -92,10 +92,10 @@ Photo reference for `public/assets/photos/` (no generative AI images; local crop
 - `library-reading-area-*`: [Modern library reading area](https://unsplash.com/photos/books-on-shelves-in-a-modern-library-reading-area-kmVR1xWdSxs) — Leo Okuyama (Unsplash License).
 - `about-book-stack.webp`: [Pile of books](https://unsplash.com/photos/pile-of-assorted-title-books-xY55bL5mZAM) — Daria Nepriakhina (Unsplash License).
 - `about-open-books.webp`: [Open books](https://unsplash.com/photos/open-book-lot-Oaqk7qqNh_c) — Patrick Tomasso (Unsplash License).
-- `service-ask-librarian.jpg`: [The Portico Library Reading Room](https://commons.wikimedia.org/wiki/File:The_Portico_Library_Reading_Room.jpg) — Wikimedia Commons (CC0 1.0).
-- `service-feedback.jpg`: [The John Rylands Library Reading Room Enclosure](https://commons.wikimedia.org/wiki/File:The_John_Rylands_Library_Reading_Room_Enclosure.jpg) — Wikimedia Commons (CC0 1.0).
-- `service-courses.jpg`: [Big globe, Nottebohm Library](https://commons.wikimedia.org/wiki/File:Big_globe_notenbohm_library.jpg) — Hendrik Conscience Heritage Library via Wikimedia Commons (CC BY-SA 4.0).
-- `service-tools.jpg`: [Planispheric Astrolabe](https://commons.wikimedia.org/wiki/File:Planispheric_Astrolabe_MET_DP170383.jpg) — The Metropolitan Museum of Art Open Access (CC0 1.0).
-- `service-staff.jpg`: [Stockholm Public Library stacks](https://commons.wikimedia.org/wiki/File:Stockholm_Public_Library_stacks.jpg) — Wikimedia Commons (CC0 1.0).
-- `announcement-reading.jpg`: [LOC Main Reading Room](https://commons.wikimedia.org/wiki/File:LOC_Main_Reading_Room_Highsmith.jpg) — Library of Congress / Carol M. Highsmith Archive (Public Domain).
-- `announcement-learning.jpg`: [Reading room of Central library, IITD](https://commons.wikimedia.org/wiki/File:Reading_room_of_Central_library_iitd.jpg) — Wikimedia Commons (CC0 1.0).
+- `service-ask-librarian.webp`: [The Portico Library Reading Room](https://commons.wikimedia.org/wiki/File:The_Portico_Library_Reading_Room.jpg) — Wikimedia Commons (CC0 1.0).
+- `service-feedback.webp`: [The John Rylands Library Reading Room Enclosure](https://commons.wikimedia.org/wiki/File:The_John_Rylands_Library_Reading_Room_Enclosure.jpg) — Wikimedia Commons (CC0 1.0).
+- `service-courses.webp`: [Big globe, Nottebohm Library](https://commons.wikimedia.org/wiki/File:Big_globe_notenbohm_library.jpg) — Hendrik Conscience Heritage Library via Wikimedia Commons (CC BY-SA 4.0).
+- `service-tools.webp`: [Planispheric Astrolabe](https://commons.wikimedia.org/wiki/File:Planispheric_Astrolabe_MET_DP170383.jpg) — The Metropolitan Museum of Art Open Access (CC0 1.0).
+- `service-staff.webp`: [Stockholm Public Library stacks](https://commons.wikimedia.org/wiki/File:Stockholm_Public_Library_stacks.jpg) — Wikimedia Commons (CC0 1.0).
+- `announcement-reading.webp`: [LOC Main Reading Room](https://commons.wikimedia.org/wiki/File:LOC_Main_Reading_Room_Highsmith.jpg) — Library of Congress / Carol M. Highsmith Archive (Public Domain).
+- `announcement-learning.webp`: [Reading room of Central library, IITD](https://commons.wikimedia.org/wiki/File:Reading_room_of_Central_library_iitd.jpg) — Wikimedia Commons (CC0 1.0).

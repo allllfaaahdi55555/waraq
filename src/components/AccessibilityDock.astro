@@ -90,5 +90,9 @@ const speeds = ['0.75', '1', '1.25', '1.5', '1.75'];
 <script>
   import { mountAccessibilityDock } from '../lib/accessibility-dock';
   const dock = document.querySelector<HTMLElement>('[data-accessibility-dock]');
-  if (dock) mountAccessibilityDock(dock);
+  if (dock) {
+    const start = () => mountAccessibilityDock(dock);
+    if ('requestIdleCallback' in window) window.requestIdleCallback(start, { timeout: 1200 });
+    else window.setTimeout(start, 80);
+  }
 </script>

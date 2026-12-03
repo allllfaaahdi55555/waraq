@@ -26,8 +26,7 @@ const { covers, locale } = Astro.props;
     const covers: HeroCoverItem[] = JSON.parse(host.dataset.covers!);
     const locale = host.dataset.locale === 'ar' ? 'ar' : 'en';
     const start = () => { void mountHeroGallery(host, covers, locale); };
-    if ('requestIdleCallback' in window) window.requestIdleCallback(start, { timeout: 900 });
-    else window.setTimeout(start, 40);
+    requestAnimationFrame(start);
   }
 </script>
 <style>

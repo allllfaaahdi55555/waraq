@@ -30,14 +30,35 @@ const logo = source.replace(/^<\?xml[^>]*\?>\s*/, '');
     }
     // Runs before the page content is parsed; no hide/show flash or scroll lock.
     const listeners = new AbortController();
-    const dismiss = () => {
+    let dismissed = false;
+    let quickTimer = 0;
+
+    const dismissNow = () => {
+      if (dismissed) return;
+      dismissed = true;
       splash.remove();
       listeners.abort();
       clearTimeout(timer);
+      clearTimeout(quickTimer);
     };
-    const timer = setTimeout(dismiss, 500);
-    for (const event of ['pointerdown', 'keydown', 'wheel', 'focusin', 'pagehide']) {
-      window.addEventListener(event, dismiss, { once: true, passive: true, signal: listeners.signal });
+
+    const dismissQuick = () => {
+      if (dismissed || splash.classList.contains('is-dismissing')) return;
+      splash.classList.add('is-dismissing');
+      quickTimer = setTimeout(dismissNow, 160);
+    };
+
+    const timer = setTimeout(dismissNow, 1750);
+    splash.addEventListener(
+      'animationend',
+      (event) => {
+        if (event.target === splash) dismissNow();
+      },
+      { signal: listeners.signal },
+    );
+    window.addEventListener('pagehide', dismissNow, { once: true, passive: true, signal: listeners.signal });
+    for (const event of ['pointerdown', 'keydown', 'wheel', 'focusin']) {
+      window.addEventListener(event, dismissQuick, { once: true, passive: true, signal: listeners.signal });
     }
     splash.hidden = false;
   })();
@@ -47,16 +68,25 @@ const logo = source.replace(/^<\?xml[^>]*\?>\s*/, '');
   .splash {
     position: fixed;
     inset: 0;
-    z-index: 10;
+    z-index: 80;
     display: grid;
     place-items: center;
     background: var(--surface);
     color: var(--ink);
     pointer-events: none;
-    animation: splash-exit 100ms ease-out 400ms both;
+    will-change: opacity;
+    animation: splash-exit 420ms cubic-bezier(0.4, 0, 0.2, 1) 1180ms both;
+  }
+  .splash.is-dismissing {
+    animation: splash-exit 140ms ease-out 0ms both;
   }
   .splash[hidden] { display: none; }
-  .identity { text-align: center; padding: 1rem; }
+  .identity {
+    text-align: center;
+    padding: 1rem;
+    will-change: transform, opacity;
+    animation: identity-exit 420ms cubic-bezier(0.4, 0, 0.2, 1) 1180ms both;
+  }
   .identity :global(svg) {
     display: block;
     inline-size: min(13rem, 40svh, 55vw);
@@ -71,54 +101,57 @@ const logo = source.replace(/^<\?xml[^>]*\?>\s*/, '');
     font-size: 1.125rem;
     font-weight: 500;
     letter-spacing: 0.23em;
-    animation: caption-appear 90ms ease-out 238ms both;
+    will-change: transform, opacity;
+    animation: caption-appear 340ms cubic-bezier(0.22, 1, 0.36, 1) 500ms both;
   }
   .identity-subtitle {
     margin-block-start: 0.4rem;
     color: var(--ink-muted);
     font-size: 0.75rem;
     letter-spacing: 0.06em;
-    animation: caption-appear 90ms ease-out 275ms both;
+    will-change: transform, opacity;
+    animation: caption-appear 340ms cubic-bezier(0.22, 1, 0.36, 1) 580ms both;
   }
   .identity :global(path) {
     transform-box: fill-box;
     transform-origin: 50% 100%;
+    will-change: transform, opacity;
   }
-  .identity :global(#qaf-outline) { animation: ink-rise 180ms cubic-bezier(.22,.78,.22,1) 13ms both; }
-  .identity :global(#qaf-inner-bowl) { animation: ink-rise 138ms cubic-bezier(.2,.78,.22,1) 60ms both; }
-  .identity :global(#waw-bowl-and-tail) { animation: waw-sweep 193ms cubic-bezier(.18,.84,.2,1) 65ms both; }
-  .identity :global(#middle-page) { animation: page-rise 165ms cubic-bezier(.23,.81,.22,1) 83ms both; }
-  .identity :global(#upper-page-and-spine) { animation: page-rise 163ms cubic-bezier(.23,.81,.22,1) 118ms both; }
-  .identity :global(#qaf-dot-right) { animation: dot-settle 98ms cubic-bezier(.23,1,.36,1) 203ms both; }
-  .identity :global(#qaf-dot-left) { animation: dot-settle 98ms cubic-bezier(.23,1,.36,1) 228ms both; }
+  .identity :global(#qaf-outline) { animation: ink-rise 420ms cubic-bezier(0.22, 1, 0.36, 1) 40ms both; }
+  .identity :global(#qaf-inner-bowl) { animation: ink-rise 380ms cubic-bezier(0.22, 1, 0.36, 1) 110ms both; }
+  .identity :global(#waw-bowl-and-tail) { animation: waw-sweep 420ms cubic-bezier(0.22, 1, 0.36, 1) 140ms both; }
+  .identity :global(#middle-page) { animation: page-rise 400ms cubic-bezier(0.22, 1, 0.36, 1) 210ms both; }
+  .identity :global(#upper-page-and-spine) { animation: page-rise 400ms cubic-bezier(0.22, 1, 0.36, 1) 280ms both; }
+  .identity :global(#qaf-dot-right) { animation: dot-settle 280ms cubic-bezier(0.22, 1, 0.36, 1) 400ms both; }
+  .identity :global(#qaf-dot-left) { animation: dot-settle 280ms cubic-bezier(0.22, 1, 0.36, 1) 460ms both; }
 
   @keyframes ink-rise {
-    from { opacity: 0; clip-path: inset(0 0 99% 0); transform: translateY(10px); }
-    24% { opacity: 1; }
-    to { opacity: 1; clip-path: inset(0); transform: translateY(0); }
+    from { opacity: 0; transform: translate3d(0, 12px, 0) scaleY(0.92); }
+    to { opacity: 1; transform: translate3d(0, 0, 0) scaleY(1); }
   }
   @keyframes page-rise {
-    from { opacity: 0; clip-path: inset(0 0 100% 0); transform: translateY(13px); }
-    18% { opacity: 1; }
-    to { opacity: 1; clip-path: inset(0); transform: translateY(0); }
+    from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.96); }
+    to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
   }
   @keyframes waw-sweep {
-    from { opacity: 0; clip-path: inset(0 0 0 96%); transform: translate(-10px, 5px); }
-    30% { opacity: 1; }
-    to { opacity: 1; clip-path: inset(0); transform: translate(0); }
+    from { opacity: 0; transform: translate3d(-12px, 6px, 0) scale(0.94); }
+    to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
   }
   @keyframes dot-settle {
-    from { opacity: 0; transform: translate(10px, -14px) scale(.79); }
-    60% { opacity: 1; }
-    to { opacity: 1; transform: translate(0) scale(1); }
+    from { opacity: 0; transform: translate3d(0, -14px, 0) scale(0.75); }
+    to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
   }
   @keyframes caption-appear {
-    from { opacity: 0; transform: translateY(8px); }
-    to { opacity: 1; transform: translateY(0); }
+    from { opacity: 0; transform: translate3d(0, 10px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+  @keyframes identity-exit {
+    from { opacity: 1; transform: scale(1); }
+    to { opacity: 0; transform: scale(1.015); }
   }
   @keyframes splash-exit {
     from { opacity: 1; }
-    to { opacity: 0; visibility: hidden; }
+    to { opacity: 0; }
   }
   :global(html:lang(ar)) .identity-name { padding-inline-start: 0; }
   :global(html:lang(ar)) .identity-subtitle { letter-spacing: 0; }

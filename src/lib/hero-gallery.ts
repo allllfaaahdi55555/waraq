@@ -41,7 +41,7 @@ const EBRU_FRAGMENT = /* glsl */ `
     float v = 0.0;
     float a = 0.5;
     mat2 m = mat2(0.8, -0.6, 0.6, 0.8);
-    for (int i = 0; i < 5; i++) {
+    for (int i = 0; i < 4; i++) {
       v += a * noise(p);
       p = m * p * 2.04;
       a *= 0.5;
@@ -61,9 +61,9 @@ const EBRU_FRAGMENT = /* glsl */ `
     );
     float f = fbm(p + 2.4 * r);
 
-    float fDx = fbm(p + vec2(0.014, 0.0) + 2.4 * r) - f;
-    float fDy = fbm(p + vec2(0.0, 0.014) + 2.4 * r) - f;
-    vec3 normal = normalize(vec3(-fDx * 12.0, -fDy * 12.0, 1.0));
+    float fDx = dFdx(f);
+    float fDy = dFdy(f);
+    vec3 normal = normalize(vec3(-fDx * 28.0, -fDy * 28.0, 1.0));
     vec3 lightDir = normalize(vec3(0.45, 0.55, 0.7));
     float spec = pow(max(dot(normal, lightDir), 0.0), 14.0);
 
@@ -191,7 +191,7 @@ export async function mountHeroGallery(
     return () => {};
   }
 
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
   renderer.outputColorSpace = three.SRGBColorSpace;
   stage.replaceChildren(renderer.domElement);
 

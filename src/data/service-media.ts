@@ -24,9 +24,9 @@ const base = import.meta.env.BASE_URL;
 
 export const serviceMedia: Record<ServiceMediaKey, ServiceMediaItem> = {
   'ask-a-librarian': {
-    src: `${base}assets/photos/service-ask-librarian.jpg`,
-    width: 1920,
-    height: 2881,
+    src: `${base}assets/photos/service-ask-librarian.webp`,
+    width: 800,
+    height: 1200,
     alt: {
       en: 'Sunlit reading room interior at The Portico Library with tiered bookshelves and study tables.',
       ar: 'قاعة مطالعة مضاءة بنور النهار في مكتبة بورتيكو تضم رفوف كتب وطاولات دراسة.',
@@ -43,9 +43,9 @@ export const serviceMedia: Record<ServiceMediaKey, ServiceMediaItem> = {
     sourceUrl: 'https://commons.wikimedia.org/wiki/File:The_Portico_Library_Reading_Room.jpg',
   },
   feedback: {
-    src: `${base}assets/photos/service-feedback.jpg`,
-    width: 1920,
-    height: 1280,
+    src: `${base}assets/photos/service-feedback.webp`,
+    width: 1200,
+    height: 800,
     alt: {
       en: 'Gothic vaulted reading room enclosure with wooden desks and warm lamps at The John Rylands Library.',
       ar: 'مقصورة قراءة مقبّبة بطاولات خشبية ومصابيح دافئة في مكتبة جون رايلاندز.',
@@ -62,9 +62,9 @@ export const serviceMedia: Record<ServiceMediaKey, ServiceMediaItem> = {
     sourceUrl: 'https://commons.wikimedia.org/wiki/File:The_John_Rylands_Library_Reading_Room_Enclosure.jpg',
   },
   courses: {
-    src: `${base}assets/photos/service-courses.jpg`,
-    width: 1920,
-    height: 1280,
+    src: `${base}assets/photos/service-courses.webp`,
+    width: 1200,
+    height: 800,
     alt: {
       en: 'Historic terrestrial globe standing beside wooden library galleries in the Nottebohm Room, Antwerp.',
       ar: 'كرة أرضية تاريخية في قاعة نوتيبوم بمكتبة التراث في أنتويرب محاطة برفوف الكتب الخشبية.',
@@ -81,9 +81,9 @@ export const serviceMedia: Record<ServiceMediaKey, ServiceMediaItem> = {
     sourceUrl: 'https://commons.wikimedia.org/wiki/File:Big_globe_notenbohm_library.jpg',
   },
   tools: {
-    src: `${base}assets/photos/service-tools.jpg`,
-    width: 1920,
-    height: 2564,
+    src: `${base}assets/photos/service-tools.webp`,
+    width: 899,
+    height: 1200,
     alt: {
       en: 'Engraved brass planispheric astrolabe crafted by Muhammad Zaman al-Munajjim al-Asturlabi, 1654–55.',
       ar: 'أسطرلاب نحاسي منقوش صنعه محمد زمان المنجم الأسطرلابي سنة ١٠٦٥هـ / ١٦٥٤–١٦٥٥م.',
@@ -100,9 +100,9 @@ export const serviceMedia: Record<ServiceMediaKey, ServiceMediaItem> = {
     sourceUrl: 'https://commons.wikimedia.org/wiki/File:Planispheric_Astrolabe_MET_DP170383.jpg',
   },
   staff: {
-    src: `${base}assets/photos/service-staff.jpg`,
-    width: 1920,
-    height: 2560,
+    src: `${base}assets/photos/service-staff.webp`,
+    width: 900,
+    height: 1200,
     alt: {
       en: 'Curved multi-tier bookshelves inside the Stockholm Public Library rotunda.',
       ar: 'رفوف الكتب الدائرية متعددة الطوابق في القاعة المستديرة لمكتبة ستوكهولم العامة.',
@@ -119,9 +119,9 @@ export const serviceMedia: Record<ServiceMediaKey, ServiceMediaItem> = {
     sourceUrl: 'https://commons.wikimedia.org/wiki/File:Stockholm_Public_Library_stacks.jpg',
   },
   'announcement-reading': {
-    src: `${base}assets/photos/announcement-reading.jpg`,
-    width: 1920,
-    height: 1281,
+    src: `${base}assets/photos/announcement-reading.webp`,
+    width: 1200,
+    height: 801,
     alt: {
       en: 'Main Reading Room of the Library of Congress with arched windows and concentric reader desks.',
       ar: 'قاعة المطالعة الرئيسية في مكتبة الكونغرس بنوافذها المقوّسة ومكاتب القرّاء الدائرية.',
@@ -138,9 +138,9 @@ export const serviceMedia: Record<ServiceMediaKey, ServiceMediaItem> = {
     sourceUrl: 'https://commons.wikimedia.org/wiki/File:LOC_Main_Reading_Room_Highsmith.jpg',
   },
   'announcement-learning': {
-    src: `${base}assets/photos/announcement-learning.jpg`,
-    width: 1920,
-    height: 1337,
+    src: `${base}assets/photos/announcement-learning.webp`,
+    width: 1200,
+    height: 836,
     alt: {
       en: 'Bright contemporary reading room with rows of study tables and bookshelves.',
       ar: 'قاعة مطالعة حديثة مضيئة بصفوف من طاولات الدراسة ورفوف الكتب.',

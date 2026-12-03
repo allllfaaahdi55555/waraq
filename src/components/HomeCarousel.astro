@@ -81,6 +81,7 @@ const labelNext = locale === 'ar' ? 'الإعلان التالي' : 'Next announ
                 height={media.height}
                 alt={media.alt[locale]}
                 loading={i === 0 ? 'eager' : 'lazy'}
+                fetchpriority={i === 0 ? 'high' : undefined}
                 decoding="async"
               />
             </figure>

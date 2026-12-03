@@ -373,6 +373,7 @@ html:lang(ar) .catalogue-controls :is(input, select, .button) { line-height: 1.5
 /* Shelf Grid View (Default) */
 .catalogue-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); margin-block-start: var(--space-3); }
 .catalogue-card { display: flex; flex-direction: column; gap: 0.75rem; min-inline-size: 0; padding: 0; border-block-end: 1px solid var(--line); padding-block-end: var(--space-2); transition: background-color var(--motion) ease-out; }
+.catalogue-grid:not([data-view='list']) .catalogue-card { content-visibility: auto; contain-intrinsic-size: auto 24rem; }
 .catalogue-cover-link { display: block; text-decoration: none; color: inherit; }
 .catalogue-card .resource-cover { inline-size: 100%; border-block-end: 2px solid var(--line); }
 .catalogue-grid:not([data-view='list']) .catalogue-card .resource-cover { transition: transform var(--motion) ease-out, box-shadow var(--motion) ease-out; }
@@ -384,7 +385,7 @@ html:lang(ar) .catalogue-controls :is(input, select, .button) { line-height: 1.5
 
 /* Compact List View */
 .catalogue-grid[data-view='list'] { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--space-3); margin-block-start: var(--space-1); }
-.catalogue-grid[data-view='list'] .catalogue-card { display: grid; grid-template-columns: 4.75rem minmax(0, 1fr); align-items: start; gap: var(--space-2); padding: var(--space-2) var(--space-1); }
+.catalogue-grid[data-view='list'] .catalogue-card { display: grid; grid-template-columns: 4.75rem minmax(0, 1fr); align-items: start; gap: var(--space-2); padding: var(--space-2) var(--space-1); content-visibility: auto; contain-intrinsic-size: auto 7.5rem; }
 .catalogue-grid[data-view='list'] .catalogue-card .resource-cover { border-block-end: 0; }
 .catalogue-grid[data-view='list'] .catalogue-card:is(:hover, :focus-within) { background: var(--surface-soft); }
 

@@ -1,0 +1,80 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ReadingTools from '../components/ReadingTools.astro';
+import { ChevronLeft } from '@lucide/astro';
+import { localeFromPath, localeBase, useTranslations } from '../i18n/ui';
+import { infoCopy, type InfoPageName } from '../i18n/pages';
+import { serviceCopy } from '../i18n/services';
+interface Props { page: InfoPageName; }
+const { page } = Astro.props;
+const locale = localeFromPath(Astro.url.pathname);
+const t = useTranslations(locale);
+const copy = infoCopy(page, locale);
+const aboutPhotos: Partial<Record<string, string>> = {
+  'mission-title': 'about-book-stack.webp',
+  'scope-title': 'about-open-books.webp',
+};
+const photoBase = `${import.meta.env.BASE_URL}assets/photos/`;
+---
+<Layout title={copy.title} description={copy.description}>
+  <div class="container about-page" data-reading-page>
+    <a class="text-link back-link" href={localeBase(locale)}><ChevronLeft class="direction-arrow" aria-hidden="true" /> {t('backHome')}</a>
+    <header class:list={[page === 'about' ? 'about-intro' : 'page-intro policies-intro']}>
+      <h1 data-speak>{copy.heading}</h1>
+      <ReadingTools />
+      <p class="lead" data-speak>{copy.lead}</p>
+    </header>
+    {page === 'policies' && <nav class="policy-contents" aria-label={t('policySections')}>
+      {copy.sections.map((section) => <a href={`#${section.id}`}>{section.title}</a>)}
+    </nav>}
+    <div class:list={['about-content', { 'about-sections': page === 'about' }]}>
+      {copy.sections.map((section) => {
+        const photo = page === 'about' ? aboutPhotos[section.id] : undefined;
+        return <section class:list={[{ 'about-photo-section': photo }]} aria-labelledby={section.id}>
+          {photo && <img class="about-section-photo" src={`${photoBase}${photo}`} width="880" height="400" loading="lazy" decoding="async" alt="" />}
+          <h2 id={section.id} data-speak>{section.title}</h2>
+          <div>
+            {section.paragraphs.map((paragraph) => <p data-speak set:html={paragraph} />)}
+            {section.id === 'report' && <div class="contact-services">
+              {(['feedback', 'ask-a-librarian'] as const).map((service) => (
+                <a class="button" href={`${localeBase(locale)}${service}/`}>{serviceCopy(locale)[service]}</a>
+              ))}
+            </div>}
+          </div>
+        </section>;
+      })}
+    </div>
+  </div>
+</Layout>
+<style>
+  .contact-services { display: flex; flex-wrap: wrap; gap: var(--space-1); margin-block-start: var(--space-2); }
+  .policies-intro { padding-block: var(--space-4) var(--space-2); }
+  .policy-contents {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 3;
+    flex-wrap: wrap;
+    gap: 0 var(--space-4);
+    padding-block: 0.5rem;
+    margin-block-end: var(--space-3);
+    background: color-mix(in srgb, var(--surface) 94%, transparent);
+    border-block-end: 1px solid var(--line);
+  }
+  @media (max-width: 36rem) { .policy-contents { position: static; } }
+  .about-sections { display: grid; gap: var(--space-2); }
+  .about-sections section { gap: var(--space-4); border: 0; padding: var(--space-4); }
+  .about-photo-section { position: relative; isolation: isolate; background: var(--surface-paper); }
+  .about-section-photo, .about-photo-section::before { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; }
+  .about-section-photo { z-index: -2; object-fit: cover; }
+  .about-photo-section::before {
+    content: '';
+    z-index: -1;
+    background: linear-gradient(var(--photo-direction, to right), color-mix(in srgb, var(--surface-paper) var(--photo-edge-opacity, 74%), transparent), color-mix(in srgb, var(--surface-paper) 92%, transparent) 52%);
+  }
+  :global(html[dir='rtl']) .about-photo-section { --photo-direction: to left; }
+  @media (max-width: 36rem) {
+    .about-sections section { gap: var(--space-2); padding: var(--space-3) var(--space-2); }
+    .about-photo-section { --photo-edge-opacity: 82%; }
+    .about-photo-section, :global(html[dir='rtl']) .about-photo-section { --photo-direction: to bottom; }
+  }
+</style>

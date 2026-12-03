@@ -1,0 +1,55 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Home from '../../views/Home.astro';
+import LegacyLearningPaths from '../../views/LegacyLearningPaths.astro';
+import Staff from '../../views/Staff.astro';
+import StaffSignIn from '../../views/StaffSignIn.astro';
+import Catalogue from '../../views/Catalogue.astro';
+import InfoPage from '../../views/InfoPage.astro';
+import Resource from '../../views/Resource.astro';
+import NewResource from '../../views/NewResource.astro';
+import Reader from '../../views/Reader.astro';
+import LibraryService from '../../views/LibraryService.astro';
+import Tools from '../../views/Tools.astro';
+import Courses from '../../views/Courses.astro';
+import MyLibrary from '../../views/MyLibrary.astro';
+import Announcements from '../../views/Announcements.astro';
+import { announcementPaths, type AnnouncementPage } from '../../lib/published-announcements';
+import type { Service } from '../../i18n/services';
+import type { ResourceDiscovery } from '../../lib/related-resources';
+import type { ReadingEdition } from '../../data/reading-editions';
+import { resourcePaths, readingPaths } from '../../lib/resource-routes';
+export async function getStaticPaths() {
+  return [
+    ...(['home', 'about', 'policies', 'catalogue', 'learning-paths', 'staff', 'tools', 'courses', 'my-library', 'feedback', 'ask-a-librarian'] as const).map((view) => ({ params: { page: view === 'home' ? undefined : view }, props: { view } })),
+    { params: { page: 'staff/sign-in' }, props: { view: 'staff-sign-in' } },
+    ...announcementPaths().map(({ path, props }) => ({ params: { page: path ? `announcements/${path}` : 'announcements' }, props: { view: 'announcements', announcements: props } })),
+    { params: { page: 'resources/record' }, props: { view: 'new-resource' } },
+    ...(await resourcePaths()).map(({ params, props }) => ({ params: { page: `resources/${params.id}` }, props: { view: 'resource', ...props } })),
+    ...(await readingPaths()).map(({ params, props }) => ({ params: { page: `read/${params.id}` }, props: { view: 'reader', ...props } })),
+  ];
+}
+interface Props {
+  view: 'home' | 'about' | 'policies' | 'catalogue' | 'learning-paths' | 'staff' | 'staff-sign-in' | 'tools' | 'courses' | 'my-library' | 'resource' | 'new-resource' | 'reader' | 'announcements' | Service;
+  announcements?: AnnouncementPage;
+  resource?: CollectionEntry<'resources'>;
+  bytes?: number;
+  edition?: ReadingEdition;
+  discovery?: ResourceDiscovery;
+}
+const { view, resource, bytes, edition, announcements, discovery } = Astro.props;
+---
+{view === 'home' && <Home />}
+{view === 'catalogue' && <Catalogue />}
+{view === 'learning-paths' && <LegacyLearningPaths />}
+{view === 'staff' && <Staff />}
+{view === 'staff-sign-in' && <StaffSignIn />}
+{view === 'tools' && <Tools />}
+{view === 'courses' && <Courses />}
+{view === 'my-library' && <MyLibrary />}
+{view === 'announcements' && announcements && <Announcements {...announcements} />}
+{(view === 'feedback' || view === 'ask-a-librarian') && <LibraryService service={view} />}
+{(view === 'about' || view === 'policies') && <InfoPage page={view} />}
+{view === 'new-resource' && <NewResource />}
+{view === 'resource' && resource && discovery && <Resource resource={resource} discovery={discovery} />}
+{view === 'reader' && resource && (bytes !== undefined || edition) && <Reader resource={resource} bytes={bytes} edition={edition} />}

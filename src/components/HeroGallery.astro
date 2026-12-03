@@ -1,0 +1,68 @@
+---
+import type { HeroCoverItem } from '../lib/hero-cover-canvas';
+
+interface Props {
+  covers: HeroCoverItem[];
+  locale: 'en' | 'ar';
+}
+
+const { covers, locale } = Astro.props;
+---
+<div
+  class="hero-gallery-stage"
+  data-hero-gallery
+  data-covers={JSON.stringify(covers)}
+  data-locale={locale}
+  aria-hidden="true"
+>
+  <div class="hero-gallery-canvas" data-hero-canvas></div>
+</div>
+<script>
+  import { mountHeroGallery } from '../lib/hero-gallery';
+  import type { HeroCoverItem } from '../lib/hero-cover-canvas';
+
+  const host = document.querySelector<HTMLElement>('[data-hero-gallery]');
+  if (host) {
+    const covers: HeroCoverItem[] = JSON.parse(host.dataset.covers!);
+    const locale = host.dataset.locale === 'ar' ? 'ar' : 'en';
+    const start = () => { void mountHeroGallery(host, covers, locale); };
+    if ('requestIdleCallback' in window) window.requestIdleCallback(start, { timeout: 900 });
+    else window.setTimeout(start, 40);
+  }
+</script>
+<style>
+  .hero-gallery-stage {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: var(--surface-soft);
+    overflow: hidden;
+  }
+  .hero-gallery-canvas {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+  .hero-gallery-canvas :global(canvas) {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+  .hero-gallery-canvas :global(.hero-book-caption) {
+    position: absolute;
+    inset-block-end: 1rem;
+    inset-inline-end: 1rem;
+    padding: 0.4rem 0.8rem;
+    background: color-mix(in srgb, var(--surface-paper) 92%, transparent);
+    border: 1px solid var(--line);
+    font-size: 0.82rem;
+    color: var(--ink);
+    text-decoration: none;
+    z-index: 4;
+  }
+  .hero-gallery-canvas :global(.hero-book-caption:hover) {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+</style>

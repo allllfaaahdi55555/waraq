@@ -1,0 +1,72 @@
+---
+import { Accessibility, BookOpen, Calculator, Code, Compass, FlaskConical, Languages, LayoutGrid, Palette, Sparkles, ExternalLink, ChevronDown } from '@lucide/astro';
+import Layout from '../layouts/Layout.astro';
+import SelectControl from '../components/SelectControl.astro';
+import ServicePlate from '../components/ServicePlate.astro';
+import { localeBase, localeFromPath } from '../i18n/ui';
+import { toolsCopy } from '../i18n/tools';
+import { publishedTools } from '../lib/published-tools';
+import { toolOptions, type ToolFilter } from '../lib/tool-options';
+import { toolIndex } from '../lib/tool-search';
+import '../styles/tools.css';
+const locale = localeFromPath(Astro.url.pathname);
+const base = localeBase(locale);
+const t = toolsCopy(locale);
+const filters = Object.keys(toolOptions) as ToolFilter[];
+const icons = { research: BookOpen, language: Languages, math: Calculator, science: FlaskConical, programming: Code, maps: Compass, design: Palette, productivity: LayoutGrid, accessibility: Accessibility, ai: Sparkles };
+const groups = toolOptions.category.map((category) => ({ category, Icon: icons[category], tools: publishedTools.filter((tool) => tool.category === category) }));
+---
+<Layout title={t.title} description={t.intro}>
+  <div class="container tools-page" data-tools-directory>
+    <div class="editorial-page-header">
+      <header class="page-intro"><h1>{t.title}</h1><p>{t.intro}</p></header>
+      <ServicePlate media="tools" class="page-header-plate" />
+    </div>
+    <nav class="tool-categories" aria-label={t.category}>
+      {groups.map(({ category, Icon }) => <a href={`#tool-${category}`} data-tool-category={category}><Icon aria-hidden="true" />{t[category]}</a>)}
+    </nav>
+    <form class="tool-filters" data-tool-filters hidden>
+      <div class="tool-search"><label for="tool-query">{t.search}</label><input id="tool-query" name="q" type="search" dir="auto" placeholder={t.placeholder} maxlength="300" /></div>
+      <div class="tool-filter-grid">
+        {filters.map((key) => <div><label for={`tool-filter-${key}`}>{t[key]}</label><SelectControl name={key} id={`tool-filter-${key}`}><option value="">{t.all}</option>{toolOptions[key].map((value) => <option value={value}>{t[value]}</option>)}</SelectControl></div>)}
+      </div>
+      <button type="reset" class="button">{t.reset}</button>
+    </form>
+    <p class="tool-count" role="status" data-tool-count>{t.count.replace('{count}', String(publishedTools.length))}</p>
+    <p data-tool-empty hidden>{t.empty}</p>
+    {groups.map(({ category, Icon, tools }) => <section class="tool-group" data-tool-group={category} aria-labelledby={`tool-${category}`}>
+      <h2 id={`tool-${category}`} tabindex="-1"><Icon aria-hidden="true" />{t[category]}</h2>
+      {category === 'ai' && <p class="tool-ai-note">{t.aiNote}</p>}
+      {[{ teacher: false, entries: tools.filter(({ audience }) => audience !== 'teachers') }, { teacher: true, entries: tools.filter(({ audience }) => audience === 'teachers') }].map(({ teacher, entries }) => <div data-tool-shelf={teacher ? 'teachers' : 'general'} hidden={!entries.length}>
+      {teacher && <h3 class="tool-teacher-heading">{t.teacherTools}</h3>}
+      <ul class="tool-grid" role="list">
+        {entries.map((tool) => { const Heading = teacher ? 'h4' : 'h3'; return <li class="tool-card" data-tool-id={tool.id} data-tool-index={toolIndex(tool)} data-tool-facets={JSON.stringify({ category, audience: tool.audience, minAge: tool.minAge, languages: tool.languages, cost: tool.cost, account: tool.account, delivery: tool.delivery })}>
+          <Heading><bdi lang="en">{tool.name}</bdi></Heading>
+          <p>{tool.description[locale]}</p>
+          <p class="metadata-note">{[tool.audience !== 'general' && t[tool.audience], tool.cost !== 'unknown' && t[tool.cost], tool.account !== 'unknown' && t[tool.account], tool.delivery !== 'web' && t[tool.delivery]].filter(Boolean).join(' · ')}</p>
+          {category === 'ai' && tool.limits && <p class="metadata-note">{tool.limits[locale]}</p>}
+          <a href={tool.url} class="text-link tool-open"><ExternalLink aria-hidden="true" />{t[tool.delivery === 'download' ? 'getSoftware' : 'open']}</a>
+          <details>
+            <summary><ChevronDown class="disclosure-chevron" aria-hidden="true" />{t.details}</summary>
+            {category !== 'ai' && tool.limits && <p>{tool.limits[locale]}</p>}
+            {tool.languages?.length ? <p>{t.languages}: {tool.languages.map((lang) => t[lang]).join(locale === 'ar' ? '، ' : ', ')}</p> : null}
+            {tool.grades && <p>{t.grades}: <bdi>{tool.grades.min}–{tool.grades.max}</bdi></p>}
+            {!tool.limits && tool.minAge && <p>{t.minAge}: <bdi>{tool.minAge}</bdi></p>}
+            {!tool.limits && tool.permissionUnder && <p>{t.permissionUnder} <bdi>{tool.permissionUnder}</bdi></p>}
+            {!tool.limits && tool.recommendedAge && <p>{t.recommendedAge} <bdi>{tool.recommendedAge}+</bdi></p>}
+            {tool.alternativeUrl && <a class="text-link" href={tool.alternativeUrl}>{t.alternate}</a>}
+            {tool.resourceId && <a class="text-link" href={`${base}resources/${tool.resourceId}/`}>{t.related}</a>}
+            {tool.sources.map((url, i) => <a class="text-link" href={url}>{t.source} {i + 1} <bdi lang="en">({new URL(url).hostname})</bdi></a>)}
+            <p class="metadata-note">{t.reviewedOn}: <time datetime={tool.reviewedOn} dir="ltr">{tool.reviewedOn}</time></p>
+          </details>
+        </li>; })}
+      </ul>
+      </div>)}
+    </section>)}
+  </div>
+</Layout>
+<script>
+  import { mountToolsDirectory } from '../lib/tools-directory';
+  const directory = document.querySelector<HTMLElement>('[data-tools-directory]');
+  if (directory) mountToolsDirectory(directory);
+</script>

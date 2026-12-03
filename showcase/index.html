@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Waraq · One search</title>
+  <link rel="stylesheet" href="film.css">
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script src="assets/captures/geometry.js"></script>
+  <script src="cues.js"></script>
+</head>
+<body>
+  <main id="film" data-composition-id="waraq" data-width="1920" data-height="1080" data-start="0" data-duration="10.8" data-fps="30">
+    <section id="opening" class="scene clip" data-start="0" data-duration="7.7" data-track-index="0" aria-label="Waraq identity">
+      <div class="hero-photo"><img src="assets/identity/library-reading-area-1120.webp" alt=""></div>
+      <div class="identity">
+        <div class="signature"><img class="mark" src="assets/identity/waraq-logo.svg" alt=""><span>Waraq</span></div>
+        <h1><span class="crop"><span>A school</span></span><span class="crop"><span>library.</span></span></h1>
+        <p>Reading and learning for Grades 5–12</p>
+      </div>
+    </section>
+
+    <section id="discovery" class="scene clip" data-start="3.43" data-duration="4.56" data-track-index="1" aria-label="Waraq catalogue results for Earth">
+      <h2 class="search-heading"><span class="crop"><span>One</span></span><span class="crop"><span>search.</span></span></h2>
+      <div class="catalogue"><div class="interface-head"></div><div class="interface-results"></div></div>
+    </section>
+
+    <div id="query" class="clip" data-start="1.37" data-duration="3.16" data-track-index="2" aria-hidden="true">
+      <span class="prompt">Search the catalogue</span><span class="query-value"><span>E</span><span>a</span><span>r</span><span>t</span><span>h</span></span><span class="caret"></span>
+      <svg class="search-icon" width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m16 16 4 4"/></svg>
+    </div>
+
+    <section id="feature" class="scene clip" data-start="7.02" data-duration="3.78" data-track-index="3" aria-label="Featured results: Earth As Art and Earth at Night">
+      <div class="feature-ground"></div><div class="feature-rule"></div>
+      <div class="feature-fields"><h2>Earth</h2></div>
+      <div class="feature-panels"><div></div><div></div></div>
+      <div class="feature-pieces"></div>
+    </section>
+
+    <audio class="clip" id="music" src="assets/audio/music-v2.wav" data-start="0" data-duration="10.8" data-track-index="4" preload="auto"></audio>
+    <audio class="clip" id="foley" src="assets/audio/foley-v2.wav" data-start="0" data-duration="10.8" data-track-index="5" preload="auto"></audio>
+  </main>
+  <script src="catalogue-layers.js"></script>
+  <script src="film.js"></script>
+  <script>
+    window.__timelines = window.__timelines || {};
+    window.__timelines.waraq = buildWaraqTimeline();
+  </script>
+</body>
+</html>

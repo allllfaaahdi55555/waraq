@@ -1,0 +1,27 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { BookOpen, FileText, FolderOpen, GraduationCap, Monitor } from '@lucide/astro';
+import ResourceCover from './ResourceCover.astro';
+import ResourceBookmark from './ResourceBookmark.astro';
+import { localeBase, localeFromPath, nameLanguage, term } from '../i18n/ui';
+interface Props { entries: CollectionEntry<'resources'>[]; bookmarks?: boolean; }
+const { entries, bookmarks = false } = Astro.props;
+const locale = localeFromPath(Astro.url.pathname);
+---
+<div hidden data-personal-templates>
+  {entries.map((resource) => {
+    const { id, data } = resource;
+    const format = data.format.toLowerCase();
+    const Icon = format.includes('course') ? GraduationCap : format.includes('book') ? BookOpen : /collection|set|portal/.test(format) ? FolderOpen : format.includes('interactive') ? Monitor : FileText;
+    return <template data-personal-record={id} data-title={data.title} data-search={`${data.title} ${data.creator ?? ''} ${data.subjects.map((subject) => term(subject, locale)).join(' ')}`}>
+      <li class="personal-resource">
+        <a class="personal-resource-link" href={`${localeBase(locale)}resources/${id}/`} data-focus="open">
+          <ResourceCover resource={resource} thumbnail />
+          <span><bdi lang={data.language.code === 'ara' ? 'ar' : 'en'}>{data.title}</bdi>{data.creator && <small><bdi lang={nameLanguage(data.creator)}>{data.creator}</bdi></small>}<small class="personal-format"><Icon aria-hidden="true" />{term(data.format, locale)}</small></span>
+        </a>
+        {bookmarks && <ResourceBookmark id={id} title={data.title} />}
+        <div class="personal-item-actions"></div>
+      </li>
+    </template>;
+  })}
+</div>

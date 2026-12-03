@@ -1,0 +1,41 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import SelectControl from './SelectControl.astro';
+import { learningPaths } from '../data/learning-paths';
+import { homeBooks, homeTools, homePaths } from '../lib/library-selections';
+import { publishedTools } from '../lib/published-tools';
+import { discoverCourses } from '../lib/course-discovery';
+import { localeFromPath } from '../i18n/ui';
+import { selectionCopy } from '../i18n/library-selections';
+import { staffText } from '../i18n/staff';
+interface Props { entries: CollectionEntry<'resources'>[]; }
+const { entries } = Astro.props;
+const locale = localeFromPath(Astro.url.pathname), t = selectionCopy(locale), s = staffText(locale);
+const courses = discoverCourses(entries);
+const data = {
+  books: entries.map(({ id, data }) => ({ id, title: data.title })),
+  tools: publishedTools.map(({ id, name }) => ({ id, title: name })),
+  paths: learningPaths.map(({ id, title }) => ({ id, title: title[locale] })),
+  courses: courses.map(({ entry }) => ({ id: entry.id, title: entry.data.title })),
+  defaults: { 'home-books': homeBooks, 'home-tools': homeTools, 'home-paths': homePaths,
+    'home-courses': courses.filter(({ featured }) => featured).slice(0, 3).map(({ entry }) => entry.id),
+    ...Object.fromEntries(learningPaths.map(({ id, steps }) => [`path-${id}`, steps.map(({ resourceId }) => resourceId)])) },
+};
+---
+<section class="staff-section" aria-labelledby="staff-selections" data-staff-selections data-selection-data={JSON.stringify(data)} hidden>
+  <h2 id="staff-selections" tabindex="-1">{t.title}</h2>
+  <form data-selection-form>
+    <div class="staff-filters">
+      <label>{t.target}<SelectControl data-selection-target>
+        {(['books', 'tools', 'paths', 'courses'] as const).map((name) => <option value={`home-${name}`}>{t[name]}</option>)}
+        {learningPaths.map(({ id, title }) => <option value={`path-${id}`}>{title[locale]}</option>)}
+      </SelectControl></label>
+      <label>{t.choose}<SelectControl data-selection-option /></label>
+      <button class="button" type="button" data-selection-add>{t.add}</button>
+    </div>
+    <ol class="staff-record-list" data-selection-list></ol>
+    <p class="metadata-note" data-selection-empty hidden>{t.empty}</p>
+    <div class="staff-actions"><button class="button primary-reading" type="submit">{s('save')}</button><button class="button" type="button" data-selection-reset>{t.reset}</button></div>
+    <p class="metadata-note" role="status" data-selection-status></p>
+  </form>
+</section>

@@ -1,0 +1,57 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import ResourceCover from './ResourceCover.astro';
+import ResourceBookmark from './ResourceBookmark.astro';
+import { readingEditions } from '../data/reading-editions';
+import { catalogueMetadata, catalogueSearchData } from '../lib/catalogue';
+import { localeFromPath, localeBase, useTranslations, term, nameLanguage } from '../i18n/ui';
+
+interface Props { resource: CollectionEntry<'resources'>; catalogue?: boolean; bookmark?: boolean; }
+const { resource, catalogue = false, bookmark = catalogue } = Astro.props;
+const { data, id } = resource;
+const locale = localeFromPath(Astro.url.pathname);
+const t = useTranslations(locale);
+const href = `${localeBase(locale)}resources/${id}/`;
+const { access, year } = catalogueMetadata(resource);
+const title = data.title.split(';')[0];
+const nameLang = data.language.code === 'ara' ? 'ar' : 'en';
+const grades = t('grades', { min: data.grades.min, max: data.grades.max });
+const hasLocalRead = Boolean(readingEditions[id] || data.access.localPdf);
+const localReadLabel = locale === 'ar' ? 'اقرأ في ورق' : 'Read in Waraq';
+const score = (hasLocalRead ? 4 : 0) + (data.featured ? 2 : 0) + (data.cover ? 1 : 0);
+---
+<article
+  class="catalogue-card"
+  data-resource
+  data-id={id}
+  data-search={catalogue ? JSON.stringify(catalogueSearchData(data)) : undefined}
+  data-subjects={JSON.stringify(data.subjects)}
+  data-title={data.title}
+  data-creator={data.creator ?? ''}
+  data-year={year ?? ''}
+  data-format={data.format}
+  data-language={data.language.code}
+  data-access={JSON.stringify(access)}
+  data-grade-min={data.grades.min}
+  data-grade-max={data.grades.max}
+  data-local-read={hasLocalRead ? 'true' : undefined}
+  data-featured-score={String(score)}
+>
+  <a class="catalogue-cover-link" href={href} tabindex="-1" aria-hidden="true">
+    <ResourceCover resource={resource} transitionName={catalogue} />
+  </a>
+  <div class="catalogue-entry-info">
+    {(hasLocalRead || data.language.code === 'ara') && (
+      <p class="card-badges">
+        {hasLocalRead && <span class="card-badge-local">{localReadLabel}</span>}
+        {data.language.code === 'ara' && <span class="card-badge-lang">{term('Arabic', locale)}</span>}
+      </p>
+    )}
+    <h3><a href={href}><bdi lang={nameLang} dir={nameLang === 'ar' ? 'rtl' : 'ltr'}>{title}</bdi></a></h3>
+    {data.creator && <p class="resource-creator"><bdi lang={nameLanguage(data.creator)}>{data.creator}</bdi>{data.contributors.length > 0 && t('others')}</p>}
+    <p class="catalogue-entry-meta">{catalogue && <>{data.subjects.map((subject) => term(subject, locale)).join(' / ')} <span aria-hidden="true">·</span> </>}{grades}</p>
+    {catalogue && <p class="catalogue-entry-meta">{term(data.format, locale)}{year && <> <span aria-hidden="true">·</span> {t(data.identifiers.gutenberg ? 'digitalRelease' : 'published', { year })}</>}</p>}
+    <p class="catalogue-entry-access"><strong>{t('access')}:</strong> {access.map((kind) => t(`access.${kind}`)).join(' · ')}</p>
+    {bookmark && <ResourceBookmark id={id} title={data.title} />}
+  </div>
+</article>

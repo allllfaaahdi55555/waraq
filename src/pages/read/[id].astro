@@ -1,0 +1,9 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import type { ReadingEdition } from '../../data/reading-editions';
+import Reader from '../../views/Reader.astro';
+import { readingPaths } from '../../lib/resource-routes';
+export const getStaticPaths = readingPaths;
+interface Props { resource: CollectionEntry<'resources'>; bytes?: number; edition?: ReadingEdition; }
+---
+<Reader {...Astro.props} />

@@ -1,0 +1,72 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { localeFromPath, useTranslations, term } from '../i18n/ui';
+import { subjectPresentation } from '../lib/subject-presentation';
+const locale = localeFromPath(Astro.url.pathname);
+const t = useTranslations(locale);
+interface Props {
+  resource: CollectionEntry<'resources'>;
+  class?: string;
+  decorative?: boolean;
+  thumbnail?: boolean;
+  transitionName?: boolean;
+}
+const { resource, class: className, decorative = true, thumbnail = false, transitionName = false } = Astro.props;
+const { data } = resource;
+const { cover } = data;
+const subject = data.subjects[0];
+const { icon: Icon, tone } = subjectPresentation[subject];
+const largeCover = cover?.url ?? (cover?.id ? `https://covers.openlibrary.org/b/id/${cover.id}-L.jpg?default=false` : undefined);
+const mediumCover = cover?.id ? `https://covers.openlibrary.org/b/id/${cover.id}-M.jpg?default=false` : undefined;
+const listThumbnail = thumbnail && decorative;
+const safeTransition = transitionName ? `cover-${resource.id.replace(/[^a-z0-9_-]/gi, '-')}` : undefined;
+---
+<div class:list={['resource-cover', className, { 'cover-thumbnail': thumbnail, 'cover-placeholder': thumbnail && !cover }]} data-tone={thumbnail ? undefined : tone} style={safeTransition ? `view-transition-name: ${safeTransition}` : undefined} aria-hidden={decorative ? 'true' : undefined} title={cover ? `${t('coverTooltip', { edition: cover.edition })}${cover.referenceEdition ? ` ${t('referenceTooltip')}` : ''}` : undefined}>
+  {thumbnail ? <Icon class="thumbnail-icon" aria-hidden="true" /> : (
+    <div class="cover-fallback" aria-hidden="true">
+      <span class="cover-subject"><Icon aria-hidden="true" /><span>{term(subject, locale)}</span></span>
+      <span class="cover-title" lang={data.language.code === 'ara' ? 'ar' : 'en'} dir={data.language.code === 'ara' ? 'rtl' : 'ltr'}>{data.title.split(';')[0]}</span>
+      {data.ddc?.notation && <span class="cover-ddc" dir="ltr">{data.ddc.notation}</span>}
+    </div>
+  )}
+  {cover && <picture>
+    {!listThumbnail && mediumCover && <source media="(max-width: 36rem)" srcset={`${mediumCover} 1x, ${largeCover} 2x`} />}
+    <img
+      src={listThumbnail ? mediumCover ?? largeCover : largeCover}
+      width={cover.width}
+      height={cover.height}
+      loading="lazy"
+      decoding="async"
+      referrerpolicy="no-referrer"
+      alt={decorative ? '' : `${t('coverAlt', { title: `\u2068${data.title}\u2069`, edition: `\u2068${cover.edition}\u2069` })}${cover.referenceEdition ? ` ${t('referenceTooltip')}` : ''}`}
+    />
+  </picture>}
+</div>
+
+<script>
+  // Keep the fallback visible until the hosted image is fully loaded.
+  const images = document.querySelectorAll<HTMLImageElement>('.resource-cover img');
+  for (const image of images) {
+    image.addEventListener('error', () => image.remove(), { once: true });
+    if (image.complete) {
+      if (image.naturalWidth === 0) image.remove();
+    } else {
+      image.setAttribute('data-cover-pending', '');
+      image.addEventListener('load', () => image.removeAttribute('data-cover-pending'), { once: true });
+    }
+  }
+  function prioritizeVisibleCovers() {
+    let first = true;
+    for (const image of images) {
+      const rect = image.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0 && rect.top < innerHeight && rect.bottom > 0) {
+        image.loading = 'eager';
+        image.fetchPriority = first ? 'high' : 'auto';
+        first = false;
+      }
+    }
+  }
+  // Wait for catalogue restoration so hidden results and expanded controls are accounted for.
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', prioritizeVisibleCovers, { once: true });
+  else prioritizeVisibleCovers();
+</script>

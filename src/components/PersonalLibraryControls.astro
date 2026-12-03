@@ -1,0 +1,24 @@
+---
+import { personalCopy } from '../i18n/personal-library';
+import { localeFromPath } from '../i18n/ui';
+import { limits } from '../lib/personal-library-data';
+import '../styles/personal-library.css';
+const t = personalCopy(localeFromPath(Astro.url.pathname));
+---
+<div class="personal-notice" role="status" data-personal-notice></div>
+<dialog class="personal-dialog" id="personal-organize" aria-labelledby="personal-organize-title">
+  <header><h2 id="personal-organize-title">{t.addTo}</h2><form method="dialog"><button type="submit" class="button">{t.close}</button></form></header>
+  <p data-organize-title dir="auto"></p>
+  <div class="personal-picker" data-shelf-picker aria-label={t.choose} role="group"></div>
+  <form class="personal-form" data-organize-create>
+    <h3>{t.newly}</h3>
+    <label>{t.name}<input name="name" maxlength={limits.name} dir="auto" required /></label>
+    <label>{t.description}<textarea name="description" maxlength={limits.description} rows="2" dir="auto"></textarea></label>
+    <button class="button primary-reading" type="submit">{t.create}</button>
+  </form>
+  <p role="status" data-organize-notice></p>
+</dialog>
+<script>
+  import { mountBookmarks } from '../lib/personal-bookmarks';
+  mountBookmarks();
+</script>

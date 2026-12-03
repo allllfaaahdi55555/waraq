@@ -1,0 +1,9 @@
+---
+import Announcements from '../../views/Announcements.astro';
+import { announcementPaths, type AnnouncementPage } from '../../lib/published-announcements';
+export function getStaticPaths() {
+  return announcementPaths().map(({ path, props }) => ({ params: { section: path }, props }));
+}
+type Props = AnnouncementPage;
+---
+<Announcements {...Astro.props} />

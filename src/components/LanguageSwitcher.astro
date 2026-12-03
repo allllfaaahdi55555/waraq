@@ -1,0 +1,37 @@
+---
+import { Languages } from '@lucide/astro';
+import { localeFromPath, pageInLocale, useTranslations } from '../i18n/ui';
+const locale = localeFromPath(Astro.url.pathname);
+const t = useTranslations(locale);
+---
+<nav class="language-switcher" aria-label={t('languageNav')} dir="ltr">
+  <Languages class="language-icon" aria-hidden="true" />
+  <a data-language-link href={`${pageInLocale(Astro.url.pathname, 'en')}${Astro.url.search}`} lang="en" hreflang="en" aria-label="English (EN)" aria-current={locale === 'en' ? 'page' : undefined}>EN</a>
+  <span aria-hidden="true">/</span>
+  <a data-language-link href={`${pageInLocale(Astro.url.pathname, 'ar')}${Astro.url.search}`} lang="ar" hreflang="ar" aria-current={locale === 'ar' ? 'page' : undefined}>عربي</a>
+</nav>
+<script>
+  // Static links work without JS. Keep live catalogue parameters and anchors too.
+  function syncLanguageLinks() {
+    for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-language-link]')) {
+      const url = new URL(link.href);
+      url.search = location.search;
+      url.hash = location.hash;
+      link.href = url.href;
+    }
+  }
+  syncLanguageLinks();
+  for (const event of ['popstate', 'pageshow', 'hashchange', 'waraq:urlchange']) window.addEventListener(event, syncLanguageLinks);
+  for (const link of document.querySelectorAll('[data-language-link]')) {
+    link.addEventListener('click', syncLanguageLinks);
+    link.addEventListener('contextmenu', syncLanguageLinks);
+  }
+</script>
+<style>
+  .language-switcher { align-items: center; gap: 0.125rem; flex-shrink: 0; }
+  .language-icon { inline-size: 1rem; block-size: 1rem; color: var(--ink-muted); margin-inline-end: 0.25rem; }
+  .language-switcher a { min-block-size: 2.75rem; min-inline-size: 2rem; justify-content: center; padding-inline: 0.25rem; font-size: 0.8rem; }
+  .language-switcher a[aria-current] { color: var(--accent); font-weight: 500; text-decoration-color: currentColor; }
+  .language-switcher [lang='ar'] { font-family: var(--font-ar); font-size: 0.9rem; }
+  .language-switcher span { color: var(--ink-muted); font-size: 0.75rem; }
+</style>

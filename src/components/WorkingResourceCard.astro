@@ -1,0 +1,17 @@
+---
+import ResourceBookmark from './ResourceBookmark.astro';
+---
+<template data-working-card>
+  <article class="catalogue-card" data-resource>
+    <a class="catalogue-cover-link" tabindex="-1" aria-hidden="true">
+      <div class="resource-cover">
+        <div class="cover-fallback"><span class="cover-title"></span></div>
+      </div>
+    </a>
+    <div class="catalogue-entry-info">
+      <h3><a><bdi dir="auto"></bdi></a></h3>
+      <p class="resource-creator"></p><p class="catalogue-entry-meta"></p><p class="catalogue-entry-meta"></p><p class="catalogue-entry-access"></p>
+      <ResourceBookmark id="" title="" />
+    </div>
+  </article>
+</template>

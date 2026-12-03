@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+
+<html  dir="ltr" lang="en" xml:lang="en">
+<head>
+    <title>Log in to the site | E-Learning (Academic )</title>
+    <link rel="shortcut icon" href="https://elearn.squ.edu.om/theme/image.php/edutor/theme/1793253297/favicon" />
+    
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css">
+
+    
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    
+    <link href="https://fonts.googleapis.com/css?family=Lato:300,400,500,700,900" rel="stylesheet" />
+    
+   
+    <link href="https://fonts.googleapis.com/css?family=Lato:300,400,500,700,900" rel="stylesheet" />
+    
+ 
+    
+	
+    
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="keywords" content="moodle, Log in to the site | E-Learning (Academic )" />
+<link rel="stylesheet" type="text/css" href="https://elearn.squ.edu.om/theme/yui_combo.php?rollup/3.18.1/yui-moodlesimple-min.css" /><script id="firstthemesheet" type="text/css">/** Required in order to fix style inclusion problems in IE with YUI **/</script><link rel="stylesheet" type="text/css" href="https://elearn.squ.edu.om/theme/styles.php/edutor/1793253297_1791249126/all" />
+<link rel="stylesheet" type="text/css" href="https://elearn.squ.edu.om/course/format/onetopic/styles.php" />
+<script>
+//<![CDATA[
+var M = {}; M.yui = {};
+M.pageloadstarttime = new Date();
+M.cfg = {"wwwroot":"https:\/\/elearn.squ.edu.om","apibase":"https:\/\/elearn.squ.edu.om\/r.php\/api","homeurl":{},"sesskey":"InXmRmRyF3","sessiontimeout":"28800","sessiontimeoutwarning":"1200","themerev":"1793253297","slasharguments":1,"theme":"edutor","iconsystemmodule":"core\/icon_system_fontawesome","jsrev":"1791249079","admin":"admin","svgicons":true,"usertimezone":"Asia\/Muscat","language":"en","courseId":1,"courseContextId":2,"contextid":1,"contextInstanceId":0,"langrev":1791249079,"templaterev":"1791249079","siteId":1,"userId":0};var yui1ConfigFn = function(me) {if(/-skin|reset|fonts|grids|base/.test(me.name)){me.type='css';me.path=me.path.replace(/\.js/,'.css');me.path=me.path.replace(/\/yui2-skin/,'/assets/skins/sam/yui2-skin')}};
+var yui2ConfigFn = function(me) {var parts=me.name.replace(/^moodle-/,'').split('-'),component=parts.shift(),module=parts[0],min='-min';if(/-(skin|core)$/.test(me.name)){parts.pop();me.type='css';min=''}
+if(module){var filename=parts.join('-');me.path=component+'/'+module+'/'+filename+min+'.'+me.type}else{me.path=component+'/'+component+'.'+me.type}};
+YUI_config = {"debug":false,"base":"https:\/\/elearn.squ.edu.om\/lib\/yuilib\/3.18.1\/","comboBase":"https:\/\/elearn.squ.edu.om\/theme\/yui_combo.php?","combine":true,"filter":null,"insertBefore":"firstthemesheet","groups":{"yui2":{"base":"https:\/\/elearn.squ.edu.om\/lib\/yuilib\/2in3\/2.9.0\/build\/","comboBase":"https:\/\/elearn.squ.edu.om\/theme\/yui_combo.php?","combine":true,"ext":false,"root":"2in3\/2.9.0\/build\/","patterns":{"yui2-":{"group":"yui2","configFn":yui1ConfigFn}}},"moodle":{"name":"moodle","base":"https:\/\/elearn.squ.edu.om\/theme\/yui_combo.php?m\/1791249079\/","combine":true,"comboBase":"https:\/\/elearn.squ.edu.om\/theme\/yui_combo.php?","ext":false,"root":"m\/1791249079\/","patterns":{"moodle-":{"group":"moodle","configFn":yui2ConfigFn}},"filter":null,"modules":{"moodle-core-dragdrop":{"requires":["base","node","io","dom","dd","event-key","event-focus","moodle-core-notification"]},"moodle-core-actionmenu":{"requires":["base","event","node-event-simulate"]},"moodle-core-event":{"requires":["event-custom"]},"moodle-core-lockscroll":{"requires":["plugin","base-build"]},"moodle-core-handlebars":{"condition":{"trigger":"handlebars","when":"after"}},"moodle-core-maintenancemodetimer":{"requires":["base","node"]},"moodle-core-notification":{"requires":["moodle-core-notification-dialogue","moodle-core-notification-alert","moodle-core-notification-confirm","moodle-core-notification-exception","moodle-core-notification-ajaxexception"]},"moodle-core-notification-dialogue":{"requires":["base","node","panel","escape","event-key","dd-plugin","moodle-core-widget-focusafterclose","moodle-core-lockscroll"]},"moodle-core-notification-alert":{"requires":["moodle-core-notification-dialogue"]},"moodle-core-notification-confirm":{"requires":["moodle-core-notification-dialogue"]},"moodle-core-notification-exception":{"requires":["moodle-core-notification-dialogue"]},"moodle-core-notification-ajaxexception":{"requires":["moodle-core-notification-dialogue"]},"moodle-core-chooserdialogue":{"requires":["base","panel","moodle-core-notification"]},"moodle-core-blocks":{"requires":["base","node","io","dom","dd","dd-scroll","moodle-core-dragdrop","moodle-core-notification"]},"moodle-core_availability-form":{"requires":["base","node","event","event-delegate","panel","moodle-core-notification-dialogue","json"]},"moodle-course-dragdrop":{"requires":["base","node","io","dom","dd","dd-scroll","moodle-core-dragdrop","moodle-core-notification","moodle-course-coursebase","moodle-course-util"]},"moodle-course-categoryexpander":{"requires":["node","event-key"]},"moodle-course-management":{"requires":["base","node","io-base","moodle-core-notification-exception","json-parse","dd-constrain","dd-proxy","dd-drop","dd-delegate","node-event-delegate"]},"moodle-course-util":{"requires":["node"],"use":["moodle-course-util-base"],"submodules":{"moodle-course-util-base":{},"moodle-course-util-section":{"requires":["node","moodle-course-util-base"]},"moodle-course-util-cm":{"requires":["node","moodle-course-util-base"]}}},"moodle-form-dateselector":{"requires":["base","node","overlay","calendar"]},"moodle-form-shortforms":{"requires":["node","base","selector-css3"]},"moodle-question-chooser":{"requires":["moodle-core-chooserdialogue"]},"moodle-question-searchform":{"requires":["base","node"]},"moodle-availability_completion-form":{"requires":["base","node","event","moodle-core_availability-form"]},"moodle-availability_date-form":{"requires":["base","node","event","io","moodle-core_availability-form"]},"moodle-availability_grade-form":{"requires":["base","node","event","moodle-core_availability-form"]},"moodle-availability_group-form":{"requires":["base","node","event","moodle-core_availability-form"]},"moodle-availability_grouping-form":{"requires":["base","node","event","moodle-core_availability-form"]},"moodle-availability_profile-form":{"requires":["base","node","event","moodle-core_availability-form"]},"moodle-mod_assign-history":{"requires":["node","transition"]},"moodle-mod_attendance-groupfilter":{"requires":["base","node"]},"moodle-mod_checklist-linkselect":{"requires":["node","event-valuechange"]},"moodle-mod_mediagallery-base":{"requires":["base","node","selector-css3","dd-constrain","dd-proxy","dd-drop","dd-plugin","moodle-core-notification","event"]},"moodle-mod_mediagallery-mediabox":{"requires":["base","node","selector-css3"]},"moodle-mod_quiz-dragdrop":{"requires":["base","node","io","dom","dd","dd-scroll","moodle-core-dragdrop","moodle-core-notification","moodle-mod_quiz-quizbase","moodle-mod_quiz-util-base","moodle-mod_quiz-util-page","moodle-mod_quiz-util-slot","moodle-course-util"]},"moodle-mod_quiz-questionchooser":{"requires":["moodle-core-chooserdialogue","moodle-mod_quiz-util","querystring-parse"]},"moodle-mod_quiz-quizbase":{"requires":["base","node"]},"moodle-mod_quiz-toolboxes":{"requires":["base","node","event","event-key","io","moodle-mod_quiz-quizbase","moodle-mod_quiz-util-slot","moodle-core-notification-ajaxexception"]},"moodle-mod_quiz-autosave":{"requires":["base","node","event","event-valuechange","node-event-delegate","io-form","datatype-date-format"]},"moodle-mod_quiz-modform":{"requires":["base","node","event"]},"moodle-mod_quiz-util":{"requires":["node","moodle-core-actionmenu"],"use":["moodle-mod_quiz-util-base"],"submodules":{"moodle-mod_quiz-util-base":{},"moodle-mod_quiz-util-slot":{"requires":["node","moodle-mod_quiz-util-base"]},"moodle-mod_quiz-util-page":{"requires":["node","moodle-mod_quiz-util-base"]}}},"moodle-message_airnotifier-toolboxes":{"requires":["base","node","io"]},"moodle-editor_atto-rangy":{"requires":[]},"moodle-editor_atto-editor":{"requires":["node","transition","io","overlay","escape","event","event-simulate","event-custom","node-event-html5","node-event-simulate","yui-throttle","moodle-core-event","moodle-core-notification-dialogue","moodle-editor_atto-rangy","handlebars","timers","querystring-stringify"]},"moodle-editor_atto-plugin":{"requires":["node","base","escape","event","event-outside","handlebars","event-custom","timers","moodle-editor_atto-menu"]},"moodle-editor_atto-menu":{"requires":["moodle-core-notification-dialogue","node","event","event-custom"]},"moodle-report_eventlist-eventfilter":{"requires":["base","event","node","node-event-delegate","datatable","autocomplete","autocomplete-filters"]},"moodle-report_loglive-fetchlogs":{"requires":["base","event","node","io","node-event-delegate"]},"moodle-gradereport_history-userselector":{"requires":["escape","event-delegate","event-key","handlebars","io-base","json-parse","moodle-core-notification-dialogue"]},"moodle-qbank_editquestion-chooser":{"requires":["moodle-core-chooserdialogue"]},"moodle-tool_lp-dragdrop-reorder":{"requires":["moodle-core-dragdrop"]},"moodle-block_fruit-fruitbowl":{"requires":["base","event","json-parse","io-base"]},"moodle-assignfeedback_editpdf-editor":{"requires":["base","event","node","io","graphics","json","event-move","event-resize","transition","querystring-stringify-simple","moodle-core-notification-dialog","moodle-core-notification-alert","moodle-core-notification-warning","moodle-core-notification-exception","moodle-core-notification-ajaxexception"]},"moodle-atto_accessibilitychecker-button":{"requires":["color-base","moodle-editor_atto-plugin"]},"moodle-atto_accessibilityhelper-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_align-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_bold-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_charmap-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_clear-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_collapse-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_emojipicker-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_emoticon-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_equation-button":{"requires":["moodle-editor_atto-plugin","moodle-core-event","io","event-valuechange","tabview","array-extras"]},"moodle-atto_h5p-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_html-beautify":{},"moodle-atto_html-codemirror":{"requires":["moodle-atto_html-codemirror-skin"]},"moodle-atto_html-button":{"requires":["promise","moodle-editor_atto-plugin","moodle-atto_html-beautify","moodle-atto_html-codemirror","event-valuechange"]},"moodle-atto_image-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_indent-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_italic-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_link-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_managefiles-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_managefiles-usedfiles":{"requires":["node","escape"]},"moodle-atto_media-button":{"requires":["moodle-editor_atto-plugin","moodle-form-shortforms"]},"moodle-atto_noautolink-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_orderedlist-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_recordrtc-recording":{"requires":["moodle-atto_recordrtc-button"]},"moodle-atto_recordrtc-button":{"requires":["moodle-editor_atto-plugin","moodle-atto_recordrtc-recording"]},"moodle-atto_rtl-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_strike-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_subscript-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_superscript-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_table-button":{"requires":["moodle-editor_atto-plugin","moodle-editor_atto-menu","event","event-valuechange"]},"moodle-atto_title-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_underline-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_undo-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_unorderedlist-button":{"requires":["moodle-editor_atto-plugin"]},"moodle-atto_wiris-button":{"requires":["moodle-editor_atto-plugin","get"]}}},"gallery":{"name":"gallery","base":"https:\/\/elearn.squ.edu.om\/lib\/yuilib\/gallery\/","combine":true,"comboBase":"https:\/\/elearn.squ.edu.om\/theme\/yui_combo.php?","ext":false,"root":"gallery\/1791249079\/","patterns":{"gallery-":{"group":"gallery"}}}},"modules":{"core_filepicker":{"name":"core_filepicker","fullpath":"https:\/\/elearn.squ.edu.om\/lib\/javascript.php\/1791249079\/repository\/filepicker.js","requires":["base","node","node-event-simulate","json","async-queue","io-base","io-upload-iframe","io-form","yui2-treeview","panel","cookie","datatable","datatable-sort","resize-plugin","dd-plugin","escape","moodle-core_filepicker","moodle-core-notification-dialogue"]},"core_comment":{"name":"core_comment","fullpath":"https:\/\/elearn.squ.edu.om\/lib\/javascript.php\/1791249079\/comment\/comment.js","requires":["base","io-base","node","json","yui2-animation","overlay","escape"]}},"logInclude":[],"logExclude":[],"logLevel":null};
+M.yui.loader = {modules: {}};
+
+//]]>
+</script>
+
+<!-- Translation -->
+<html translate="no">
+
+<!-- Course Title in Search -->
+<style>
+    h4.course-title a {
+        display: inline-block;
+        max-width: 100%; /* Allow the title to use full width */
+        white-space: pre-wrap; /* Preserves spacing and wraps text naturally */
+        word-wrap: break-word; /* Breaks long words to prevent overflow */
+        overflow-wrap: break-word; /* Additional compatibility for word breaking */
+        line-height: 1.4; /* Adjust line height for better readability */
+        text-align: left; /* Align the text to the left */
+    }
+</style>
+<!--- Adjust Nav Bar padding & Color Contrast ----->
+<style>
+    /* 1. Your existing fix for the overlapping content */
+    body {
+        padding-top: 25px !important; /* Adjust this to match your navbar height */
+    }
+
+    /* 2. Fix for dark text and icons on the black navigation bar */
+    .navbar.boost-navbar .dropdown-toggle,
+    .navbar.boost-navbar .usertext, 
+    .navbar.boost-navbar .nav-link,
+    .navbar.boost-navbar .icon,
+    .navbar.boost-navbar .btn {
+        color: #ffffff !important; /* Forces text and icons to be white */
+    }
+</style>
+
+<!-- Chatbot -->
+<style>
+.LandbotLivechat { left: 0px !important}
+.Proactive__card-content{
+margin-bottom: 5px;  
+
+}
+.LivechatLauncher{
+left:0px
+}
+
+.LivechatProactive{
+left:0px; !important;  
+transform-origin: left bottom;
+}
+
+.Proactive__close__button {
+    left: 10px !important;
+}
+</style>
+
+<!-- Course Title in Search -->
+<style>
+    h4.course-title a {
+        display: inline-block;
+        max-width: 100%; /* Allow the title to use full width */
+        white-space: pre-wrap; /* Preserves spacing and wraps text naturally */
+        word-wrap: break-word; /* Breaks long words to prevent overflow */
+        overflow-wrap: break-word; /* Additional compatibility for word breaking */
+        line-height: 1.4; /* Adjust line height for better readability */
+        text-align: left; /* Align the text to the left */
+    }
+</style><meta name="robots" content="noindex" />
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    
+</head>
+
+
+<body  id="page-login-index" class="format-site  path-login ios dir-ltr lang-en yui-skin-sam yui3-skin-sam elearn-squ-edu-om pagelayout-login course-1 context-1 notloggedin theme ">
+<div class="toast-wrapper mx-auto py-0 fixed-top" role="status" aria-live="polite"></div>
+
+<div id="page-wrapper" class="page-wrapper has-bg-image  has-logo">
+
+    <div>
+    <a class="sr-only sr-only-focusable" href="#maincontent">Skip to main content</a>
+</div><script src="https://elearn.squ.edu.om/lib/javascript.php/1791249079/lib/polyfills/polyfill.js"></script>
+<script src="https://elearn.squ.edu.om/theme/yui_combo.php?rollup/3.18.1/yui-moodlesimple-min.js"></script><script src="https://elearn.squ.edu.om/lib/javascript.php/1791249079/lib/javascript-static.js"></script>
+<script>
+//<![CDATA[
+document.body.className += ' jsenabled';
+//]]>
+</script>
+
+
+<!-- Course Title in Search -->
+<script SameSite="None; Secure" src="https://cdn.landbot.io/landbot-3/landbot-3.0.0.js"></script>
+<script>
+  var myLandbot = new Landbot.Livechat({
+    configUrl: 'https://storage.googleapis.com/landbot.pro/v3/H-2173342-S7JZ6YVDNRCKFVKY/index.json',
+  });
+</script>
+
+
+    <div id="page">
+        <div id="page-content">
+            <div id="region-main-box">
+                <section id="region-main" aria-label="Content">
+	                <div class="theme-login-wrapper">
+	                   
+	                    <div role="main"><span id="maincontent" tabindex="-1"></span><div class="auth-blocks-wrapper">
+
+	
+	
+	<div class="row p-0 m-0 h-100">
+	    <div class="col-12 col-lg-6 col-xl-7 auth-main-col text-center p-3 p-md-4 m-0">
+		    
+		    <div class="auth-lang-container">
+		            <div class="login-languagemenu">
+		                <div class="action-menu moodle-actionmenu" id="action-menu-0" data-enhance="moodle-core-actionmenu">
+		                
+		                        <div class="menubar d-flex " id="action-menu-0-menubar">
+		                
+		                            
+		                
+		                
+		                                <div class="action-menu-trigger">
+		                                    <div class="dropdown">
+		                                        <a
+		                                            href="#"
+		                                            tabindex="0"
+		                                            class=" dropdown-toggle icon-no-margin"
+		                                            id="action-menu-toggle-0"
+		                                            aria-label="English ‎(en)‎"
+		                                            data-toggle="dropdown"
+		                                            role="button"
+		                                            aria-haspopup="true"
+		                                            aria-expanded="false"
+		                                            aria-controls="action-menu-0-menu"
+		                                        >
+		                                            
+		                                            English ‎(en)‎
+		                                                
+		                                            <b class="caret"></b>
+		                                        </a>
+		                                            <div class="dropdown-menu menu dropdown-menu-right" id="action-menu-0-menu" data-rel="menu-content" aria-labelledby="action-menu-toggle-0" role="menu">
+		                                                        		                                        <a href="https://elearn.squ.edu.om/login/index.php?lang=de" class="dropdown-item menu-action" data-lang="de" lang="de" role="menuitem" tabindex="-1" >
+		                                                <span class="menu-action-text">Deutsch ‎(de)‎</span>
+		                                        </a>
+		                                                        		                                        <a href="#" class="dropdown-item menu-action" role="menuitem" tabindex="-1" >
+		                                                <span class="menu-action-text">English ‎(en)‎</span>
+		                                        </a>
+		                                                        		                                        <a href="https://elearn.squ.edu.om/login/index.php?lang=fr" class="dropdown-item menu-action" data-lang="fr" lang="fr" role="menuitem" tabindex="-1" >
+		                                                <span class="menu-action-text">Français ‎(fr)‎</span>
+		                                        </a>
+		                                                        		                                        <a href="https://elearn.squ.edu.om/login/index.php?lang=ar" class="dropdown-item menu-action" data-lang="ar" lang="ar" role="menuitem" tabindex="-1" >
+		                                                <span class="menu-action-text">العربية ‎(ar)‎</span>
+		                                        </a>
+		                                            </div>
+		                                    </div>
+		                                </div>
+		                
+		                        </div>
+		                
+		                </div>
+		            </div>
+		            <div class="divider border-left align-self-center mx-3"></div>
+		    </div><!--//auth-lang-->
+		    
+		    <div class="auth-main-col-inner">
+				<div class="login-block">
+				    <div class="block-inner">
+				        <div class="block-title">
+				                <h2 class="login-sitename"><a href="https://elearn.squ.edu.om">E-Learning (Academic )</a></h2>      
+				        </div>
+				
+				
+				        
+				
+				        <div class="row">
+					        
+				            <div class="form-col col-12 ">
+					            
+					            
+				                <form class="login-form" action="https://elearn.squ.edu.om/login/index.php" method="post" id="login">
+					                
+					                <input id="anchor" type="hidden" name="anchor" value="">
+						            <script>document.getElementById('anchor').value = location.hash;</script>
+						            <input type="hidden" name="logintoken" value="QeJw3L1VOHRxAG1cRlDpqWsiUzhOfHsA">
+			
+				               
+				                    <div class="form-group username">
+					                    <i class="input-icon fa-solid fa-user"></i>
+					                    <label for="username" class="sr-only">
+					                            Username
+					                    </label>
+					                    
+					                    <input type="text" name="username" id="username" class="form-control login-username" value="" placeholder="Username" autocomplete="username">
+							                
+				                    </div><!--//form-group-->    
+				                    
+				                    <div class="form-group password">    
+					                    <i class="input-icon fa-solid fa-lock"></i>
+					                    <label for="password" class="sr-only">Password</label>
+					                    
+					                    <input type="password" name="password" id="password" value="" class="form-control login-password" placeholder="Password" autocomplete="current-password">
+				                    </div><!--//form-group-->
+				                    
+				                    
+				                    
+				                    <button type="submit" class="btn btn-primary btn-block mt-1" id="loginbtn">Log in</button>
+				                    
+				                    <div class="forgetpass mt-3">
+					                    <a href="https://elearn.squ.edu.om/login/forgot_password.php">Lost password?</a>
+					                </div>
+			
+				                </form>
+				                
+				            </div><!--//form-col-->
+
+				
+				            <div class="info-col col-12">
+					            
+					            
+					            
+			
+					               
+					        
+				            </div><!--//info-col-->
+				            
+				            
+				        </div><!--//row-->
+				    </div>
+				</div>
+				
+				<div class="cookies mb-3">
+			        Cookies must be enabled in your browser
+			        
+			    </div>
+			    
+
+		    
+		    </div><!--//auto-main-col-inner-->
+	    
+	    </div><!--//col-->
+	    
+	    <div class="col-12 col-lg-6 col-xl-5 auth-background-col h-100 m-0 p-0">
+		    <div class="auth-background-holder">
+		    </div>
+		    <div class="auth-background-mask"></div>
+		    <div class="auth-background-overlay p-4 p-xl-5">
+			    <div class="d-flex flex-column align-content-end h-100">
+				    
+				    
+				    
+				   
+				    <div class="h-100 d-none d-lg-block "></div>
+	
+					    
+				    <div class="instructions-block p-4 p-xl-5 mt-3 rounded">
+					   
+					    <div class="block-inner">
+						    <div class="action-container">
+						        <h2 class="option-title">
+						            Is this your first time here?
+						        </h2>
+				
+						    </div><!--//action-container-->
+				
+					        
+						    <div class="instructions">
+					            <div style="float:left;width:50%;"><p><span style="font-size:medium;color:#ffffff;">Welcome to the E-learning Academic site.</span></p><p><span style="font-size:medium;color:#ffffff;">To login please use your <strong>SQU internet username and password</strong>.</span></p><p><span style="font-size:medium;color:#ffffff;">In case you couldn't login please change your password via the below link</span></p><p><span style="font-size:medium;color:#ffffff;"><strong id="docs-internal-guid-a098be5c-7fff-97bf-9053-f7858a630d94"></strong><br /></span></p><p></p></div><div style="float:left;width:50%;"><p dir="rtl" style="text-align:right;"><span style="font-size:medium;color:#ffffff;">مرحبا بكم في نظام التعلم الإلكتروني (النسخة الأكاديمية) </span></p><p dir="rtl" style="text-align:right;"><span style="font-size:medium;color:#ffffff;">الرجاء استخدام اسم المستخدم وكلمة المرور الخاص بالإنترنت بالجامعة للدخول لصفحة التعلم الالكتروني .</span></p><p dir="rtl" style="text-align:right;"><span style="font-size:medium;color:#ffffff;"><strong id="docs-internal-guid-5108bf92-7fff-ec3d-87b6-61757da70085">في حال عدم تمكنك من الدخول للنظام قم بتغيير كلمة المرور عبر الرابط</strong></span></p><p dir="rtl" style="text-align:right;"><span style="font-size:medium;color:#ffffff;"><strong> </strong></span></p></div><div style="clear:both;"> </div><p><span style="font-size:1rem;color:#ffffff;"><a href="https://uas.squ.edu.om/ResetAccPass.aspx?lang=e" class="_blanktarget">https://uas.squ.edu.om/ResetAccPass.aspx?lang=e</a></span></p>
+						    </div><!--//instructions-->
+		
+					    </div>
+						
+				    </div>
+						   
+				  
+				   
+				    
+				</div>
+		    </div><!--//auth-background-overlay-->
+	    </div><!--//col-->
+    
+	</div><!--//row-->
+
+</div><!--//auth-blocks-wrapper--></div>
+
+	                    
+	                </div>
+                </section>
+            </div>
+        </div>
+    </div>
+    <div><a class="mobilelink" href="https://download.moodle.org/mobile?version=2024100715&amp;lang=en&amp;iosappid=633359593&amp;androidappid=com.moodle.moodlemobile">Get the mobile app</a></div><div id="theme_switch_link"><a rel="nofollow" href="https://elearn.squ.edu.om/theme/switchdevice.php?url=https%3A%2F%2Felearn.squ.edu.om%2Flogin%2Findex.php&amp;device=default&amp;sesskey=InXmRmRyF3">Switch to the standard theme</a></div>
+    
+    <script>
+//<![CDATA[
+var require = {
+    baseUrl : 'https://elearn.squ.edu.om/lib/requirejs.php/1791249079/',
+    // We only support AMD modules with an explicit define() statement.
+    enforceDefine: true,
+    skipDataMain: true,
+    waitSeconds : 0,
+
+    paths: {
+        jquery: 'https://elearn.squ.edu.om/lib/javascript.php/1791249079/lib/jquery/jquery-3.7.1.min',
+        jqueryui: 'https://elearn.squ.edu.om/lib/javascript.php/1791249079/lib/jquery/ui-1.13.2/jquery-ui.min',
+        jqueryprivate: 'https://elearn.squ.edu.om/lib/javascript.php/1791249079/lib/requirejs/jquery-private'
+    },
+
+    // Custom jquery config map.
+    map: {
+      // '*' means all modules will get 'jqueryprivate'
+      // for their 'jquery' dependency.
+      '*': { jquery: 'jqueryprivate' },
+
+      // 'jquery-private' wants the real jQuery module
+      // though. If this line was not here, there would
+      // be an unresolvable cyclic dependency.
+      jqueryprivate: { jquery: 'jquery' }
+    }
+};
+
+//]]>
+</script>
+<script src="https://elearn.squ.edu.om/lib/javascript.php/1791249079/lib/requirejs/require.min.js"></script>
+<script>
+//<![CDATA[
+M.util.js_pending("core/first");
+require(['core/first'], function() {
+require(['core/prefetch'])
+;
+M.util.js_pending('filter_mathjaxloader/loader'); require(['filter_mathjaxloader/loader'], function(amd) {amd.configure({"mathjaxconfig":"MathJax.Hub.Config({\r\n    config: [\"Accessible.js\", \"Safe.js\"],\r\n    errorSettings: { message: [\"!\"] },\r\n    skipStartupTypeset: true,\r\n    messageStyle: \"none\"\r\n});\r\n","lang":"en"}); M.util.js_complete('filter_mathjaxloader/loader');});;
+require(["media_videojs/loader"], function(loader) {
+    loader.setUp('en');
+});;
+M.util.js_pending('filter_glossary/autolinker'); require(['filter_glossary/autolinker'], function(amd) {amd.init(); M.util.js_complete('filter_glossary/autolinker');});;
+
+M.util.js_pending('theme_boost/loader');
+require(['theme_boost/loader'], function() {
+  M.util.js_complete('theme_boost/loader');
+});
+;
+
+        require(['core/togglesensitive'], function(ToggleSensitive) {
+            ToggleSensitive.init("password", 1);
+        });
+    require(['core_form/submit'], function(Submit) {
+        Submit.init("loginbtn");
+    });
+;
+M.util.js_pending('core/notification'); require(['core/notification'], function(amd) {amd.init(1, []); M.util.js_complete('core/notification');});;
+M.util.js_pending('core/log'); require(['core/log'], function(amd) {amd.setConfig({"level":"warn"}); M.util.js_complete('core/log');});;
+M.util.js_pending('core/page_global'); require(['core/page_global'], function(amd) {amd.init(); M.util.js_complete('core/page_global');});;
+M.util.js_pending('core/utility'); require(['core/utility'], function(amd) {M.util.js_complete('core/utility');});;
+M.util.js_pending('core/storage_validation'); require(['core/storage_validation'], function(amd) {amd.init(null); M.util.js_complete('core/storage_validation');});
+    M.util.js_complete("core/first");
+});
+//]]>
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?delayStartupUntil=configured"></script>
+<script>
+//<![CDATA[
+M.str = {"moodle":{"lastmodified":"Last modified","name":"Name","error":"Error","info":"Information","yes":"Yes","no":"No","cancel":"Cancel","confirm":"Confirm","areyousure":"Are you sure?","closebuttontitle":"Close","unknownerror":"Unknown error","file":"File","url":"URL","collapseall":"Collapse all","expandall":"Expand all"},"repository":{"type":"Type","size":"Size","invalidjson":"Invalid JSON string","nofilesattached":"No files attached","filepicker":"File picker","logout":"Logout","nofilesavailable":"No files available","norepositoriesavailable":"Sorry, none of your current repositories can return files in the required format.","fileexistsdialogheader":"File exists","fileexistsdialog_editor":"A file with that name has already been attached to the text you are editing.","fileexistsdialog_filemanager":"A file with that name has already been attached","renameto":"Rename to \"{$a}\"","referencesexist":"There are {$a} links to this file","select":"Select"},"admin":{"confirmdeletecomments":"Are you sure you want to delete the selected comment(s)?","confirmation":"Confirmation"},"debug":{"debuginfo":"Debug info","line":"Line","stacktrace":"Stack trace"},"langconfig":{"labelsep":": "}};
+//]]>
+</script>
+<script>
+//<![CDATA[
+(function() {M.util.help_popups.setup(Y);
+ M.util.js_pending('random6ae6081ac21816'); Y.on('domready', function() { M.util.js_complete("init");  M.util.js_complete('random6ae6081ac21816'); });
+})();
+//]]>
+</script>
+
+
+</div>
+
+
+</body></html>

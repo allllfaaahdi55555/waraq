@@ -1,0 +1,36 @@
+---
+import { isbnCopy } from '../i18n/isbn-lookup';
+import { staffText } from '../i18n/staff';
+import { localeFromPath } from '../i18n/ui';
+const locale = localeFromPath(Astro.url.pathname);
+const s = staffText(locale);
+const t = isbnCopy(locale);
+---
+<div class="staff-isbn">
+  <label for="staff-isbn">{s('isbn')}</label>
+  <div class="staff-isbn-controls">
+    <input id="staff-isbn" name="isbn" type="text" dir="ltr" maxlength="50" aria-describedby="staff-isbn-help staff-isbn-error" />
+    <button class="button" type="button" data-isbn-lookup>{t.lookup}</button>
+  </div>
+  <p class="filter-help" id="staff-isbn-help">{s('isbnHelp')}</p>
+  <p class="staff-error" id="staff-isbn-error" data-field-error="isbn" hidden></p>
+  <p class="metadata-note" role="status" data-isbn-status></p>
+  <a class="text-link" data-isbn-external hidden target="_blank" rel="noreferrer">{t.open}</a>
+  <section data-isbn-review aria-labelledby="isbn-review-title" hidden>
+    <h3 id="isbn-review-title" tabindex="-1">{t.review}</h3>
+    <p class="metadata-note">{t.reviewHelp}</p>
+    <div data-isbn-source></div>
+    <ul class="isbn-comparison" role="list" data-isbn-rows></ul>
+    <div class="staff-actions">
+      <button class="button" type="button" data-isbn-select-all>{t.selectAll}</button>
+      <button class="button primary-reading" type="button" data-isbn-apply>{t.apply}</button>
+      <button class="button" type="button" data-isbn-discard>{t.discard}</button>
+    </div>
+  </section>
+  <input type="hidden" name="isbnEvidence" />
+  <details class="staff-disclosure" data-isbn-evidence hidden>
+    <summary>{t.evidence}</summary>
+    <div data-isbn-receipts></div>
+    <div class="staff-checks"><label><input type="checkbox" name="isbnReviewed" />{t.reviewed}</label></div>
+  </details>
+</div>

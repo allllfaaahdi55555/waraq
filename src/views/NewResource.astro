@@ -1,0 +1,14 @@
+---
+import Layout from '../layouts/Layout.astro';
+import WorkingResourceDetails from '../components/WorkingResourceDetails.astro';
+import { localeBase, localeFromPath, useTranslations } from '../i18n/ui';
+const locale = localeFromPath(Astro.url.pathname);
+const t = useTranslations(locale);
+---
+<Layout title={t('catalogue')} description={t('catalogueDescription')} noindex>
+  <article class="container resource-page">
+    <a class="text-link" href={`${localeBase(locale)}catalogue/`}>{t('backCatalogue')}</a>
+    <p data-bundled-detail>{t('noResults')}</p>
+    <WorkingResourceDetails />
+  </article>
+</Layout>

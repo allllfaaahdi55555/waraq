@@ -1,0 +1,9 @@
+---
+import { ChevronDown } from '@lucide/astro';
+import type { HTMLAttributes } from 'astro/types';
+type Props = HTMLAttributes<'select'>;
+---
+<span class="select-control">
+  <select {...Astro.props}><slot /></select>
+  <ChevronDown class="select-chevron" aria-hidden="true" />
+</span>

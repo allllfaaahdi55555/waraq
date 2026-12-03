@@ -1,0 +1,109 @@
+---
+import { Accessibility, Volume2, X } from '@lucide/astro';
+import SelectControl from './SelectControl.astro';
+import { toolsCopy } from '../i18n/tools';
+import { localeBase, localeFromPath } from '../i18n/ui';
+import { accessibilityCopy } from '../i18n/accessibility';
+
+const locale = localeFromPath(Astro.url.pathname);
+const t = accessibilityCopy(locale);
+const choices = [
+  { name: 'size', label: t.textSize, options: [['', t.default], ['large', t.large], ['extra', t.extraLarge]] },
+  { name: 'spacing', label: t.lineSpacing, options: [['', t.default], ['comfortable', t.comfortable], ['spacious', t.spacious]] },
+  { name: 'letters', label: locale === 'ar' ? t.latinSpacing : t.letterSpacing, options: [['', t.default], ['wide', t.wider]] },
+  { name: 'width', label: t.width, options: [['', t.standard], ['narrow', t.narrow]] },
+];
+---
+<button type="button" class="icon-button reading-settings-toggle" id="accessibility-toggle" aria-haspopup="dialog" aria-controls="accessibility-settings" hidden>
+  <Accessibility aria-hidden="true" /><span>{t.readingSettings}</span>
+</button>
+<dialog id="accessibility-settings" class="accessibility-settings" aria-labelledby="accessibility-title">
+  <div class="accessibility-heading">
+    <h2 id="accessibility-title" tabindex="-1" autofocus>{t.settings}</h2>
+    <form method="dialog"><button class="icon-button" aria-label={t.close}><X aria-hidden="true" /></button></form>
+  </div>
+  <form class="accessibility-options">
+    <div class="accessibility-selects">
+      {choices.map(({ name, label, options }) => (
+        <div>
+          <label for={`a11y-${name}`}>{label}</label>
+          <SelectControl id={`a11y-${name}`} name={name}>
+            {options.map(([value, text]) => <option value={value}>{text}</option>)}
+          </SelectControl>
+        </div>
+      ))}
+      <div>
+        <label for="a11y-ruler">{t.ruler}</label>
+        <SelectControl id="a11y-ruler" name="ruler">
+          <option value="off">{t.rulerOff}</option>
+          <option value="band">{t.rulerBand}</option>
+          <option value="mask">{t.rulerMask}</option>
+        </SelectControl>
+      </div>
+    </div>
+    <label class="accessibility-check"><input type="checkbox" name="contrast" value="on" />{t.contrast}</label>
+    <label class="accessibility-check"><input type="checkbox" name="motion" value="on" />{t.motion}</label>
+    <div class="accessibility-dialog-actions">
+      <button class="button primary-reading" type="button" data-dialog-open-dock>
+        <Volume2 aria-hidden="true" />
+        <span>{t.openNarration}</span>
+      </button>
+      <button class="button" type="reset">{t.defaults}</button>
+    </div>
+    <p class="metadata-note">{t.shortcutHint} · {t.rulerHelp}</p>
+  </form>
+  <a class="text-link" href={`${localeBase(locale)}tools/?category=accessibility#tool-accessibility`}>{toolsCopy(locale).assistiveTools}</a>
+</dialog>
+<script>
+  const trigger = document.querySelector<HTMLButtonElement>('#accessibility-toggle');
+  const dialog = document.querySelector<HTMLDialogElement>('#accessibility-settings');
+  const form = dialog?.querySelector<HTMLFormElement>('.accessibility-options');
+  const openDockFromDialog = dialog?.querySelector<HTMLButtonElement>('[data-dialog-open-dock]');
+  if (trigger && dialog && form && typeof dialog.showModal === 'function') {
+    const controls = form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('select, input[type="checkbox"]');
+    const root = document.documentElement;
+    for (const control of controls) {
+      if (control.name === 'ruler') {
+        control.value = root.getAttribute('data-a11y-ruler') ?? 'off';
+        continue;
+      }
+      const value = root.getAttribute(`data-a11y-${control.name}`) ?? '';
+      if (control instanceof HTMLInputElement) control.checked = value === 'on';
+      else control.value = value;
+    }
+    const apply = () => {
+      const values = Object.fromEntries(new FormData(form));
+      let saved: Record<string, unknown> = {};
+      try { saved = JSON.parse(localStorage.getItem('waraq-accessibility') || '{}'); } catch { /* Optional. */ }
+      for (const { name } of controls) {
+        if (name === 'ruler') {
+          const mode = typeof values.ruler === 'string' && values.ruler !== 'off' ? values.ruler : 'off';
+          window.dispatchEvent(new CustomEvent('waraq:ruler-change', { detail: mode }));
+          continue;
+        }
+        const value = values[name];
+        if (typeof value === 'string' && value) {
+          root.setAttribute(`data-a11y-${name}`, value);
+          saved[name] = value;
+        } else {
+          root.removeAttribute(`data-a11y-${name}`);
+          delete saved[name];
+        }
+      }
+      try { localStorage.setItem('waraq-accessibility', JSON.stringify(saved)); } catch { /* Still applies to this page. */ }
+    };
+    form.addEventListener('submit', (event) => event.preventDefault());
+    form.addEventListener('change', apply);
+    form.addEventListener('reset', () => queueMicrotask(apply));
+    trigger.addEventListener('click', () => dialog.showModal());
+    openDockFromDialog?.addEventListener('click', () => {
+      dialog.close();
+      window.dispatchEvent(new CustomEvent('waraq:open-dock'));
+    });
+    for (const shortcut of document.querySelectorAll<HTMLButtonElement>('[data-reading-settings-link]')) {
+      shortcut.addEventListener('click', () => dialog.showModal());
+      shortcut.hidden = false;
+    }
+    trigger.hidden = false;
+  }
+</script>

@@ -1,0 +1,19 @@
+<script is:inline>
+  (() => {
+    const root = document.documentElement;
+    const storageKey = 'waraq-accessibility';
+    let saved;
+    try { saved = JSON.parse(localStorage.getItem(storageKey) || 'null'); } catch { /* Storage is optional. */ }
+    const options = {
+      size: ['large', 'extra'], spacing: ['comfortable', 'spacious'], letters: ['wide'],
+      width: ['narrow'], contrast: ['on'], motion: ['on'], ruler: ['band', 'mask'],
+    };
+    for (const [key, allowed] of Object.entries(options)) {
+      if (allowed.includes(saved?.[key])) root.setAttribute(`data-a11y-${key}`, saved[key]);
+    }
+    const contrast = matchMedia('(prefers-contrast: more)');
+    const syncContrast = () => root.toggleAttribute('data-system-contrast', contrast.matches);
+    syncContrast();
+    contrast.addEventListener?.('change', syncContrast);
+  })();
+</script>

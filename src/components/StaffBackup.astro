@@ -1,0 +1,47 @@
+---
+import { ChevronDown, Download } from '@lucide/astro';
+import { staffText } from '../i18n/staff';
+import { workspaceCopy } from '../i18n/staff-workspace';
+import { localeFromPath } from '../i18n/ui';
+import { draftAreas } from '../lib/staff-backup';
+import { publishedAnnouncements } from '../lib/published-announcements';
+const locale = localeFromPath(Astro.url.pathname);
+const t = workspaceCopy(locale);
+const s = staffText(locale);
+---
+<section class="staff-section" aria-labelledby="staff-backup" data-staff-backup data-announcement-ids={JSON.stringify(publishedAnnouncements.map(({ id }) => id))} hidden>
+  <h2 id="staff-backup" tabindex="-1">{t.backup}</h2>
+  <p class="metadata-note">{t.restoreHelp}</p>
+  <div class="staff-backup-grid">
+    <section aria-labelledby="staff-export-title">
+      <h3 id="staff-export-title">{t.export}</h3>
+      <div class="staff-actions"><button class="button primary-reading" type="button" data-staff-export="complete"><Download aria-hidden="true" />{t.complete}</button></div>
+      <div class="staff-actions">{draftAreas.map((area) => <button class="button" type="button" data-staff-export={area}>{t[area]}</button>)}</div>
+    </section>
+    <section aria-labelledby="staff-restore-title">
+      <h3 id="staff-restore-title">{t.restore}</h3>
+      <form data-staff-restore>
+        <label for="staff-restore-file">{s('chooseBackup')}</label><input type="file" id="staff-restore-file" accept=".json,application/json" required />
+        <div class="staff-actions">
+          <button class="button primary-reading" type="submit">{s('importBackup')}</button>
+          <button class="button" type="button" data-staff-undo-restore hidden>{t.undoRestore}</button>
+        </div>
+      </form>
+    </section>
+  </div>
+  <p class="metadata-note staff-feedback" role="status" data-staff-backup-status></p>
+  <details class="staff-disclosure" data-staff-recovery>
+    <summary><ChevronDown class="disclosure-chevron" aria-hidden="true" />{t.recovery}</summary>
+    <ul class="staff-record-list" role="list">
+      {draftAreas.map((area) => <li data-recovery-area={area}><div class="staff-record-title"><h3>{t[area]}</h3><p class="metadata-note" data-area-state></p></div>
+        <div class="staff-actions" data-area-recovery hidden><button class="button" type="button" data-area-download>{s('recover')}</button><button class="button" type="button" data-area-clear>{s('clear')}</button></div>
+      </li>)}
+    </ul>
+  </details>
+  <section class="staff-handoff" aria-labelledby="staff-handoff-title">
+    <h3 id="staff-handoff-title">{t.handoff}</h3><p class="metadata-note">{t.handoffHelp} {t.scheduling}</p>
+    <div class="staff-actions"><button class="button" type="button" data-staff-handoff>{t.exportReviewed}</button><button class="button" type="button" data-staff-public-tools>{t.toolsPublic}</button></div>
+    <p class="metadata-note staff-feedback" role="status" data-staff-handoff-status></p>
+  </section>
+</section>
+

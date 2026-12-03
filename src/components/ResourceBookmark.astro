@@ -1,0 +1,12 @@
+---
+import { Bookmark, FolderPlus } from '@lucide/astro';
+import { personalCopy } from '../i18n/personal-library';
+import { localeFromPath } from '../i18n/ui';
+interface Props { id: string; title: string; }
+const { id, title } = Astro.props;
+const t = personalCopy(localeFromPath(Astro.url.pathname));
+---
+<div class="personal-bookmark" data-bookmark={id} data-bookmark-title={title} hidden>
+  <button class="button" type="button" data-save aria-pressed="false" aria-label={`${t.save}: \u2068${title}\u2069`}><Bookmark aria-hidden="true" /><span>{t.save}</span></button>
+  <button class="button" type="button" data-organize aria-haspopup="dialog" aria-controls="personal-organize" aria-label={`${t.addTo}: \u2068${title}\u2069`}><FolderPlus aria-hidden="true" /><span>{t.addTo}</span></button>
+</div>

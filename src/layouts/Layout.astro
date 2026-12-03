@@ -1,0 +1,61 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Splash from '../components/Splash.astro';
+import PersonalLibraryControls from '../components/PersonalLibraryControls.astro';
+import ThemeScript from '../components/ThemeScript.astro';
+import AccessibilityScript from '../components/AccessibilityScript.astro';
+import AccessibilityDock from '../components/AccessibilityDock.astro';
+import CommandPalette from '../components/CommandPalette.astro';
+import '../styles/global.css';
+import '../styles/accessibility.css';
+import { localeFromPath, localeBase, pageInLocale, useTranslations } from '../i18n/ui';
+
+interface Props {
+  title: string;
+  description: string;
+  lang?: string;
+  dir?: 'ltr' | 'rtl';
+  reading?: boolean;
+  showDock?: boolean;
+  preconnectCovers?: boolean;
+  noindex?: boolean;
+}
+const locale = localeFromPath(Astro.url.pathname);
+const t = useTranslations(locale);
+const { title, description, lang = locale, dir = locale === 'ar' ? 'rtl' : 'ltr', reading = false, showDock = !reading, preconnectCovers = false, noindex = false } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const localizedHref = (language: typeof locale) => {
+  const path = pageInLocale(Astro.url.pathname, language);
+  return Astro.site ? new URL(path, Astro.site).href : path;
+};
+---
+<!doctype html>
+<html lang={lang} dir={dir}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#fffdf7" />
+    <ThemeScript />
+    <AccessibilityScript />
+    {preconnectCovers && <link rel="preconnect" href="https://covers.openlibrary.org" />}
+    <link rel="icon" type="image/svg+xml" href={`${base}assets/waraq-logo.svg`} />
+    {Astro.site && <link rel="canonical" href={localizedHref(locale)} />}
+    <link rel="alternate" hreflang="en" href={localizedHref('en')} />
+    <link rel="alternate" hreflang="ar" href={localizedHref('ar')} />
+    <title>{title} | {t('brand')}</title>
+  </head>
+  <body>
+    <div class="reading-progress" aria-hidden="true"></div>
+    {Astro.url.pathname === localeBase(locale) && <Splash />}
+    <a class="skip-link" href="#main">{t('skip')}</a>
+    {!reading && <Header />}
+    <main id="main" tabindex="-1"><slot /></main>
+    {!reading && <Footer />}
+    <PersonalLibraryControls />
+    {showDock && <AccessibilityDock />}
+    <CommandPalette />
+  </body>
+</html>

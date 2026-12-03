@@ -1,0 +1,49 @@
+---
+import SelectControl from './SelectControl.astro';
+import { toolsCopy } from '../i18n/tools';
+import type { Locale } from '../i18n/ui';
+import { toolOptions } from '../lib/tool-options';
+const { locale } = Astro.props as { locale: Locale };
+const t = toolsCopy(locale);
+const fields = [
+  { name: 'id', label: t.id, required: true }, { name: 'name', label: t.name, required: true, dir: 'auto' },
+  { name: 'url', label: t.url, type: 'url', required: true }, { name: 'alternativeUrl', label: t.alternativeUrl, type: 'url' },
+];
+const textGroups = [
+  { name: 'description', label: t.description, required: true, max: 1800 },
+  { name: 'keywords', label: t.keywords, required: true, max: 1000 },
+  { name: 'limits', label: t.limits, max: 1800 },
+];
+const numbers = [
+  ['grades.min', t.gradeMin, 5, 12], ['grades.max', t.gradeMax, 5, 12],
+  ['minAge', t.minAge, 1, 120], ['permissionUnder', t.permissionUnder, 1, 120], ['recommendedAge', t.recommendedAge, 1, 120],
+] as const;
+const facets = ['category', 'audience', 'cost', 'account', 'delivery'] as const;
+---
+<form data-tool-editor novalidate>
+  <fieldset class="staff-fields" aria-label={t.edit}>
+    {fields.map(({ name, label, type, required, dir }) => <div class="staff-field"><label for={`tool-edit-${name}`}>{label}</label><input id={`tool-edit-${name}`} name={name} type={type ?? 'text'} dir={dir === 'auto' ? 'auto' : 'ltr'} maxlength={type === 'url' ? 2048 : name === 'id' ? 120 : 160} required={required} /></div>)}
+    {facets.map((key) => <div class="staff-field"><label for={`tool-edit-${key}`}>{t[key]}</label><SelectControl name={key} id={`tool-edit-${key}`}>
+      {toolOptions[key].map((value) => <option value={value} selected={value === 'unknown'}>{t[value]}</option>)}
+    </SelectControl></div>)}
+    <fieldset class="staff-subjects"><legend>{t.languages}</legend><div class="staff-checks">{toolOptions.languages.map((lang) => <label><input name="languages" type="checkbox" value={lang} />{t[lang]}</label>)}</div></fieldset>
+    {textGroups.flatMap(({ name, label, required, max }) => (['en', 'ar'] as const).map((lang) => <div class="staff-field">
+      <label for={`tool-edit-${name}-${lang}`}>{label} ({t[lang]})</label><textarea id={`tool-edit-${name}-${lang}`} name={`${name}.${lang}`} lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'} rows="2" maxlength={max} required={required}></textarea>
+    </div>))}
+    <details class="staff-disclosure staff-wide" open>
+      <summary>{t.metadata}</summary>
+      <div class="staff-fields">
+        {numbers.map(([name, label, min, max]) => <div><label for={`tool-edit-${name}`}>{label}</label><input id={`tool-edit-${name}`} name={name} type="number" min={min} max={max} /></div>)}
+        <div><label for="tool-edit-resourceId">{t.resourceId}</label><input id="tool-edit-resourceId" name="resourceId" dir="ltr" maxlength="120" /></div>
+        <div><label for="tool-edit-reviewedOn">{t.reviewedOn}</label><input id="tool-edit-reviewedOn" name="reviewedOn" type="date" /></div>
+        <div class="staff-field staff-wide"><label for="tool-edit-sources">{t.sources}</label><textarea id="tool-edit-sources" name="sources" dir="ltr" rows="3"></textarea></div>
+      </div>
+    </details>
+    <div class="staff-checks"><label><input name="featured" type="checkbox" />{t.featured}</label></div>
+  </fieldset>
+  <p class="staff-error" role="status" data-tool-edit-status></p>
+  <p class="metadata-note" role="status" data-tool-duplicate-warning></p>
+  <div class="staff-actions">
+    <button class="button primary-reading" type="submit">{t.saveRecord}</button>
+  </div>
+</form>

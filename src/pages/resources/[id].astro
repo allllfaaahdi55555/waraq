@@ -1,0 +1,9 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Resource from '../../views/Resource.astro';
+import type { ResourceDiscovery } from '../../lib/related-resources';
+import { resourcePaths } from '../../lib/resource-routes';
+export const getStaticPaths = resourcePaths;
+interface Props { resource: CollectionEntry<'resources'>; discovery: ResourceDiscovery; }
+---
+<Resource {...Astro.props} />

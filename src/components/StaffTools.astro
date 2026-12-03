@@ -1,0 +1,45 @@
+---
+import { ChevronDown, Plus, X } from '@lucide/astro';
+import SelectControl from './SelectControl.astro';
+import StaffToolForm from './StaffToolForm.astro';
+import { localeFromPath } from '../i18n/ui';
+import { toolsCopy } from '../i18n/tools';
+import { publishedTools } from '../lib/published-tools';
+import { toolOptions } from '../lib/tool-options';
+const locale = localeFromPath(Astro.url.pathname);
+const t = toolsCopy(locale);
+---
+<section class="staff-section" id="staff-tools" aria-labelledby="staff-tools-title" data-staff-tools data-public-tools={JSON.stringify(publishedTools)} hidden>
+  <div class="staff-section-heading">
+    <h2 id="staff-tools-title" tabindex="-1">{t.manage}</h2>
+    <button type="button" class="button primary-reading" data-create-tool aria-haspopup="dialog"><Plus aria-hidden="true" />{t.create}</button>
+  </div>
+  <div class="staff-filters">
+    <div class="staff-search"><label for="staff-tool-search">{t.search}</label><input id="staff-tool-search" type="search" dir="auto" maxlength="300" /></div>
+    <div class="staff-search"><label for="staff-tool-category">{t.category}</label><SelectControl id="staff-tool-category"><option value="">{t.all}</option>{toolOptions.category.map((key) => <option value={key}>{t[key]}</option>)}</SelectControl></div>
+    <div class="staff-search"><label for="staff-tool-review">{t.review}</label><SelectControl id="staff-tool-review"><option value="">{t.all}</option><option value="sources">{t.needsSources}</option><option value="featured">{t.featured}</option></SelectControl></div>
+  </div>
+  <h3 class="metadata-note">{t.local}</h3>
+  <ul class="staff-record-list" role="list" data-tool-drafts></ul>
+  <p class="metadata-note" data-no-tool-drafts hidden>{t.noDrafts}</p>
+  <details class="staff-disclosure" data-public-tool-panel>
+    <summary><ChevronDown class="disclosure-chevron" aria-hidden="true" />{t.published}</summary>
+    <ul class="staff-record-list" role="list" data-tool-public></ul>
+    <p class="metadata-note" data-no-public-tools hidden>{t.empty}</p>
+  </details>
+  <p class="staff-error" role="status" data-tool-storage-status></p>
+  <p class="metadata-note" role="status" data-tool-status></p>
+  <template data-tool-row>
+    <li><div class="staff-record-title"><h3><bdi data-tool-name></bdi></h3><p class="metadata-note" data-tool-meta></p><p class="metadata-note" data-tool-issues hidden></p></div>
+      <div class="staff-actions">
+        <button class="button" type="button" data-tool-action="edit" aria-haspopup="dialog">{t.edit}</button>
+        <button class="button" type="button" data-tool-action="duplicate" aria-haspopup="dialog">{t.duplicate}</button>
+        <button class="button" type="button" data-tool-action="delete">{t.delete}</button>
+      </div>
+    </li>
+  </template>
+  <dialog class="staff-dialog staff-editor" data-tool-editor-dialog aria-labelledby="staff-tool-editor-title">
+    <div class="staff-dialog-heading"><h2 id="staff-tool-editor-title" tabindex="-1">{t.create}</h2><button class="icon-button" type="button" data-tool-editor-close aria-label={t.close}><X aria-hidden="true" /></button></div>
+    <StaffToolForm locale={locale} />
+  </dialog>
+</section>

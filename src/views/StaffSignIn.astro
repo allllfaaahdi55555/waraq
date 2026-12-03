@@ -1,0 +1,176 @@
+---
+import { KeyRound, ShieldCheck } from '@lucide/astro';
+import Layout from '../layouts/Layout.astro';
+import ServicePlate from '../components/ServicePlate.astro';
+import { staffAuthCopy } from '../i18n/staff-auth';
+import { localeBase, localeFromPath } from '../i18n/ui';
+import { DEMO_STAFF_EMAIL, DEMO_STAFF_PASSCODE } from '../lib/staff-auth';
+
+const locale = localeFromPath(Astro.url.pathname);
+const base = localeBase(locale);
+const t = staffAuthCopy(locale);
+---
+<Layout title={t.title} description={t.description} noindex>
+  <div class="container staff-auth-page" data-staff-signin data-staff-url={`${base}staff/`}>
+    <div class="staff-auth-grid">
+      <div class="staff-auth-panel">
+        <header class="page-intro">
+          <h1>{t.heading}</h1>
+          <p class="lead">{t.lead}</p>
+        </header>
+
+        <div class="staff-auth-already" data-auth-already hidden>
+          <p data-auth-already-text></p>
+          <div class="staff-actions">
+            <a class="button primary-reading" href={`${base}staff/`}>{t.openDashboard}</a>
+            <button type="button" class="button" data-auth-signout>{t.signOut}</button>
+          </div>
+        </div>
+
+        <section class="staff-demo-card" aria-labelledby="demo-account-title">
+          <h2 id="demo-account-title"><ShieldCheck aria-hidden="true" />{t.demoBannerTitle}</h2>
+          <p>{t.demoBannerNote}</p>
+          <dl class="staff-demo-credentials">
+            <div><dt>{t.email}</dt><dd dir="ltr"><code>{DEMO_STAFF_EMAIL}</code></dd></div>
+            <div><dt>{t.passcode}</dt><dd dir="ltr"><code>{DEMO_STAFF_PASSCODE}</code></dd></div>
+          </dl>
+          <button
+            type="button"
+            class="button"
+            data-fill-demo
+            data-demo-email={DEMO_STAFF_EMAIL}
+            data-demo-passcode={DEMO_STAFF_PASSCODE}
+          >
+            <KeyRound aria-hidden="true" />
+            <span>{t.fillDemo}</span>
+          </button>
+        </section>
+
+        <form class="staff-auth-form" data-signin-form novalidate>
+          <div>
+            <label for="staff-email">{t.email}</label>
+            <input id="staff-email" name="email" type="email" dir="ltr" autocomplete="username" required />
+          </div>
+          <div>
+            <label for="staff-passcode">{t.passcode}</label>
+            <input id="staff-passcode" name="passcode" type="password" dir="ltr" autocomplete="current-password" required />
+          </div>
+          <p class="staff-error" role="status" aria-live="polite" data-signin-status></p>
+          <button type="submit" class="button primary-reading">{t.submit}</button>
+        </form>
+      </div>
+
+      <ServicePlate media="staff" class="staff-auth-plate" />
+    </div>
+  </div>
+</Layout>
+
+<script>
+  import { staffAuthCopy } from '../i18n/staff-auth';
+  import { signInStaff, signOutStaff, watchStaffSession } from '../lib/staff-auth';
+
+  const host = document.querySelector<HTMLElement>('[data-staff-signin]');
+  if (host) {
+    const locale = document.documentElement.lang === 'ar' ? 'ar' : 'en';
+    const t = staffAuthCopy(locale);
+    const staffUrl = host.dataset.staffUrl!;
+    const form = host.querySelector<HTMLFormElement>('[data-signin-form]')!;
+    const emailInput = host.querySelector<HTMLInputElement>('#staff-email')!;
+    const passInput = host.querySelector<HTMLInputElement>('#staff-passcode')!;
+    const fillBtn = host.querySelector<HTMLButtonElement>('[data-fill-demo]')!;
+    const status = host.querySelector<HTMLElement>('[data-signin-status]')!;
+    const already = host.querySelector<HTMLElement>('[data-auth-already]')!;
+    const alreadyText = host.querySelector<HTMLElement>('[data-auth-already-text]')!;
+    const signOutBtn = host.querySelector<HTMLButtonElement>('[data-auth-signout]')!;
+
+    fillBtn.addEventListener('click', () => {
+      emailInput.value = fillBtn.dataset.demoEmail!;
+      passInput.value = fillBtn.dataset.demoPasscode!;
+      status.textContent = '';
+      form.querySelector<HTMLButtonElement>('button[type="submit"]')?.focus();
+    });
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      status.textContent = '';
+      const result = await signInStaff(emailInput.value, passInput.value);
+      if (result === 'ok') {
+        window.location.assign(staffUrl);
+      } else if (result === 'invalid') {
+        status.textContent = t.invalidCredentials;
+        emailInput.focus();
+      } else {
+        status.textContent = t.storageError;
+      }
+    });
+
+    signOutBtn.addEventListener('click', () => { void signOutStaff(); });
+
+    watchStaffSession((session) => {
+      already.hidden = !session;
+      form.hidden = Boolean(session);
+      if (session) {
+        alreadyText.textContent = t.alreadySignedIn.replace('{name}', session.profile.name[locale]);
+      }
+    });
+  }
+</script>
+
+<style>
+  .staff-auth-page { padding-block: var(--space-4) var(--space-6); }
+  .staff-auth-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: var(--space-4);
+    align-items: start;
+  }
+  .staff-auth-panel { display: grid; gap: var(--space-3); }
+  .staff-auth-panel .editorial-kicker { margin-block-end: var(--space-1); }
+  .staff-demo-card {
+    padding: var(--space-2);
+    border: 1px solid var(--line);
+    border-inline-start: 3px solid var(--brass);
+    background: var(--surface-paper);
+    display: grid;
+    gap: var(--space-1);
+  }
+  .staff-demo-card h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.15rem;
+  }
+  .staff-demo-card h2 svg { inline-size: 1.1rem; block-size: 1.1rem; color: var(--brass); }
+  .staff-demo-card p { color: var(--ink-muted); font-size: 0.9rem; }
+  .staff-demo-credentials {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-1) var(--space-2);
+    margin: 0.25rem 0;
+  }
+  .staff-demo-credentials dt { font-size: 0.78rem; color: var(--ink-muted); }
+  .staff-demo-credentials dd { margin: 0; font-size: 0.9rem; }
+  .staff-demo-card .button { inline-size: fit-content; gap: var(--space-1); min-block-size: 2.6rem; }
+  .staff-auth-form {
+    padding: var(--space-3);
+    border: 1px solid var(--line);
+    background: var(--surface-paper);
+    display: grid;
+    gap: var(--space-2);
+  }
+  .staff-auth-already {
+    padding: var(--space-2);
+    border: 1px solid var(--accent);
+    background: var(--surface-sage);
+    display: grid;
+    gap: var(--space-1);
+  }
+  .staff-auth-plate { aspect-ratio: 4 / 5; }
+  @media (max-width: 56rem) {
+    .staff-auth-grid { grid-template-columns: minmax(0, 1fr); }
+    .staff-auth-plate { aspect-ratio: 16 / 9; }
+  }
+  @media (max-width: 36rem) {
+    .staff-demo-credentials { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

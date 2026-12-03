@@ -1,0 +1,9 @@
+---
+import { archivedAnnouncements, currentAnnouncements, publishedAnnouncements } from '../lib/published-announcements';
+---
+<template data-working-announcement-seed data-records={JSON.stringify(publishedAnnouncements.filter(({ state }) => state !== 'draft'))} data-direct={JSON.stringify([...currentAnnouncements, ...archivedAnnouncements].map(({ id }) => id))}></template>
+<script>
+  import { mountWorkingAnnouncements } from '../lib/working-announcements';
+  const host = document.querySelector<HTMLElement>('[data-device-mode]');
+  if (host) mountWorkingAnnouncements(host);
+</script>

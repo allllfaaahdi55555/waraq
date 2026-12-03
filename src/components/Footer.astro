@@ -1,0 +1,45 @@
+---
+import { homeCopy } from '../i18n/home';
+import { localeFromPath, useTranslations } from '../i18n/ui';
+import { isCurrentPage, libraryNavigation } from '../lib/library-navigation';
+const locale = localeFromPath(Astro.url.pathname);
+const t = useTranslations(locale);
+const copy = homeCopy(locale);
+const nav = libraryNavigation(locale);
+const groups = [
+  { label: copy.explore, links: nav.explore },
+  { label: copy.libraryServices, links: nav.services },
+  { label: copy.aboutPolicies, links: nav.about },
+  { label: copy.staffData, links: nav.staff },
+];
+---
+<footer class="site-footer">
+  <div class="container library-footer">
+    <div class="footer-identity">
+      <a class="brand" href={nav.home.href} aria-label={t('homeLink')}>
+        <img class="brand-logo" src={`${import.meta.env.BASE_URL}assets/waraq-logo.svg`} width="52" height="64" alt="" />
+        <strong>{t('brand')}</strong>
+      </a>
+      <p>{t('footerDescription')}</p>
+    </div>
+    <nav class="footer-map" aria-label={t('libraryNav')}>
+      {groups.map(({ label, links }) => <div>
+        <h2>{label}</h2>
+        <ul role="list">{links.map(({ label, href }) => <li><a href={href} aria-current={isCurrentPage(Astro.url.pathname, href) ? 'page' : undefined}>{label}</a></li>)}</ul>
+      </div>)}
+    </nav>
+  </div>
+</footer>
+<style>
+  .library-footer { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 4fr); gap: var(--space-4); }
+  .footer-identity p { color: var(--ink-muted); font-size: 0.85rem; margin-block-start: var(--space-1); }
+  .footer-map { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-2); }
+  .footer-map h2 { font-size: 0.95rem; font-weight: 500; text-wrap: wrap; letter-spacing: normal; }
+  .footer-map ul { list-style: none; margin: var(--space-1) 0 0; padding: 0; }
+  .footer-map a { line-height: 1.4; }
+  @media (max-width: 56rem) {
+    .library-footer { grid-template-columns: minmax(0, 1fr); }
+    .footer-map { border-block-start: 1px solid var(--line); padding-block-start: var(--space-3); }
+  }
+  @media (max-width: 36rem) { .footer-map { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>

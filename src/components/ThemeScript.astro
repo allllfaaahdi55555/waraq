@@ -1,0 +1,32 @@
+<script is:inline>
+  (() => {
+    const root = document.documentElement;
+    const system = matchMedia('(prefers-color-scheme: dark)');
+    let choice = null;
+    const readChoice = () => {
+      try {
+        const value = localStorage.getItem('waraq-theme');
+        choice = value === 'light' || value === 'dark' ? value : null;
+      } catch { /* Retain the in-memory choice when storage is unavailable. */ }
+    };
+    const apply = () => {
+      const theme = choice || (system.matches ? 'dark' : 'light');
+      root.dataset.theme = theme;
+      root.style.colorScheme = theme;
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#292f28' : '#fffdf7');
+      document.dispatchEvent(new Event('waraq:themechange'));
+    };
+    readChoice();
+    apply();
+    document.addEventListener('waraq:theme-toggle', () => {
+      choice = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem('waraq-theme', choice); } catch { /* Theme still works without storage. */ }
+      apply();
+    });
+    system.addEventListener('change', () => { if (!choice) apply(); });
+    window.addEventListener('storage', (event) => {
+      if (event.key === 'waraq-theme' || event.key === null) { readChoice(); apply(); }
+    });
+    window.addEventListener('pageshow', () => { readChoice(); apply(); });
+  })();
+</script>

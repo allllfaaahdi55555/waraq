@@ -1,0 +1,222 @@
+---
+import { ArrowRight, BookOpen, Compass, Moon, Search, Sparkles, Volume2, X } from '@lucide/astro';
+import { localeBase, localeFromPath, pageInLocale, useTranslations } from '../i18n/ui';
+import { libraryNavigation } from '../lib/library-navigation';
+import { personalCopy } from '../i18n/personal-library';
+import { accessibilityCopy } from '../i18n/accessibility';
+
+const locale = localeFromPath(Astro.url.pathname);
+const base = localeBase(locale);
+const t = useTranslations(locale);
+const nav = libraryNavigation(locale);
+const a11y = accessibilityCopy(locale);
+const personal = personalCopy(locale);
+const otherLocale = locale === 'ar' ? 'en' : 'ar';
+const switchHref = pageInLocale(Astro.url.pathname, otherLocale);
+const placeholder = locale === 'ar' ? 'ابحث في الفهرس أو انتقل إلى قسم…' : 'Search the catalogue or jump to a section…';
+const title = locale === 'ar' ? 'الانتقال السريع' : 'Quick jump';
+const actionsLabel = locale === 'ar' ? 'أدوات سريعة' : 'Quick actions';
+const sectionsLabel = locale === 'ar' ? 'أقسام المكتبة' : 'Library sections';
+const quickLinks = [
+  nav.home,
+  ...nav.explore,
+  { label: personal.title, href: `${base}my-library/` },
+  ...nav.services,
+  ...nav.about,
+  { label: locale === 'ar' ? 'لوحة الموظفين' : 'Staff dashboard', href: `${base}staff/` },
+];
+---
+<dialog id="command-palette" class="command-palette" aria-labelledby="command-palette-title">
+  <div class="command-header">
+    <h2 id="command-palette-title"><Compass aria-hidden="true" /><span>{title}</span></h2>
+    <form method="dialog"><button class="icon-button" aria-label={a11y.close}><X aria-hidden="true" /></button></form>
+  </div>
+
+  <form class="command-search" action={`${base}catalogue/`} method="get" role="search">
+    <label for="command-query" class="visually-hidden">{t('searchCatalogue')}</label>
+    <input id="command-query" name="q" type="search" dir="auto" placeholder={placeholder} autocomplete="off" data-command-input />
+    <button type="submit" class="button primary-reading">
+      <Search aria-hidden="true" />
+      <span>{t('search')}</span>
+    </button>
+  </form>
+
+  <div class="command-body">
+    <div class="command-group">
+      <h3>{actionsLabel}</h3>
+      <div class="command-actions">
+        <button type="button" class="button" data-cmd-action="dock">
+          <Volume2 aria-hidden="true" />
+          <span>{a11y.openNarration}</span>
+        </button>
+        <button type="button" class="button" data-cmd-action="ruler">
+          <BookOpen aria-hidden="true" />
+          <span>{a11y.ruler}</span>
+        </button>
+        <button type="button" class="button" data-cmd-action="theme">
+          <Moon aria-hidden="true" />
+          <span>{locale === 'ar' ? 'تبديل المظهر' : 'Toggle theme'}</span>
+        </button>
+        <a class="button" href={switchHref} data-locale-link>
+          <Sparkles aria-hidden="true" />
+          <span>{locale === 'ar' ? 'English' : 'عربي'}</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="command-group">
+      <h3>{sectionsLabel}</h3>
+      <ul class="command-links" role="list" data-command-links>
+        {quickLinks.map(({ label, href }) => (
+          <li data-cmd-label={label.toLowerCase()}>
+            <a href={href}>
+              <span>{label}</span>
+              <ArrowRight class="direction-arrow" aria-hidden="true" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const palette = document.querySelector<HTMLDialogElement>('#command-palette');
+  const openBtns = document.querySelectorAll<HTMLButtonElement>('[data-open-command-palette]');
+  if (palette && typeof palette.showModal === 'function') {
+    const input = palette.querySelector<HTMLInputElement>('[data-command-input]')!;
+    const rows = [...palette.querySelectorAll<HTMLLIElement>('[data-command-links] > li')];
+
+    const openPalette = () => {
+      if (!palette.open) palette.showModal();
+      input.focus();
+      input.select();
+    };
+
+    for (const btn of openBtns) {
+      btn.hidden = false;
+      btn.addEventListener('click', openPalette);
+    }
+
+    input.addEventListener('input', () => {
+      const q = input.value.trim().toLowerCase();
+      for (const row of rows) {
+        const text = row.dataset.cmdLabel ?? '';
+        row.hidden = Boolean(q && !text.includes(q));
+      }
+    });
+
+    palette.addEventListener('click', (event) => {
+      if (event.target === palette) palette.close();
+      const actionBtn = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-cmd-action]');
+      if (!actionBtn) return;
+      const action = actionBtn.dataset.cmdAction;
+      palette.close();
+      if (action === 'dock') {
+        window.dispatchEvent(new CustomEvent('waraq:open-dock'));
+      } else if (action === 'ruler') {
+        const current = document.documentElement.getAttribute('data-a11y-ruler');
+        const next = current ? 'off' : 'band';
+        window.dispatchEvent(new CustomEvent('waraq:ruler-change', { detail: next }));
+      } else if (action === 'theme') {
+        document.dispatchEvent(new Event('waraq:theme-toggle'));
+      }
+    });
+
+    window.addEventListener('keydown', (event) => {
+      if (event.altKey && !event.ctrlKey && !event.metaKey && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        if (palette.open) palette.close();
+        else openPalette();
+      }
+    });
+  }
+</script>
+
+<style>
+  .command-palette {
+    inline-size: min(38rem, calc(100% - 1.5rem));
+    max-block-size: calc(100dvh - 2rem);
+    padding: 0;
+    background: var(--surface-paper);
+    color: var(--ink);
+    border: 1px solid var(--control-line);
+    box-shadow: 0 1rem 3rem rgba(18, 24, 20, 0.25);
+    overflow: hidden;
+  }
+  .command-palette::backdrop { background: #131a168c; }
+  .command-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem var(--space-2);
+    border-block-end: 1px solid var(--line);
+  }
+  .command-header h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.15rem;
+  }
+  .command-header svg { inline-size: 1rem; block-size: 1rem; color: var(--brass); }
+  .command-search {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: var(--space-2);
+    border-block-end: 1px solid var(--line);
+    background: var(--surface-soft);
+  }
+  .command-search .button { gap: 0.4rem; border-inline-start: 0; }
+  .command-body {
+    padding: var(--space-2);
+    overflow: auto;
+    max-block-size: 62dvh;
+    display: grid;
+    gap: var(--space-2);
+  }
+  .command-group h3 {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--ink-muted);
+    margin-block-end: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  html:lang(ar) .command-group h3 { letter-spacing: 0; text-transform: none; font-size: 0.85rem; }
+  .command-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+  .command-actions .button {
+    justify-content: start;
+    min-block-size: 2.6rem;
+    padding: 0.45rem 0.75rem;
+    font-size: 0.85rem;
+    gap: 0.5rem;
+  }
+  .command-actions svg { inline-size: 0.95rem; block-size: 0.95rem; color: var(--accent); }
+  .command-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-block-start: 1px solid var(--line);
+  }
+  .command-links a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.6rem 0.5rem;
+    min-block-size: 2.6rem;
+    text-decoration: none;
+    border-block-end: 1px solid var(--line);
+    font-size: 0.9rem;
+  }
+  .command-links a:hover { background: var(--surface-soft); color: var(--accent); }
+  .command-links svg { inline-size: 0.95rem; block-size: 0.95rem; color: var(--ink-muted); }
+  @media (max-width: 36rem) {
+    .command-actions, .command-links { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

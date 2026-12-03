@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Waraq · Bilingual style frame</title>
+  <link rel="stylesheet" href="film.css">
+  <style>
+    #film{color:var(--paper);background:#263b30}.band{position:absolute;inset:0 0 0 50%;background:#314938}
+    .hero-rule{z-index:2}.hero-index{z-index:2}.languages{position:absolute;top:150px;left:108px;right:108px;display:flex;justify-content:space-between;align-items:baseline}
+    h1{font-size:79px;font-weight:500;letter-spacing:-.06em}h1[lang=ar]{font-family:Plex Arabic,sans-serif;font-size:75px;letter-spacing:0}
+    .plates{display:grid;grid-template-columns:repeat(2,820px);gap:64px;position:absolute;top:310px;left:108px}
+    figure{position:relative;height:529px;background:#faf8f2;box-shadow:0 16px 35px #14221953;outline:1px solid #eee8d266;overflow:hidden}
+    figure img{width:100%}.language-foot{position:absolute;top:870px;left:108px;right:108px;display:flex;justify-content:space-between;color:#d7dfcc}
+    .bridge{position:absolute;display:grid;place-items:center;top:531px;left:928px;width:64px;height:64px;background:#ecebdb;color:#26362b;border:1px solid #d3d8c6}
+    .bridge svg{width:26px;height:26px}.rule-foot{position:absolute;top:945px;left:108px;right:108px;height:1px;background:#e8ecdb45}
+    .footnote{position:absolute;left:108px;top:978px;color:#c3d0bc}
+  </style>
+</head>
+<body>
+  <main id="film">
+    <div class="band"></div>
+    <div class="hero-index micro"><span>Waraq / ورق</span><span>Language switch</span></div><div class="hero-rule"></div>
+    <div class="languages"><h1>The same search.</h1><h1 lang="ar" dir="rtl">البحث نفسه.</h1></div>
+    <div class="plates">
+      <figure><img src="assets/captures/catalogue-en.png" alt="English Waraq catalogue with the query Earth"></figure>
+      <figure><img src="assets/captures/catalogue-ar.png" alt="Arabic Waraq catalogue with the same query Earth"></figure>
+    </div>
+    <div class="bridge" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 10h20m-5-5 5 5-5 5M24 18H4m5-5-5 5 5 5"/></svg></div>
+    <div class="language-foot micro"><span>01 / English</span><span lang="ar" dir="rtl">العربية / 02</span></div>
+    <div class="rule-foot"></div><p class="footnote micro">Catalogue &nbsp; / &nbsp; English and Arabic interfaces</p>
+  </main>
+</body>
+</html>

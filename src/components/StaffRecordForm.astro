@@ -1,0 +1,95 @@
+---
+import { ChevronDown } from '@lucide/astro';
+import StaffField from './StaffField.astro';
+import StaffIsbnLookup from './StaffIsbnLookup.astro';
+import { isbnCopy } from '../i18n/isbn-lookup';
+import { localeFromPath, term, useTranslations } from '../i18n/ui';
+import { staffText } from '../i18n/staff';
+import { resourceSubjects, resourceFormats, sourceAccessKinds } from '../lib/resource-fields';
+const locale = localeFromPath(Astro.url.pathname);
+const t = useTranslations(locale);
+const s = staffText(locale);
+const isbn = isbnCopy(locale);
+const blank = { value: '', label: s('choose') };
+const grades = [blank, ...Array.from({ length: 8 }, (_, index) => ({ value: index + 5, label: index + 5 }))];
+---
+<form id="staff-form" autocomplete="off" novalidate>
+  <input type="hidden" name="correctionFor" />
+  <p class="metadata-note" data-possible-duplicate role="status" aria-atomic="true"></p>
+  <p class="metadata-note">{s('requiredHelp')}</p>
+  <p id="staff-form-errors" class="staff-error" role="alert"></p>
+  <StaffIsbnLookup />
+  <fieldset class="staff-fields" aria-label={s('editor')}>
+    <StaffField name="title" label={t('title')} required max={400} />
+    <StaffField name="subtitle" label={isbn.subtitle} max={400} />
+    <StaffField name="alternativeTitle" label={s('alternativeTitle')} max={400} />
+    <StaffField name="creator" label={t('creator')} max={300} />
+    <StaffField name="creatorType" label={s('creatorType')} options={[{ value: '', label: s('unspecified') }, { value: 'personal', label: s('personal') }, { value: 'corporate', label: s('corporate') }]} />
+    <StaffField name="format" label={t('resourceType')} required options={[blank, ...resourceFormats.map((value) => ({ value, label: term(value, locale) }))]} />
+    <StaffField name="publisher" label={t('publisher')} max={300} />
+    <StaffField name="languageName" label={s('languageName')} required max={100} />
+    <StaffField name="languageCode" label={s('languageCode')} help={s('langHelp')} required max={3} dir="ltr" />
+    <StaffField name="description" label={s('description')} type="textarea" required max={4000} />
+  </fieldset>
+  <fieldset class="staff-fields">
+    <legend>{s('classification')}</legend>
+    <fieldset class="staff-subjects staff-wide" aria-describedby="staff-subjects-error">
+      <legend>{t('waraqSubjects')} <span aria-hidden="true">*</span></legend>
+      <div class="staff-checks">
+        {resourceSubjects.map((subject) => <label><input type="checkbox" name="subjects" value={subject} aria-describedby="staff-subjects-error" /> {term(subject, locale)}</label>)}
+      </div>
+      <p class="staff-error" id="staff-subjects-error" data-field-error="subjects" hidden></p>
+    </fieldset>
+    <StaffField name="gradeMin" label={`${t('gradeRange')} — ${t('from')}`} required options={grades} />
+    <StaffField name="gradeMax" label={`${t('gradeRange')} — ${t('to')}`} required options={grades} />
+  </fieldset>
+  <fieldset class="staff-fields">
+    <legend>{s('access')}</legend>
+    <StaffField name="source" label={s('sourceUrl')} type="url" required max={2048} />
+    <StaffField name="accessKind" label={s('accessKind')} required options={[blank, ...sourceAccessKinds.map((value) => ({ value, label: t(`access.${value}`) }))]} />
+    <StaffField name="provider" label={s('provider')} max={300} />
+    <StaffField name="readingUrl" label={s('readingUrl')} help={s('readingHelp')} type="url" max={2048} />
+    <StaffField name="pdfUrl" label={s('pdfUrl')} type="url" max={2048} />
+    <StaffField name="epubUrl" label={s('epubUrl')} type="url" max={2048} />
+    <StaffField name="accessNote" label={s('accessNote')} type="textarea" max={1000} />
+    <StaffField name="rights" label={s('rights')} help={s('rightsHelp')} type="textarea" max={1600} />
+    <StaffField name="rightsUrl" label={s('rightsUrl')} type="url" max={2048} />
+  </fieldset>
+  <details class="staff-disclosure">
+    <summary><ChevronDown class="disclosure-chevron" aria-hidden="true" />{s('bibliography')}</summary>
+    <div class="staff-fields">
+      <StaffField name="publicationDate" label={s('publicationDate')} help={s('dateHelp')} dir="ltr" max={10} />
+      <StaffField name="edition" label={t('edition')} max={400} />
+      <StaffField name="publicationPlace" label={isbn.publicationPlace} max={300} />
+      <StaffField name="editionReference" label={isbn.editionReference} type="url" max={2048} />
+      <StaffField name="isbnQualifier" label={s('isbnQualifier')} max={160} />
+      <StaffField name="gutenberg" label={s('gutenberg')} dir="ltr" max={20} />
+      <StaffField name="contributors" label={s('contributors')} help={s('onePerLine')} type="textarea" max={9030} />
+    </div>
+  </details>
+  <details class="staff-disclosure">
+    <summary><ChevronDown class="disclosure-chevron" aria-hidden="true" />{t('dewey')}</summary>
+    <p class="filter-help">{s('ddcIntro')}</p>
+    <div class="staff-fields">
+      <StaffField name="ddc" label={t('sourceNotation')} dir="ltr" max={60} />
+      <StaffField name="ddcEdition" label={s('ddcEdition')} max={400} />
+      <StaffField name="ddcSource" label={s('ddcSource')} type="url" max={2048} />
+      <StaffField name="ddcTopic" label={s('ddcTopic')} max={300} />
+      <StaffField name="recordedSubjects" label={isbn.recordedSubjects} help={s('onePerLine')} type="textarea" max={12030} />
+      <StaffField name="recordedClassification" label={isbn.recordedClassification} help={s('onePerLine')} type="textarea" max={3620} />
+    </div>
+  </details>
+  <details class="staff-disclosure">
+    <summary><ChevronDown class="disclosure-chevron" aria-hidden="true" />{s('evidence')}</summary>
+    <div class="staff-fields">
+      <StaffField name="verifiedOn" label={s('verifiedOn')} type="date" />
+      <StaffField name="metadataSources" label={s('metadataSources')} help={s('onePerLine')} type="textarea" dir="ltr" max={40980} />
+      <StaffField name="verificationNote" label={s('verificationNote')} type="textarea" max={2500} />
+    </div>
+  </details>
+  <div class="staff-actions">
+    <button class="button primary-reading" type="submit" data-save-staff>{s('save')}</button>
+    <button class="button" type="button" data-save-copy hidden>{s('saveCopy')}</button>
+  </div>
+  <p class="metadata-note" role="status" data-editor-status></p>
+</form>

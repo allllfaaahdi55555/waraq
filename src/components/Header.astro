@@ -1,0 +1,75 @@
+---
+import { Bookmark, ChevronDown } from '@lucide/astro';
+import UtilityControls from './UtilityControls.astro';
+import { personalCopy } from '../i18n/personal-library';
+import { homeCopy } from '../i18n/home';
+import { localeFromPath, useTranslations } from '../i18n/ui';
+import { isCurrentPage, libraryNavigation } from '../lib/library-navigation';
+const locale = localeFromPath(Astro.url.pathname);
+const t = useTranslations(locale);
+const nav = libraryNavigation(locale);
+const library = { label: personalCopy(locale).title, href: `${nav.home.href}my-library/` };
+const current = (href: string) => isCurrentPage(Astro.url.pathname, href) ? 'page' : undefined;
+---
+<header class="site-header">
+  <div class="container library-masthead">
+    <a class="brand" href={nav.home.href} aria-label={t('homeLink')}>
+      <img class="brand-logo" src={`${import.meta.env.BASE_URL}assets/waraq-logo.svg`} width="52" height="64" alt="" />
+      <span class="masthead-name"><strong>{t('brand')}</strong><span>{t('brandDescription')}</span></span>
+    </a>
+    <UtilityControls />
+  </div>
+  <div class="library-navbar">
+    <nav class="container library-primary" aria-label={t('mainNav')}>
+      {[nav.home, ...nav.explore].map(({ label, href }) => <a href={href} aria-current={current(href)}>{label}</a>)}
+      <details class="library-menu" data-library-menu>
+        <summary>{homeCopy(locale).libraryServices}<ChevronDown class="disclosure-chevron" aria-hidden="true" /></summary>
+        <div class="library-menu-links">
+          {nav.services.map(({ label, href }) => <a href={href} aria-current={current(href)}>{label}</a>)}
+        </div>
+      </details>
+      <a class="library-personal-link" href={library.href} aria-current={current(library.href)}><Bookmark aria-hidden="true" />{library.label}</a>
+    </nav>
+  </div>
+</header>
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>('[data-library-menu]');
+  if (menu) {
+    const toggle = menu.querySelector('summary');
+    document.addEventListener('click', (event) => { if (menu.open && !event.composedPath().includes(menu)) menu.open = false; });
+    menu.addEventListener('keydown', (event) => {
+      if (menu.open && event.key === 'Escape') { event.preventDefault(); menu.open = false; toggle?.focus(); }
+    });
+    menu.addEventListener('focusout', (event) => { if (event.relatedTarget instanceof Node && !menu.contains(event.relatedTarget)) menu.open = false; });
+  }
+</script>
+<style>
+  .library-masthead { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--space-1) var(--space-3); padding-block: 0.6rem; }
+  .masthead-name { display: grid; line-height: 1.35; }
+  .masthead-name strong { font-size: 1.2rem; }
+  .masthead-name span { font-size: 0.8rem; color: var(--ink-muted); }
+  .library-navbar { border-block-start: 1px solid var(--line); }
+  .library-primary { align-items: center; flex-wrap: wrap; gap: 0 clamp(0.65rem, 2vw, 2rem); }
+  .library-primary > a, .library-menu summary { min-block-size: 2.9rem; color: var(--ink); font-size: 0.95rem; }
+  .library-primary [aria-current='page'] { font-weight: 500; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; }
+  .library-personal-link { margin-inline-start: auto; padding-inline-start: 0.75rem; gap: 0.35rem; }
+  .library-personal-link svg { inline-size: 1rem; block-size: 1rem; }
+  .library-menu { position: relative; max-inline-size: 100%; }
+  .library-menu::details-content { overflow: visible; transition: none; }
+  .library-menu summary { cursor: pointer; }
+  .library-menu summary:hover, .library-menu:has([aria-current]) summary { color: var(--accent); text-decoration: underline; }
+  .library-menu-links { position: absolute; z-index: 4; inset-inline-start: 0; inline-size: 15rem; padding: 0.25rem var(--space-2); background: var(--surface-paper); border: 1px solid var(--control-line); box-shadow: 0 0.4rem 1rem #131a161c; }
+  .library-menu-links a + a { border-block-start: 1px solid var(--line); }
+  @media (max-width: 56rem) {
+    .library-menu { position: static; }
+    .library-primary { position: relative; }
+    .library-menu-links { inset-inline-start: auto; inset-inline-end: 0; max-inline-size: 100%; }
+  }
+  @media (max-width: 36rem) {
+    .masthead-name span { display: none; }
+    .library-masthead { justify-content: space-between; }
+    .library-masthead :global(.utility-controls) { border: 0; padding: 0; justify-content: start; }
+    .library-primary > a, .library-menu summary { font-size: 0.875rem; }
+    .library-personal-link { margin-inline-start: 0; padding-inline-start: 0; }
+  }
+</style>

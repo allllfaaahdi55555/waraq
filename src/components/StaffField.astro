@@ -1,0 +1,27 @@
+---
+import SelectControl from './SelectControl.astro';
+interface Props {
+  name: string;
+  prefix?: string;
+  label: string;
+  type?: 'text' | 'url' | 'date' | 'textarea';
+  options?: { value: string | number; label: string | number }[];
+  required?: boolean;
+  help?: string;
+  max?: number;
+  dir?: 'auto' | 'ltr' | 'rtl';
+  lang?: string;
+}
+const { name, prefix = 'staff', label, type = 'text', options, required, help, max, lang, dir = type === 'url' || type === 'date' ? 'ltr' : 'auto' } = Astro.props;
+const id = `${prefix}-${name}`;
+const describedBy = `${id}-error${help ? ` ${id}-help` : ''}`;
+---
+<div class:list={['staff-field', { 'staff-wide': type === 'textarea' }]}>
+  <label for={id}>{label}{required && <span aria-hidden="true"> *</span>}</label>
+  {options ? <SelectControl {id} {name} {required} aria-describedby={describedBy}>
+    {options.map(({ value, label: option }) => <option {value}>{option}</option>)}
+  </SelectControl> : type === 'textarea' ? <textarea {id} {name} {required} {dir} {lang} rows="3" maxlength={max} aria-describedby={describedBy}></textarea>
+    : <input {id} {name} {required} {type} {dir} {lang} maxlength={max} aria-describedby={describedBy} />}
+  {help && <p class="filter-help" id={`${id}-help`}>{help}</p>}
+  <p class="staff-error" id={`${id}-error`} data-field-error={name} hidden></p>
+</div>

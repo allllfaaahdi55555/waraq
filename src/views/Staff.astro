@@ -1,0 +1,315 @@
+---
+import { getCollection } from 'astro:content';
+import { ChevronDown, Plus, X } from '@lucide/astro';
+import Layout from '../layouts/Layout.astro';
+import StaffRecordForm from '../components/StaffRecordForm.astro';
+import SelectControl from '../components/SelectControl.astro';
+import StaffSelections from '../components/StaffSelections.astro';
+import { selectionCopy } from '../i18n/library-selections';
+import StaffTools from '../components/StaffTools.astro';
+import StaffAnnouncements from '../components/StaffAnnouncements.astro';
+import StaffBackup from '../components/StaffBackup.astro';
+import { workspaceCopy } from '../i18n/staff-workspace';
+import { staffAuthCopy } from '../i18n/staff-auth';
+import { announcementCopy } from '../i18n/announcements';
+import { toolsCopy } from '../i18n/tools';
+import { publishedTools } from '../lib/published-tools';
+import { currentAnnouncements, archivedAnnouncements } from '../lib/published-announcements';
+import { readingEditions } from '../data/reading-editions';
+import { localeBase, localeFromPath, term } from '../i18n/ui';
+import { staffText } from '../i18n/staff';
+import { resourceSubjects } from '../lib/resource-fields';
+import { publishedDraft } from '../lib/staff-review';
+import '../styles/staff.css';
+const locale = localeFromPath(Astro.url.pathname);
+const base = localeBase(locale);
+const s = staffText(locale);
+const auth = staffAuthCopy(locale);
+const entries = await getCollection('resources');
+const publicRecords = entries.map(({ data }) => data);
+const w = workspaceCopy(locale);
+const number = new Intl.NumberFormat(locale);
+const areas = [
+  { id: 'catalogue', heading: 'saved-records', count: publicRecords.length, create: s('add') },
+  { id: 'tools', heading: 'staff-tools-title', count: publishedTools.length, create: toolsCopy(locale).create },
+  { id: 'announcements', heading: 'staff-announcements', count: currentAnnouncements.length + archivedAnnouncements.length, create: announcementCopy(locale).create },
+] as const;
+const reviewIndex = entries.map(publishedDraft).sort((a, b) => a.data.title.localeCompare(b.data.title, locale));
+const localReadingCount = entries.filter(({ id, data }) => Boolean(readingEditions[id] || data.access.localPdf)).length;
+const arabicCount = publicRecords.filter((data) => data.language.code === 'ara').length;
+const kpis = [
+  { value: number.format(publicRecords.length), label: locale === 'ar' ? 'مصادر الفهرس' : 'Total resources' },
+  { value: number.format(arabicCount), label: locale === 'ar' ? 'أعمال عربية' : 'Arabic works' },
+  { value: number.format(localReadingCount), label: locale === 'ar' ? 'قراءة في ورق' : 'Read in Waraq' },
+  { value: number.format(publishedTools.length + currentAnnouncements.length), label: locale === 'ar' ? 'الأدوات والإعلانات' : 'Tools & notices' },
+];
+const missing = [
+  { label: s('missingDdc'), count: publicRecords.filter((data) => !data.ddc).length },
+  { label: s('missingDate'), count: publicRecords.filter(({ publication }) => !publication.year && !publication.released).length },
+  { label: s('missingId'), count: publicRecords.filter(({ identifiers }) => !identifiers.isbn && !identifiers.gutenberg).length },
+];
+---
+<Layout title={s('staff')} description={s('staffDescription')} noindex>
+  <div class="container staff-page" id="staff-dashboard" data-public-records={JSON.stringify(reviewIndex)}>
+    <header class="staff-header">
+      <h1>{s('staff')}</h1>
+      <p class="metadata-note">{w.overviewNote}</p>
+    </header>
+    <noscript><p class="staff-error">{s('dashboardUnavailable')}</p></noscript>
+
+    <section class="staff-profile-bar" data-staff-profile aria-label={s('staff')} hidden>
+      <div class="staff-profile-identity">
+        <span class="staff-avatar" data-staff-avatar aria-hidden="true"></span>
+        <div>
+          <p class="staff-profile-name">
+            <strong data-staff-name></strong>
+          </p>
+          <p class="metadata-note">
+            <span data-staff-role></span>
+            <span aria-hidden="true"> · </span>
+            <span>{auth.staffIdLabel}: <span data-staff-id dir="ltr"></span></span>
+            <span aria-hidden="true"> · </span>
+            <span>{auth.signedInAtLabel}: <time data-staff-since dir="ltr"></time></span>
+          </p>
+        </div>
+      </div>
+      <button type="button" class="button" data-staff-signout>{auth.signOut}</button>
+    </section>
+
+    <section class="staff-gate" data-staff-gate aria-labelledby="staff-gate-title" hidden>
+      <h2 id="staff-gate-title">{auth.gateHeading}</h2>
+      <p>{auth.gateNote}</p>
+      <a class="button primary-reading" href={`${base}staff/sign-in/`}>{auth.gateButton}</a>
+    </section>
+
+    <div data-staff-workspace hidden>
+    <nav class="staff-nav" aria-label={s('staff')}>
+      <a href="#overview">{s('overview')}</a>
+      {areas.map(({ id, heading }) => <a href={`#${heading}`} data-staff-js hidden>{w[id]}</a>)}
+      <a href="#staff-selections" data-staff-js hidden>{selectionCopy(locale).title}</a>
+      <a href="#public-review" data-staff-js hidden>{w.review}</a>
+      <a href="#staff-backup" data-staff-js hidden>{w.backup}</a>
+    </nav>
+    <section class="staff-section staff-overview" aria-labelledby="overview">
+      <h2 id="overview" tabindex="-1">{s('overview')}</h2>
+      <dl class="staff-kpi-grid">
+        {kpis.map(({ value, label }) => (
+          <div class="staff-kpi-card">
+            <dt class="staff-kpi-label">{label}</dt>
+            <dd class="staff-kpi-value">{value}</dd>
+          </div>
+        ))}
+      </dl>
+      <div class="staff-actions" role="group" aria-label={w.quick} data-staff-js hidden>
+        {areas.map(({ id, create }) => <button class="button" type="button" data-staff-shortcut={id} aria-haspopup="dialog"><Plus aria-hidden="true" />{create}</button>)}
+      </div>
+      <table class="staff-overview-table">
+        <caption class="visually-hidden">{s('overview')}</caption>
+        <thead><tr><th scope="col">{w.area}</th><th scope="col">{w.public}</th><th scope="col" data-staff-js hidden>{w.drafts}</th><th scope="col" data-staff-js hidden>{w.needsReview}</th></tr></thead>
+        <tbody>{areas.map(({ id, count }) => <tr data-overview-area={id}><th scope="row">{w[id]}</th><td>{number.format(count)}</td><td data-staff-js data-draft-total hidden>—</td><td data-staff-js data-review-total hidden>—</td></tr>)}</tbody>
+      </table>
+      <p class="metadata-note" data-staff-js hidden>{w.reviewNote}</p>
+      <details class="staff-disclosure staff-overview-details">
+        <summary><ChevronDown class="disclosure-chevron" aria-hidden="true" />{s('catalogueBreakdown')}</summary>
+        <div class="staff-metrics">
+          <div>
+            <h3>{s('bySubject')}</h3>
+            <p class="metadata-note">{s('subjectHelp')}</p>
+            <dl class="staff-metric-list">{resourceSubjects.map((subject) => (
+              <div><dt>{term(subject, locale)}</dt><dd>{publicRecords.filter(({ subjects }) => subjects.includes(subject)).length}</dd></div>
+            ))}</dl>
+          </div>
+          <div>
+            <h3>{s('completeness')}</h3>
+            <dl class="staff-metric-list">{missing.map(({ label, count }) => <div><dt>{label}</dt><dd>{count}</dd></div>)}</dl>
+          </div>
+        </div>
+      </details>
+    </section>
+    <dialog class="staff-dialog staff-editor" id="record-editor" aria-labelledby="record-editor-title">
+      <div class="staff-dialog-heading">
+        <h2 id="record-editor-title" tabindex="-1">{s('add')}</h2>
+        <button class="icon-button" type="button" data-close-editor aria-label={s('closeEditor')}><X aria-hidden="true" /></button>
+      </div>
+      <StaffRecordForm />
+    </dialog>
+    <section class="staff-section" aria-labelledby="saved-records" data-staff-js hidden>
+      <div class="staff-section-heading">
+        <h2 id="saved-records" tabindex="-1">{w.catalogue}</h2>
+        <button class="button primary-reading" type="button" data-create-staff aria-haspopup="dialog" disabled><Plus aria-hidden="true" />{s('add')}</button>
+      </div>
+      <p class="staff-error" role="status" data-storage-status></p>
+      <div class="staff-search staff-catalogue-search" data-staff-search hidden>
+        <label for="staff-search">{s('searchDrafts')}</label>
+        <input id="staff-search" type="search" dir="auto" autocomplete="off" maxlength="300" />
+      </div>
+      <label class="staff-review-filter" data-review-filter hidden>
+        <input type="checkbox" id="staff-review-only" /> <span data-review-count>{s('reviewOnly', { count: 0 })}</span>
+      </label>
+      <p class="metadata-note" role="status" data-list-status></p>
+      <p class="visually-hidden" role="status" data-filter-status></p>
+      <p class="metadata-note staff-empty" data-staff-empty hidden>{s('empty')}</p>
+      <p class="metadata-note staff-empty" data-staff-no-matches hidden>{s('noDraftMatches')}</p>
+      <ul class="staff-record-list" role="list" data-staff-list></ul>
+      <template id="staff-row-template">
+        <li>
+          <div class="staff-record-title">
+            <h3><bdi data-staff-title></bdi></h3>
+            <p class="metadata-note" data-staff-type></p>
+            <p class="metadata-note staff-review-flags" data-review-flags hidden></p>
+          </div>
+          <div class="staff-actions">
+            <button type="button" class="button" data-action="edit">{s('edit')}</button>
+            <button type="button" class="button" data-action="duplicate">{s('duplicate')}</button>
+            <button type="button" class="button" data-action="delete">{s('remove')}</button>
+          </div>
+        </li>
+      </template>
+    </section>
+    <StaffTools />
+    <StaffAnnouncements />
+    <StaffSelections entries={entries} />
+    <section class="staff-section" aria-labelledby="public-review" data-staff-js hidden>
+      <h2 id="public-review" tabindex="-1">{w.review}</h2>
+      <details class="staff-disclosure staff-public-review" data-public-review open>
+        <summary><ChevronDown class="disclosure-chevron" aria-hidden="true" />{s('publicReview')}</summary>
+        <div class="staff-filters">
+          <label>{s('searchPublic')}<input id="staff-public-search" type="search" dir="auto" autocomplete="off" maxlength="300" /></label>
+          <label>{w.reviewFilter}<SelectControl id="staff-public-flag">
+            <option value="">{w.reviewAll}</option><option value="any">{w.reviewAny}</option>
+            {(['reviewSource', 'reviewRights', 'reviewDdc', 'missingDate', 'missingId'] as const).map((flag) => <option value={flag}>{s(flag)}</option>)}
+          </SelectControl></label>
+        </div>
+        <p class="metadata-note" role="status" data-public-count></p>
+        <ul class="staff-record-list" role="list" data-public-list></ul>
+        <button type="button" class="button" data-public-more hidden>{s('showMorePublic')}</button>
+        <template id="public-row-template">
+          <li>
+            <div class="staff-record-title"><h3><a data-public-link><bdi></bdi></a></h3><p class="metadata-note" data-public-issues hidden></p></div>
+            <div class="staff-actions"><button type="button" class="button" data-public-remove>{s('remove')}</button><button type="button" class="button" data-public-correction aria-haspopup="dialog">{s('edit')}</button></div>
+          </li>
+        </template>
+      </details>
+    </section>
+    <StaffBackup />
+    </div>
+  </div>
+</Layout>
+<script>
+  import { startStaffDashboard } from '../lib/staff-dashboard';
+  import { catalogueStore } from '../lib/staff-storage';
+  import { toolStore } from '../lib/staff-tool-storage';
+  import { announcementStore } from '../lib/staff-announcement-storage';
+  import { mountStaffAnnouncements } from '../lib/staff-announcements';
+  import { mountStaffTools } from '../lib/staff-tools';
+  import { mountStaffBackup } from '../lib/staff-backup-ui';
+  import { selectionStore } from '../lib/library-selections';
+  import { mountStaffSelections } from '../lib/staff-selections';
+  import { signOutStaff, watchStaffSession } from '../lib/staff-auth';
+
+  const dashboard = document.querySelector<HTMLElement>('#staff-dashboard');
+  if (dashboard) {
+    const locale = document.documentElement.lang === 'ar' ? 'ar' : 'en';
+    const profileBar = dashboard.querySelector<HTMLElement>('[data-staff-profile]')!;
+    const gate = dashboard.querySelector<HTMLElement>('[data-staff-gate]')!;
+    const workspace = dashboard.querySelector<HTMLElement>('[data-staff-workspace]')!;
+    const avatar = dashboard.querySelector<HTMLElement>('[data-staff-avatar]')!;
+    const nameEl = dashboard.querySelector<HTMLElement>('[data-staff-name]')!;
+    const roleEl = dashboard.querySelector<HTMLElement>('[data-staff-role]')!;
+    const idEl = dashboard.querySelector<HTMLElement>('[data-staff-id]')!;
+    const sinceEl = dashboard.querySelector<HTMLTimeElement>('[data-staff-since]')!;
+    const signOutBtn = dashboard.querySelector<HTMLButtonElement>('[data-staff-signout]')!;
+
+    let mounted = false;
+    function setupTabs() {
+      const navLinks = [...workspace.querySelectorAll<HTMLAnchorElement>('.staff-nav a[href^="#"]')];
+      const sections = new Map<string, HTMLElement>();
+      for (const link of navLinks) {
+        const id = link.hash.slice(1);
+        const section = workspace.querySelector<HTMLElement>(`section[aria-labelledby="${CSS.escape(id)}"]`);
+        if (section) sections.set(id, section);
+      }
+
+      function activateTab(rawId: string, updateHistory = false) {
+        const id = sections.has(rawId) ? rawId : 'overview';
+        for (const [key, section] of sections) {
+          if (key === id) section.removeAttribute('data-staff-tab-hidden');
+          else section.setAttribute('data-staff-tab-hidden', 'true');
+        }
+        for (const link of navLinks) {
+          if (link.hash.slice(1) === id) link.setAttribute('aria-current', 'page');
+          else link.removeAttribute('aria-current');
+        }
+        if (updateHistory && window.location.hash !== `#${id}`) {
+          history.replaceState(null, '', `#${id}`);
+        }
+      }
+
+      for (const link of navLinks) {
+        link.addEventListener('click', (event) => {
+          const id = link.hash.slice(1);
+          if (!sections.has(id)) return;
+          event.preventDefault();
+          activateTab(id, true);
+          document.getElementById(id)?.focus({ preventScroll: true });
+        });
+      }
+
+      const shortcutTabs: Record<string, string> = {
+        catalogue: 'saved-records',
+        tools: 'staff-tools-title',
+        announcements: 'staff-announcements',
+      };
+      workspace.addEventListener(
+        'click',
+        (event) => {
+          const btn = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-staff-shortcut]');
+          if (!btn) return;
+          const tabId = shortcutTabs[btn.dataset.staffShortcut ?? ''];
+          if (tabId) activateTab(tabId, true);
+        },
+        { capture: true },
+      );
+
+      window.addEventListener('hashchange', () => {
+        activateTab(window.location.hash.slice(1), false);
+      });
+
+      activateTab(window.location.hash.slice(1), false);
+    }
+
+    function bootWorkspace() {
+      if (mounted) return;
+      mounted = true;
+      setupTabs();
+      void Promise.all([catalogueStore.ready(), toolStore.ready(), announcementStore.ready(), selectionStore.ready()]).then(() => {
+        startStaffDashboard(dashboard!);
+        mountStaffTools(dashboard!.querySelector<HTMLElement>('[data-staff-tools]')!);
+        mountStaffAnnouncements(dashboard!.querySelector<HTMLElement>('[data-staff-announcements]')!);
+        mountStaffSelections(dashboard!.querySelector<HTMLElement>('[data-staff-selections]')!);
+        mountStaffBackup(dashboard!.querySelector<HTMLElement>('[data-staff-backup]')!);
+      });
+    }
+
+    signOutBtn.addEventListener('click', () => { void signOutStaff(); });
+
+    watchStaffSession((session) => {
+      if (!session) {
+        profileBar.hidden = true;
+        workspace.hidden = true;
+        gate.hidden = false;
+        return;
+      }
+      avatar.textContent = session.profile.initials;
+      nameEl.textContent = session.profile.name[locale];
+      roleEl.textContent = session.profile.role[locale];
+      idEl.textContent = session.profile.id;
+      sinceEl.dateTime = session.signedInAt;
+      sinceEl.textContent = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(session.signedInAt));
+      gate.hidden = true;
+      profileBar.hidden = false;
+      workspace.hidden = false;
+      bootWorkspace();
+    });
+  }
+</script>

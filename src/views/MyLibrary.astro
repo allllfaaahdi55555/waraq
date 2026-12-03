@@ -1,0 +1,102 @@
+---
+import { getCollection } from 'astro:content';
+import { ChevronDown, LibraryBig } from '@lucide/astro';
+import Layout from '../layouts/Layout.astro';
+import SelectControl from '../components/SelectControl.astro';
+import PersonalResourceTemplates from '../components/PersonalResourceTemplates.astro';
+import { personalCopy } from '../i18n/personal-library';
+import { localeBase, localeFromPath } from '../i18n/ui';
+import { limits } from '../lib/personal-library-data';
+const locale = localeFromPath(Astro.url.pathname);
+const t = personalCopy(locale);
+const base = localeBase(locale);
+const entries = await getCollection('resources');
+---
+<Layout title={t.title} description={t.intro} preconnectCovers={entries.some(({ data }) => data.cover?.id)} noindex>
+  <div class="container personal-library" data-personal-library>
+    <header class="page-intro personal-intro"><h1>{t.title}</h1><p>{t.intro}</p><p class="personal-local">{t.local} <a href="#library-data" class="text-link" data-library-data-link hidden>{t.manage}</a></p></header>
+    <noscript><p>{t.noScript} <a href={`${base}catalogue/`}>{t.browse}</a></p></noscript>
+    <div data-personal-content hidden>
+      <nav class="personal-jump" aria-label={t.title}>
+        <a class="text-link" href="#saved">{t.saved}</a><a class="text-link" href="#bookshelves">{t.shelves}</a><a class="text-link" href="#recent">{t.recent}</a><a class="text-link" href="#shared">{t.shared}</a>
+      </nav>
+      <p data-personal-warning class="personal-warning" role="status" hidden></p>
+      <div data-shared-landing></div>
+      <section class="personal-section" aria-labelledby="saved">
+        <h2 id="saved" tabindex="-1">{t.saved}</h2>
+        <div data-saved-empty><p>{t.emptySaved}</p><a class="text-link" href={`${base}catalogue/`}>{t.browse}</a></div>
+        <ul class="personal-resources" data-saved-list role="list"></ul>
+      </section>
+      <section class="personal-section" aria-labelledby="bookshelves">
+        <div class="personal-heading"><h2 id="bookshelves" tabindex="-1">{t.shelves}</h2><button type="button" class="button" data-create-shelf aria-haspopup="dialog">{t.create}</button></div>
+        <p data-shelf-empty>{t.emptyShelves}</p>
+        <ul class="personal-shelf-index" data-shelf-index role="list"></ul>
+        <template data-shelf-tile><li><button class="button personal-shelf-tile" type="button" aria-controls="personal-shelf" aria-pressed="false"><LibraryBig aria-hidden="true" /><bdi data-tile-name></bdi><small data-tile-count></small></button></li></template>
+        <div id="personal-shelf" class="personal-shelf-panel" data-shelf-panel hidden>
+          <div class="personal-heading">
+            <h3 data-shelf-title dir="auto" tabindex="-1"></h3>
+            <div class="personal-actions">
+              <button type="button" class="button" data-edit-shelf aria-haspopup="dialog">{t.edit}</button>
+              <button type="button" class="button" data-share-shelf aria-expanded="false" aria-controls="personal-share">{t.share}</button>
+              <button type="button" class="button" data-delete-shelf>{t.deleteShelf}</button>
+            </div>
+          </div>
+          <p data-shelf-description dir="auto" hidden></p>
+          <details class="personal-add" data-shelf-add>
+            <summary>{t.addSaved}<ChevronDown class="disclosure-chevron" aria-hidden="true" /></summary>
+            <form class="personal-form" data-add-saved>
+              <label>{t.saved}<SelectControl name="resource" required dir="auto" /></label>
+              <button class="button" type="submit">{t.add}</button>
+            </form>
+          </details>
+          <div id="personal-share" class="personal-share" hidden>
+            <p>{t.shareNote}</p><label>{t.shareUrl}<input type="url" readonly dir="ltr" data-share-url /></label>
+            <button type="button" class="button" data-copy-link>{t.copyLink}</button>
+          </div>
+          <div class="personal-shelf-filters" data-shelf-filters>
+            <label>{t.search}<input type="search" dir="auto" maxlength="200" data-shelf-search /></label>
+            <label>{t.sort}<SelectControl id="personal-sort"><option value="manual">{t.manual}</option><option value="title">{t.alphabetic}</option></SelectControl></label>
+            <label>{t.layout}<SelectControl id="personal-layout"><option value="grid">{t.grid}</option><option value="list">{t.list}</option></SelectControl></label>
+          </div>
+          <p data-shelf-note role="status"></p>
+          <ul class="personal-resources" data-shelf-list role="list"></ul>
+        </div>
+      </section>
+      <section class="personal-section" aria-labelledby="recent">
+        <div class="personal-heading"><h2 id="recent" tabindex="-1">{t.recent}</h2><button class="button" type="button" data-clear-history>{t.clearHistory}</button></div>
+        <label class="personal-check"><input type="checkbox" data-track-history /> {t.track}</label>
+        <p data-history-note></p>
+        <ul class="personal-resources" data-history-list role="list"></ul>
+      </section>
+      <section class="personal-section personal-shared" aria-labelledby="shared" data-shared-section>
+        <h2 id="shared" tabindex="-1">{t.shared}</h2><p data-shared-note></p>
+        <button type="button" class="button primary-reading" data-copy-list hidden>{t.copyList}</button>
+        <ul class="personal-resources" data-shared-list role="list"></ul>
+      </section>
+      <details class="personal-section personal-backup" data-backup-settings>
+        <summary id="library-data">{t.backup}<ChevronDown class="disclosure-chevron" aria-hidden="true" /></summary>
+        <p>{t.backupNote}</p>
+        <form class="personal-form" data-import-library>
+          <label>{t.importFile}<input type="file" accept=".json,application/json" name="backup" required /></label>
+          <button class="button" type="submit">{t.import}</button>
+        </form>
+        <div class="personal-actions"><button class="button" type="button" data-export-library>{t.export}</button><button class="button" type="button" data-clear-library>{t.clear}</button></div>
+      </details>
+    </div>
+    <dialog class="personal-dialog" data-shelf-dialog aria-labelledby="shelf-dialog-title">
+      <header><h2 id="shelf-dialog-title" data-shelf-dialog-title>{t.create}</h2><form method="dialog"><button type="submit" class="button">{t.close}</button></form></header>
+      <form class="personal-form" data-shelf-form>
+        <label>{t.name}<input name="name" maxlength={limits.name} required dir="auto" /></label>
+        <label>{t.description}<textarea name="description" maxlength={limits.description} rows="3" dir="auto"></textarea></label>
+        <button class="button primary-reading" type="submit" data-shelf-submit>{t.create}</button>
+        <p role="status" data-shelf-form-status></p>
+      </form>
+    </dialog>
+    <PersonalResourceTemplates entries={entries} bookmarks />
+  </div>
+</Layout>
+<script>
+  import { mountPersonalLibrary } from '../lib/personal-library-page';
+  const page = document.querySelector<HTMLElement>('[data-personal-library]');
+  if (page) mountPersonalLibrary(page);
+</script>

@@ -1,0 +1,64 @@
+---
+import { BookOpen, ChevronDown, Volume2 } from '@lucide/astro';
+import SelectControl from './SelectControl.astro';
+import { localeFromPath } from '../i18n/ui';
+import { accessibilityCopy } from '../i18n/accessibility';
+interface Props { descriptionOnly?: boolean; }
+const { descriptionOnly = false } = Astro.props;
+const locale = localeFromPath(Astro.url.pathname);
+const t = accessibilityCopy(locale);
+---
+<div class="reading-tools" data-reading-tools>
+  <button class="button reading-focus" type="button" aria-pressed="false" hidden><BookOpen aria-hidden="true" />{t.focus}</button>
+  <details id="read-aloud" class="reading-aloud" hidden>
+    <summary><Volume2 aria-hidden="true" />{t.aloud}<ChevronDown class="disclosure-chevron" aria-hidden="true" /></summary>
+    <div class="reading-aloud-panel" role="group" aria-label={t.aloud}>
+      {descriptionOnly && <p class="metadata-note">{t.description}</p>}
+      <div class="reading-aloud-controls">
+        <div class="reading-aloud-buttons" hidden>
+          <button class="button primary-reading" type="button" data-speech-toggle>{t.play}</button>
+          <button class="button" type="button" data-speech-stop aria-disabled="true">{t.stop}</button>
+        </div>
+        <div class="reading-aloud-options" data-speech-options hidden>
+          <div>
+            <label for="speech-speed">{t.speed}</label>
+            <SelectControl id="speech-speed">
+              {[0.75, 1, 1.25, 1.5].map((speed) => <option value={speed} selected={speed === 1}>{new Intl.NumberFormat(locale).format(speed)}×</option>)}
+            </SelectControl>
+          </div>
+          <div>
+            <label for="speech-voice">{t.voice}</label>
+            <SelectControl id="speech-voice"><option value="">{t.automatic}</option></SelectControl>
+          </div>
+        </div>
+      </div>
+      <p class="metadata-note" role="status" data-speech-status></p>
+    </div>
+  </details>
+</div>
+<script>
+  import { accessibilityCopy } from '../i18n/accessibility';
+  import { mountSpeechControls } from '../lib/speech-controls';
+  const t = accessibilityCopy(document.documentElement.lang === 'ar' ? 'ar' : 'en');
+  const tools = document.querySelector<HTMLElement>('[data-reading-tools]');
+  const page = tools?.closest<HTMLElement>('[data-reading-page]');
+  if (tools && page) {
+    const focus = tools.querySelector<HTMLButtonElement>('.reading-focus')!;
+    const spoken = tools.querySelector<HTMLDetailsElement>('.reading-aloud')!;
+    focus.addEventListener('click', () => {
+      const active = document.documentElement.toggleAttribute('data-reading-focus');
+      focus.setAttribute('aria-pressed', String(active));
+      focus.scrollIntoView({ block: 'nearest' });
+    });
+    focus.hidden = false;
+    mountSpeechControls(spoken, page, t);
+    spoken.hidden = false;
+    const openFromLink = () => {
+      if (location.hash !== '#read-aloud') return;
+      spoken.open = true;
+      spoken.scrollIntoView({ block: 'start' });
+    };
+    openFromLink();
+    window.addEventListener('hashchange', openFromLink);
+  }
+</script>

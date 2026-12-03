@@ -1,0 +1,132 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { Copy } from '@lucide/astro';
+import apa from '../assets/csl/apa.csl?raw';
+import mla from '../assets/csl/modern-language-association.csl?raw';
+import chicago from '../assets/csl/chicago-notes-bibliography.csl?raw';
+import harvard from '../assets/csl/harvard-cite-them-right.csl?raw';
+import ieee from '../assets/csl/ieee.csl?raw';
+import englishUS from '../assets/csl/locales-en-US.xml?raw';
+import englishUK from '../assets/csl/locales-en-GB.xml?raw';
+import SelectControl from './SelectControl.astro';
+import { citationMetadata } from '../lib/citation-metadata';
+import { formatCitation } from '../lib/citation-format';
+import { toolsCopy } from '../i18n/tools';
+import { localeBase, useTranslations, type Locale, type TranslationKey } from '../i18n/ui';
+
+interface Props { resource: CollectionEntry<'resources'>; locale: Locale }
+const { resource, locale } = Astro.props;
+const t = useTranslations(locale);
+const styles = [
+  { id: 'apa', label: 'APA 7', xml: apa },
+  { id: 'mla', label: 'MLA 9', xml: mla },
+  { id: 'chicago', label: t('citationChicago'), xml: chicago },
+  { id: 'harvard', label: t('citationHarvard'), xml: harvard },
+  { id: 'ieee', label: 'IEEE', xml: ieee },
+] as const;
+const citations = styles.map(({ id, label, xml }) => {
+  const { item, check } = citationMetadata(resource, id);
+  return { id, label, html: formatCitation(item, id, xml, id === 'harvard' ? englishUK : englishUS), check };
+});
+const sourceNotes: Partial<Record<string, TranslationKey>> = {
+  'earth-as-art': 'citationNasaCredits',
+  'mapping-our-world': 'citationListing',
+  'unicef-youth-action-guide': 'citationListing',
+  'united-states-constitution': 'citationLegal',
+  'universal-declaration-of-human-rights': 'citationLegal',
+};
+const sourceNote = sourceNotes[resource.id];
+---
+<section class="citation-section" aria-labelledby="cite-title" data-citations>
+  <h2 id="cite-title">{t('citeResource')}</h2>
+  {citations.some(({ check }) => check) && <p class="metadata-note">{t('citationCheckSource')}</p>}
+  {sourceNote && <p class="metadata-note">{t(sourceNote)}</p>}
+  {resource.data.language.code === 'ara' && <p class="metadata-note">{t('citationArabicHelp')}</p>}
+  <div class="citation-box">
+    <div class="citation-style" data-style-control hidden>
+      <label for="citation-style">{t('citationStyle')}</label>
+      <SelectControl id="citation-style" aria-controls="citation-output">
+        {citations.map(({ id, label }) => <option value={id} dir="auto">{label}</option>)}
+      </SelectControl>
+    </div>
+    <div id="citation-output">
+      {citations.map(({ id, label, html }) => (
+        <div data-citation-style={id} data-success={t('citationCopied', { style: label })} hidden={id !== 'apa'}>
+          {id === 'apa' && <noscript><p lang="en" dir="ltr">APA 7</p></noscript>}
+          <div class="citation-reference" lang="en" dir="ltr" data-reference><Fragment set:html={html} /></div>
+          {id === 'ieee' && <p class="metadata-note citation-number">{t('citationIeeeNumber')}</p>}
+        </div>
+      ))}
+    </div>
+    <button class="button" type="button" data-copy-citation hidden>
+      <Copy aria-hidden="true" />{t('copyCitation')}
+    </button>
+    <p class="metadata-note citation-status" role="status" aria-atomic="true" data-copy-status data-manual={t('citationManualCopy')}></p>
+  </div>
+  <a class="text-link" href={`${localeBase(locale)}tools/?category=research#tool-research`}>{toolsCopy(locale).research}</a>
+</section>
+
+<script>
+  async function writeCitation(reference: HTMLElement) {
+    const text = reference.textContent?.trim() ?? '';
+    const clipboard = navigator.clipboard;
+    if (!clipboard) return false;
+    if (clipboard.write && typeof ClipboardItem !== 'undefined') {
+      try {
+        await clipboard.write([new ClipboardItem({
+          'text/html': new Blob([`<div dir="ltr" lang="en">${reference.innerHTML}</div>`], { type: 'text/html' }),
+          'text/plain': new Blob([text], { type: 'text/plain' }),
+        })]);
+        return true;
+      } catch { /* Try text alone if the browser rejects HTML. */ }
+    }
+    try {
+      await clipboard.writeText(text);
+      return true;
+    } catch { return false; }
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-citations]').forEach((section) => {
+    const status = section.querySelector<HTMLElement>('[data-copy-status]')!;
+    const styleControl = section.querySelector<HTMLElement>('[data-style-control]')!;
+    const select = styleControl.querySelector('select')!;
+    const panels = [...section.querySelectorAll<HTMLElement>('[data-citation-style]')];
+    const button = section.querySelector<HTMLButtonElement>('[data-copy-citation]')!;
+    const updateCitation = () => {
+      for (const panel of panels) panel.hidden = panel.dataset.citationStyle !== select.value;
+      status.textContent = '';
+    };
+    select.addEventListener('change', updateCitation);
+    window.addEventListener('pageshow', updateCitation);
+    updateCitation();
+    styleControl.hidden = button.hidden = false;
+    button.addEventListener('click', async () => {
+      const panel = panels.find(({ hidden }) => !hidden)!;
+      const reference = panel.querySelector<HTMLElement>('[data-reference]')!;
+      status.textContent = '';
+      if (await writeCitation(reference)) {
+        status.textContent = panel.dataset.success!;
+      } else if (!panel.hidden) {
+        const range = document.createRange();
+        range.selectNodeContents(reference);
+        const selection = window.getSelection();
+        selection?.removeAllRanges();
+        selection?.addRange(range);
+        status.textContent = status.dataset.manual!;
+      }
+    });
+  });
+</script>
+
+<style>
+  .citation-section { margin-block-start: var(--space-3); padding-block-start: var(--space-3); border-block-start: 1px solid var(--line); }
+  h2 { font-size: 1.375rem; font-weight: 500; letter-spacing: 0; }
+  .citation-box { margin-block-start: var(--space-2); padding: var(--space-2); background: var(--surface-paper); }
+  .citation-style { max-inline-size: 21rem; }
+  .citation-reference { margin-block: var(--space-2); padding-inline-start: 1.5rem; text-indent: -1.5rem; overflow-wrap: anywhere; }
+  .citation-number { margin-block: 0 var(--space-2); }
+  .button { justify-content: start; gap: var(--space-1); min-block-size: 2.75rem; padding: var(--space-1) 0.75rem; }
+  .button svg { inline-size: 1rem; block-size: 1rem; }
+  .citation-status { margin-block-start: 0.25rem; }
+  .button:not([hidden]) + .citation-status { min-block-size: 1.7em; }
+</style>

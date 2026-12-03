@@ -1,0 +1,129 @@
+---
+import { ChevronLeft, ChevronRight } from '@lucide/astro';
+import { announcementCopy } from '../i18n/announcements';
+import { announcementDate, utcDay } from '../lib/announcements';
+import { currentAnnouncements, archivedAnnouncements, publishedAnnouncements } from '../lib/published-announcements';
+import { serviceMedia, type ServiceMediaKey } from '../data/service-media';
+import { localeBase, localeFromPath } from '../i18n/ui';
+
+const locale = localeFromPath(Astro.url.pathname);
+const base = localeBase(locale);
+const announcements = announcementCopy(locale);
+const featured = currentAnnouncements.filter((record) => record.featured);
+
+const mediaFor = (id: string, category: string): ServiceMediaKey => {
+  if (id === 'arabic-and-gulf-heritage') return 'courses';
+  if (id === 'waraq-reading-room') return 'ask-a-librarian';
+  if (id === 'accessibility-reading-tools') return 'tools';
+  if (id === 'my-library') return 'announcement-reading';
+  if (id === 'courses-and-learning-paths') return 'announcement-learning';
+  if (category === 'learning' || category === 'events') return 'announcement-learning';
+  if (category === 'resources') return 'courses';
+  return 'announcement-reading';
+};
+
+const labelPrev = locale === 'ar' ? 'الإعلان السابق' : 'Previous announcement';
+const labelNext = locale === 'ar' ? 'الإعلان التالي' : 'Next announcement';
+---
+<section
+  class="home-section home-carousel-section"
+  aria-roledescription="carousel"
+  aria-labelledby="home-announcements"
+  data-home-carousel
+  data-render-day={utcDay()}
+  hidden={!featured.length}
+>
+  <template
+    data-working-announcement-seed
+    data-records={JSON.stringify(publishedAnnouncements.filter(({ state }) => state !== 'draft'))}
+    data-direct={JSON.stringify([...currentAnnouncements, ...archivedAnnouncements].map(({ id }) => id))}
+  ></template>
+
+  <div class="home-section-heading">
+    <h2 id="home-announcements" tabindex="-1">{announcements.featuredHeading}</h2>
+    <div class="carousel-toolbar">
+      <span class="carousel-counter" data-carousel-counter aria-live="off">
+        {String(1).padStart(2, '0')} / {String(Math.max(1, featured.length)).padStart(2, '0')}
+      </span>
+      <div class="carousel-buttons">
+        <button type="button" class="icon-button carousel-btn" data-carousel-prev aria-label={labelPrev}>
+          <ChevronLeft class="direction-arrow" aria-hidden="true" />
+        </button>
+        <button type="button" class="icon-button carousel-btn" data-carousel-next aria-label={labelNext}>
+          <ChevronRight class="direction-arrow" aria-hidden="true" />
+        </button>
+      </div>
+      <a class="text-link" href={`${base}announcements/`}>
+        {announcements.title}
+        <ChevronRight class="direction-arrow" aria-hidden="true" />
+      </a>
+    </div>
+  </div>
+
+  <div class="carousel-frame">
+    <ul class="carousel-track" role="list" data-carousel-track>
+      {featured.map(({ id, category, publishOn, originalLanguage, [locale]: content }, i) => {
+        const media = serviceMedia[mediaFor(id, category)];
+        const lang = originalLanguage ?? locale;
+        return (
+          <li
+            class="carousel-slide"
+            data-ann-id={id}
+            data-active={i === 0 ? 'true' : 'false'}
+            aria-hidden={i === 0 ? undefined : 'true'}
+            aria-roledescription="slide"
+            aria-label={`${i + 1} / ${featured.length}`}
+          >
+            <figure class="carousel-plate">
+              <img
+                src={media.src}
+                width={media.width}
+                height={media.height}
+                alt={media.alt[locale]}
+                loading={i === 0 ? 'eager' : 'lazy'}
+                decoding="async"
+              />
+            </figure>
+            <div class="carousel-copy">
+              <p class="announcement-meta editorial-kicker">
+                {announcements[category]} · {publishOn ? announcementDate(publishOn, locale) : ''}
+              </p>
+              <h3 lang={lang} dir="auto">
+                <a href={`${base}announcements/${id}/`} tabindex={i === 0 ? undefined : -1}>{content.title}</a>
+              </h3>
+              <p lang={lang} dir="auto">{content.summary}</p>
+              <a class="text-link carousel-read" href={`${base}announcements/${id}/`} tabindex={i === 0 ? undefined : -1}>
+                {announcements.readAnnouncement}
+                <ChevronRight class="direction-arrow" aria-hidden="true" />
+              </a>
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+    <div class="carousel-footer-bar">
+      <div class="carousel-dots" role="tablist" aria-label={announcements.featuredHeading} data-carousel-dots>
+        {featured.map((item, i) => (
+          <button
+            type="button"
+            role="tab"
+            class="carousel-dot"
+            aria-selected={i === 0 ? 'true' : 'false'}
+            aria-label={`${i + 1} / ${featured.length}: ${item[item.originalLanguage ?? locale].title}`}
+            data-carousel-dot={i}
+          >
+            <span class="carousel-dot-fill"></span>
+          </button>
+        ))}
+      </div>
+      <div class="carousel-progress-track" aria-hidden="true">
+        <div class="carousel-progress-bar" data-carousel-progress></div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  import { mountHomeCarousel } from '../lib/home-carousel';
+  const carousel = document.querySelector<HTMLElement>('[data-home-carousel]');
+  if (carousel) mountHomeCarousel(carousel);
+</script>

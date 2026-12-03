@@ -1,0 +1,253 @@
+---
+import { getCollection } from 'astro:content';
+import { ChevronRight, Search } from '@lucide/astro';
+import Layout from '../layouts/Layout.astro';
+import HeroGallery from '../components/HeroGallery.astro';
+import HomeCarousel from '../components/HomeCarousel.astro';
+import ResourceCover from '../components/ResourceCover.astro';
+import PersonalResourceTemplates from '../components/PersonalResourceTemplates.astro';
+import { homeBooks, homePaths, homeTools } from '../lib/library-selections';
+import { subjectPresentation } from '../lib/subject-presentation';
+import type { HeroCoverItem } from '../lib/hero-cover-canvas';
+import { personalCopy } from '../i18n/personal-library';
+import { learningPaths } from '../data/learning-paths';
+import { courseProviders } from '../lib/course-providers';
+import { discoverCourses } from '../lib/course-discovery';
+import { libraryNavigation } from '../lib/library-navigation';
+import { publishedTools } from '../lib/published-tools';
+import { serviceEndpoint } from '../lib/service-endpoints';
+import { serviceMedia } from '../data/service-media';
+import { localeBase, localeFromPath, nameLanguage, term, useTranslations } from '../i18n/ui';
+import { homeCopy } from '../i18n/home';
+import { coursesCopy } from '../i18n/courses';
+import { toolsCopy } from '../i18n/tools';
+import { accessibilityCopy } from '../i18n/accessibility';
+import '../styles/announcements.css';
+import '../styles/home.css';
+
+const locale = localeFromPath(Astro.url.pathname);
+const base = localeBase(locale);
+const t = useTranslations(locale);
+const copy = homeCopy(locale);
+const courseText = coursesCopy(locale);
+const reading = accessibilityCopy(locale);
+const personal = personalCopy(locale);
+const nav = libraryNavigation(locale);
+const entries = await getCollection('resources');
+const byId = new Map(entries.map((entry) => [entry.id, entry]));
+const shelf = homeBooks.flatMap((id) => byId.get(id) ?? []);
+const subjects = [...new Set(entries.flatMap(({ data }) => data.subjects))].sort((a, b) => term(a, locale).localeCompare(term(b, locale), locale));
+const gradeBands = [[5, 6], [7, 9], [10, 12]] as const;
+const courses = discoverCourses(entries).filter(({ featured }) => featured).slice(0, 3);
+const paths = homePaths.flatMap((key) => learningPaths.find(({ id }) => key === id) ?? []);
+const taskLabels = ['scholar', 'desmos', 'makecode', 'diagrams', 'phet'] as const;
+const formsPending = !serviceEndpoint('feedback') || !serviceEndpoint('ask-a-librarian');
+const askMedia = serviceMedia['ask-a-librarian'];
+const feedbackMedia = serviceMedia.feedback;
+const toolsMedia = serviceMedia.tools;
+const heroIds = [
+  'kalila-wa-dimna-1816-wikisource',
+  'se-frankenstein',
+  'hindawi-al-ayyam',
+  'se-pride-and-prejudice',
+  'alice-in-wonderland',
+  'wikisource-ibn-battuta',
+  'se-sherlock-holmes',
+  'the-secret-garden',
+  'origin-of-species',
+];
+const heroCovers: HeroCoverItem[] = heroIds
+  .flatMap((id) => byId.get(id) ?? [])
+  .map(({ id, data }) => ({
+    id,
+    title: data.title,
+    ddc: data.ddc?.notation,
+    imageUrl: data.cover?.url ?? (data.cover?.id ? `https://covers.openlibrary.org/b/id/${data.cover.id}-L.jpg?default=false` : undefined),
+    tone: subjectPresentation[data.subjects[0]].tone,
+    creator: data.creator ?? undefined,
+    lang: data.language.code === 'ara' ? 'ar' : 'en',
+  }));
+---
+<Layout title={t('schoolLibrary')} description={copy.intro} preconnectCovers={shelf.some(({ data }) => data.cover?.id) || heroCovers.some((c) => c.imageUrl)}>
+  <div class="library-home container" data-home-layout data-home-tool-data={JSON.stringify(publishedTools.map(({ id, name, category }) => ({ id, name, category })))} data-home-path-data={JSON.stringify(learningPaths.map(({ id, title }) => ({ id, title: title[locale] })))}>
+    <section class="home-hero" aria-labelledby="home-title">
+      <HeroGallery covers={heroCovers} locale={locale} />
+      <div class="home-hero-copy">
+        <h1 id="home-title">{t('schoolLibrary')}</h1>
+        <p>{copy.intro}</p>
+        <form action={`${base}catalogue/`} method="get" role="search" aria-label={t('searchCatalogue')}>
+          <label for="home-search">{t('searchCatalogue')}</label>
+          <div class="home-search-row">
+            <input id="home-search" name="q" type="search" dir="auto" placeholder={t('searchPlaceholder')} />
+            <button class="button primary-reading" type="submit"><Search aria-hidden="true" />{t('search')}</button>
+          </div>
+        </form>
+        <div class="home-inline-links">
+          <a class="text-link" href={`${base}catalogue/#advanced-search`}>{t('advanced')}</a>
+          <a class="text-link" href={`${base}catalogue/`}>{t('browseAll')}<ChevronRight class="direction-arrow" aria-hidden="true" /></a>
+        </div>
+      </div>
+    </section>
+
+    <HomeCarousel />
+
+    <section class="home-section home-audience" aria-labelledby="home-audience-title">
+      <h2 id="home-audience-title" class="visually-hidden">{copy.audienceHeading}</h2>
+      <ul role="list" class="home-audience-grid">
+        <li>
+          <h3>{copy.audienceStudentsTitle}</h3>
+          <p>{copy.audienceStudentsNote}</p>
+          <a class="text-link" href={`${base}courses/#learning-paths`}>{copy.audienceStudentsLink}<ChevronRight class="direction-arrow" aria-hidden="true" /></a>
+        </li>
+        <li>
+          <h3>{copy.audienceTeachersTitle}</h3>
+          <p>{copy.audienceTeachersNote}</p>
+          <a class="text-link" href={`${base}catalogue/`}>{copy.audienceTeachersLink}<ChevronRight class="direction-arrow" aria-hidden="true" /></a>
+        </li>
+        <li>
+          <h3>{copy.audiencePublicTitle}</h3>
+          <p>{copy.audiencePublicNote}</p>
+          <a class="text-link" href={`${base}catalogue/?local=1`}>{copy.audiencePublicLink}<ChevronRight class="direction-arrow" aria-hidden="true" /></a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="home-section" aria-labelledby="home-personal" data-home-personal hidden>
+      <div class="home-section-heading"><h2 id="home-personal">{personal.recent}</h2><a class="text-link" href={`${base}my-library/`}>{personal.title}<ChevronRight class="direction-arrow" aria-hidden="true" /></a></div>
+      <ul class="personal-resources" role="list"></ul>
+      <PersonalResourceTemplates entries={entries} />
+    </section>
+
+    <div class="home-section home-browse">
+      <section aria-labelledby="home-subjects">
+        <h2 id="home-subjects">{t('bySubject')}</h2>
+        <ul role="list" class="home-subjects">
+          {subjects.map((subject) => <li><a class="text-link" href={`${base}catalogue/?subject=${encodeURIComponent(subject)}`}>{term(subject, locale)}</a></li>)}
+        </ul>
+      </section>
+      <section aria-labelledby="home-grades">
+        <h2 id="home-grades">{t('browseByGrade')}</h2>
+        <ul role="list" class="home-grades">
+          {gradeBands.map(([min, max]) => <li><a class="text-link" href={`${base}catalogue/?gradeMin=${min}&gradeMax=${max}`}>{t('grades', { min: `\u2066${min}`, max: `${max}\u2069` })}<ChevronRight class="direction-arrow" aria-hidden="true" /></a></li>)}
+        </ul>
+      </section>
+    </div>
+
+    <section class="home-section home-shelf" aria-labelledby="home-featured">
+      <div class="home-section-heading">
+        <h2 id="home-featured">{copy.featured}</h2>
+        <a class="text-link" href={`${base}catalogue/`}>{t('browseAll')}<ChevronRight class="direction-arrow" aria-hidden="true" /></a>
+      </div>
+      <ul role="list" class="home-books" data-home-selection="books">
+        {shelf.map((resource) => <li data-id={resource.id}>
+          <a href={`${base}resources/${resource.id}/`}>
+            <ResourceCover resource={resource} class="home-book-cover" transitionName />
+            <h3><bdi lang={nameLanguage(resource.data.title)}>{resource.data.title}</bdi></h3>
+          </a>
+          {resource.data.creator && <p><bdi lang={nameLanguage(resource.data.creator)}>{resource.data.creator}</bdi></p>}
+        </li>)}
+      </ul>
+    </section>
+
+    <section class="home-section" aria-labelledby="home-learning">
+      <div class="home-section-heading">
+        <h2 id="home-learning">{copy.learn}</h2>
+        <a class="text-link" href={`${base}courses/`}>{courseText.back}<ChevronRight class="direction-arrow" aria-hidden="true" /></a>
+      </div>
+      <div class="home-learning">
+        <div class="home-course-selection">
+          <h3>{copy.providerCourses}</h3>
+          <ul role="list" class="home-link-list" data-home-selection="courses">
+            {courses.map(({ entry: { id, data }, provider, descriptionAr }) => <li data-id={id}>
+              <a class="text-link" href={`${base}resources/${id}/`}><bdi lang="en">{data.title}</bdi><ChevronRight class="direction-arrow" aria-hidden="true" /></a>
+              <p class="home-course-meta"><bdi lang="en">{courseProviders[provider].name}</bdi> · {term(data.language.name, locale)} · {t('grades', { min: `\u2066${data.grades.min}`, max: `${data.grades.max}\u2069` })}</p>
+              <p>{locale === 'ar' ? descriptionAr : data.description}</p>
+            </li>)}
+          </ul>
+        </div>
+        <div class="home-learning-aside">
+          <h3>{copy.guided}</h3>
+          <ul role="list" class="home-link-list" data-home-selection="paths">
+            {paths.map(({ id, title }) => <li data-id={id}><a class="text-link" href={`${base}courses/#${id}`}>{title[locale]}<ChevronRight class="direction-arrow" aria-hidden="true" /></a></li>)}
+          </ul>
+          <h3><a class="text-link" href={`${base}courses/#school-collections`}>{copy.school}<ChevronRight class="direction-arrow" aria-hidden="true" /></a></h3>
+          <p>{copy.schoolNote}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-section home-explore" aria-labelledby="home-tools">
+      <div><h2 id="home-tools">{toolsCopy(locale).title}</h2><a class="text-link" href={`${base}tools/`}>{toolsCopy(locale).browse}<ChevronRight class="direction-arrow" aria-hidden="true" /></a></div>
+      <ul role="list" class="home-tool-list" data-home-selection="tools">
+        {homeTools.map((id, i) => {
+          const tool = publishedTools.find((item) => item.id === id);
+          if (!tool) return null;
+          const params = new URLSearchParams({ q: tool.name, category: tool.category });
+          return <li data-id={id}><a href={`${base}tools/?${params}#tool-${tool.category}`}><span>{copy[taskLabels[i]]}</span><bdi lang="en">{tool.name}</bdi><ChevronRight class="direction-arrow" aria-hidden="true" /></a></li>;
+        })}
+      </ul>
+    </section>
+
+    <section class="home-section home-assistance" aria-labelledby="home-help">
+      <div class="home-section-heading"><h2 id="home-help">{copy.assistance}</h2><a class="text-link" href={nav.services[2].href}>{nav.services[2].label}<ChevronRight class="direction-arrow" aria-hidden="true" /></a></div>
+      {formsPending && <p class="home-service-note">{copy.formsPending}</p>}
+      <div class="home-help-grid">
+        <article class="home-service-card">
+          <div class="home-service-thumb"><img src={askMedia.src} width={askMedia.width} height={askMedia.height} alt="" loading="lazy" decoding="async" /></div>
+          <h3><a class="text-link" href={nav.services[0].href}>{nav.services[0].label}</a></h3>
+          <p>{copy.askNote}</p>
+        </article>
+        <article class="home-service-card">
+          <div class="home-service-thumb"><img src={feedbackMedia.src} width={feedbackMedia.width} height={feedbackMedia.height} alt="" loading="lazy" decoding="async" /></div>
+          <h3><a class="text-link" href={nav.services[1].href}>{nav.services[1].label}</a></h3>
+          <p>{copy.feedbackNote}</p>
+        </article>
+        <article class="home-service-card">
+          <div class="home-service-thumb"><img src={toolsMedia.src} width={toolsMedia.width} height={toolsMedia.height} alt="" loading="lazy" decoding="async" /></div>
+          <h3>{copy.reading}</h3>
+          <p>{copy.readingNote}</p>
+          <div class="home-inline-links">
+            <button class="text-link home-settings-link" type="button" data-reading-settings-link aria-haspopup="dialog" aria-controls="accessibility-settings" hidden>{reading.readingSettings}</button>
+            <button class="text-link home-settings-link" type="button" data-open-narration-dock hidden>{reading.aloud}</button>
+          </div>
+        </article>
+      </div>
+    </section>
+  </div>
+</Layout>
+<script>
+  import { mountWorkingHome } from '../lib/working-home';
+  const layout = document.querySelector<HTMLElement>('[data-home-layout]');
+  if (layout) mountWorkingHome(layout);
+  import { personalText } from '../lib/personal-bookmarks';
+  import { readLibrary, watchLibrary } from '../lib/personal-library-store';
+  import { watchPersonalTemplates } from '../lib/working-personal-templates';
+  import { renderResources, resourceTemplates } from '../lib/personal-resource-list';
+  const section = document.querySelector<HTMLElement>('[data-home-personal]');
+  if (section) {
+    const records = resourceTemplates();
+    const heading = section.querySelector('h2')!;
+    const list = section.querySelector('ul')!;
+    const link = section.querySelector('a')!;
+    let previous = '';
+    const draw = () => {
+      const snapshot = readLibrary();
+      const history = snapshot.state === 'ready' ? snapshot.data.history.map(({ id }) => id).filter((id) => records.has(id)) : [];
+      const saved = snapshot.state === 'ready' ? snapshot.data.saved.filter((id) => records.has(id)) : [];
+      const ids = (history.length ? history : saved).slice(0, 3);
+      const target = history.length ? 'recent' : 'saved';
+      const signature = `${target}:${ids.join(',')}`;
+      if (signature === previous) return;
+      previous = signature;
+      heading.textContent = personalText()[target];
+      link.hash = target;
+      const moveFocus = !ids.length && section.contains(document.activeElement);
+      section.hidden = !ids.length;
+      renderResources(list, ids, records, undefined, link);
+      if (moveFocus) document.getElementById('home-search')?.focus({ preventScroll: true });
+    };
+    watchLibrary(draw);
+    watchPersonalTemplates(records, () => { previous = ''; draw(); });
+    draw();
+  }
+</script>

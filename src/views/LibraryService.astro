@@ -1,0 +1,91 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import SelectControl from '../components/SelectControl.astro';
+import ServicePlate from '../components/ServicePlate.astro';
+import { localeBase, localeFromPath, nameLanguage } from '../i18n/ui';
+import { serviceCopy, serviceTopics, type Service } from '../i18n/services';
+import '../styles/library-services.css';
+import { serviceEndpoint } from '../lib/service-endpoints';
+
+interface Props { service: Service; }
+const { service } = Astro.props;
+const locale = localeFromPath(Astro.url.pathname);
+const t = serviceCopy(locale);
+const base = localeBase(locale);
+const feedback = service === 'feedback';
+const endpoint = serviceEndpoint(service);
+const intro = feedback ? t.feedbackIntro : t.askIntro;
+const resources = feedback ? (await getCollection('resources')).sort((a, b) => a.data.title.localeCompare(b.data.title, locale)) : [];
+const extraFields = [
+  { name: 'resource-title', label: t.resourceTitle, type: 'text', topics: 'suggest', required: true },
+  { name: 'suggested-link', label: t.suggestedLink, type: 'url', topics: 'suggest' },
+  { name: 'affected-link', label: t.resourcePage, type: 'url', topics: 'incorrect broken' },
+  { name: 'reference', label: t.reference, type: 'url', topics: 'incorrect' },
+];
+---
+<Layout title={t[service]} description={intro}>
+  <div class="container library-service">
+    <div class="service-intro-grid">
+      <header class="page-intro">
+        <h1>{t[service]}</h1>
+        <p class="lead">{intro}</p>
+      </header>
+      <ServicePlate media={service} class="service-header-plate" />
+    </div>
+    {!endpoint ? <p class="service-notice">{t.unavailable}</p> : <>
+      <noscript><p class="service-notice">{t.noScript}</p></noscript>
+      <form class="library-service-form" method="post" action={endpoint} data-library-service={service} novalidate hidden>
+        <input type="hidden" name="service" value={service} />
+        <input type="hidden" name="language" value={locale} />
+        <fieldset class="service-fields" aria-label={t[service]}>
+        <div>
+          <label for="service-category">{t.category}</label>
+          <SelectControl id="service-category" name="category" required>
+            <option value="">{t.choose}</option>
+            {serviceTopics[service].map((topic) => <option value={topic}>{t[topic]}</option>)}
+          </SelectControl>
+          <p class="service-field-error" id="service-category-error" hidden></p>
+        </div>
+        {feedback && <>
+          <div data-topics="incorrect broken" hidden>
+            <label for="service-resource">{t.resource} <span>({t.optional})</span></label>
+            <SelectControl id="service-resource" name="resource-id" disabled>
+              <option value="">—</option>
+              {resources.map(({ id, data }) => <option value={id} lang={nameLanguage(data.title)} dir="auto">{data.title}</option>)}
+            </SelectControl>
+          </div>
+          {extraFields.map(({ name, label, type, topics, required }) => <div data-topics={topics} hidden>
+            <label for={`service-${name}`}>{label} {!required && <span>({t.optional})</span>}</label>
+            <input id={`service-${name}`} name={name} type={type} dir={type === 'url' ? 'ltr' : 'auto'} maxlength={type === 'url' ? 2048 : 300} required={required} disabled />
+            <p class="service-field-error" id={`service-${name}-error`} hidden></p>
+          </div>)}
+        </>}
+        <div>
+          <label for="service-message" data-service-message-label>{feedback ? t.message : t.question}</label>
+          <textarea id="service-message" name="message" dir="auto" rows="6" maxlength="3000" required></textarea>
+          <p class="service-field-error" id="service-message-error" hidden></p>
+        </div>
+        {!feedback && <div>
+          <label for="service-email">{t.email}</label>
+          <input id="service-email" name="email" type="email" dir="ltr" autocomplete="email" maxlength="254" required />
+          <p class="service-field-error" id="service-email-error" hidden></p>
+        </div>}
+        <div hidden aria-hidden="true"><input name="_gotcha" tabindex="-1" autocomplete="off" type="text" /></div>
+        </fieldset>
+        <p class="metadata-note">{t.privacy} <a href={`${base}policies/#governance`}>{t.privacyLink}</a></p>
+        <div class="service-actions">
+          <button class="button primary-reading" type="submit">{t.send}</button>
+          <button class="button" type="button" data-service-again hidden>{t.another}</button>
+        </div>
+        <p class="service-status" role="status" aria-atomic="true" data-service-status></p>
+      </form>
+    </>}
+    <p class="service-related"><a class="text-link" href={`${base}${feedback ? 'ask-a-librarian' : 'feedback'}/`}>{feedback ? t['ask-a-librarian'] : t.feedback}</a></p>
+  </div>
+</Layout>
+<script>
+  import { mountLibraryService } from '../lib/library-service';
+  const form = document.querySelector<HTMLFormElement>('[data-library-service]');
+  if (form) mountLibraryService(form);
+</script>

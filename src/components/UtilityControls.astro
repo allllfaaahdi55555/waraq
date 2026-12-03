@@ -1,0 +1,131 @@
+---
+import { Search, User, UserCheck, Volume2 } from '@lucide/astro';
+import LanguageSwitcher from './LanguageSwitcher.astro';
+import ThemeToggle from './ThemeToggle.astro';
+import AccessibilitySettings from './AccessibilitySettings.astro';
+import { localeBase, localeFromPath } from '../i18n/ui';
+import { accessibilityCopy } from '../i18n/accessibility';
+import { staffAuthCopy } from '../i18n/staff-auth';
+
+const locale = localeFromPath(Astro.url.pathname);
+const base = localeBase(locale);
+const a11y = accessibilityCopy(locale);
+const auth = staffAuthCopy(locale);
+const quickLabel = locale === 'ar' ? 'الانتقال السريع (Alt+K)' : 'Quick jump (Alt+K)';
+---
+<div class="utility-controls">
+  <button
+    type="button"
+    class="icon-button utility-icon utility-quick-jump"
+    data-open-command-palette
+    aria-label={quickLabel}
+    title={quickLabel}
+    hidden
+  >
+    <Search aria-hidden="true" />
+    <kbd class="utility-kbd" aria-hidden="true">Alt K</kbd>
+  </button>
+  <button
+    type="button"
+    class="icon-button utility-icon"
+    data-open-narration-dock
+    aria-label={a11y.openNarration}
+    title={`${a11y.openNarration} (${a11y.shortcutHint})`}
+    aria-expanded="false"
+    aria-controls="accessibility-dock"
+    hidden
+  >
+    <Volume2 aria-hidden="true" />
+  </button>
+  <LanguageSwitcher />
+  <ThemeToggle />
+  <AccessibilitySettings />
+  <a
+    href={`${base}staff/sign-in/`}
+    class="icon-button staff-nav-button"
+    data-staff-nav
+    data-signin-href={`${base}staff/sign-in/`}
+    data-dashboard-href={`${base}staff/`}
+    aria-label={auth.navSignIn}
+    title={auth.navSignIn}
+  >
+    <User class="staff-icon-signed-out" aria-hidden="true" />
+    <UserCheck class="staff-icon-signed-in" aria-hidden="true" />
+    <span class="staff-active-dot" aria-hidden="true"></span>
+  </a>
+</div>
+
+<script>
+  import { staffAuthCopy } from '../i18n/staff-auth';
+  import { watchStaffSession } from '../lib/staff-auth';
+
+  const staffLink = document.querySelector<HTMLAnchorElement>('[data-staff-nav]');
+  if (staffLink) {
+    const locale = document.documentElement.lang === 'ar' ? 'ar' : 'en';
+    const auth = staffAuthCopy(locale);
+    watchStaffSession((session) => {
+      if (session) {
+        const label = auth.navSignedIn.replace('{name}', session.profile.name[locale]);
+        staffLink.href = staffLink.dataset.dashboardHref!;
+        staffLink.setAttribute('data-signed-in', 'true');
+        staffLink.setAttribute('aria-label', label);
+        staffLink.title = label;
+      } else {
+        staffLink.href = staffLink.dataset.signinHref!;
+        staffLink.removeAttribute('data-signed-in');
+        staffLink.setAttribute('aria-label', auth.navSignIn);
+        staffLink.title = auth.navSignIn;
+      }
+    });
+  }
+</script>
+
+<style>
+  .utility-quick-jump {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding-inline: 0.55rem;
+  }
+  .utility-kbd {
+    font: 500 0.7rem/1 var(--font);
+    padding: 0.15rem 0.35rem;
+    border: 1px solid var(--line);
+    color: var(--ink-muted);
+    background: var(--surface-paper);
+    white-space: nowrap;
+  }
+  @media (max-width: 56rem) {
+    .utility-kbd {
+      display: none;
+    }
+    .utility-quick-jump {
+      padding-inline: 0.5rem;
+    }
+  }
+  .staff-nav-button {
+    position: relative;
+  }
+  .staff-icon-signed-in,
+  .staff-active-dot {
+    display: none;
+  }
+  .staff-nav-button[data-signed-in='true'] {
+    color: var(--accent);
+  }
+  .staff-nav-button[data-signed-in='true'] .staff-icon-signed-out {
+    display: none;
+  }
+  .staff-nav-button[data-signed-in='true'] .staff-icon-signed-in {
+    display: block;
+  }
+  .staff-nav-button[data-signed-in='true'] .staff-active-dot {
+    display: block;
+    position: absolute;
+    inset-block-start: 0.55rem;
+    inset-inline-end: 0.55rem;
+    inline-size: 0.4rem;
+    block-size: 0.4rem;
+    background: var(--brass);
+  }
+</style>

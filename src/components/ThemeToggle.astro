@@ -1,0 +1,23 @@
+---
+import { Sun, Moon } from '@lucide/astro';
+import { localeFromPath, useTranslations } from '../i18n/ui';
+const t = useTranslations(localeFromPath(Astro.url.pathname));
+---
+<button class="icon-button theme-toggle" type="button" data-theme-toggle data-light-label={t('useLightTheme')} data-dark-label={t('useDarkTheme')} aria-label={t('useDarkTheme')} title={t('useDarkTheme')} hidden>
+  <Sun class="theme-sun" aria-hidden="true" />
+  <Moon class="theme-moon" aria-hidden="true" />
+</button>
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]');
+  function syncThemeButtons() {
+    for (const button of buttons) {
+      const label = (document.documentElement.dataset.theme === 'dark' ? button.dataset.lightLabel : button.dataset.darkLabel)!;
+      button.setAttribute('aria-label', label);
+      button.title = label;
+      button.hidden = !document.documentElement.dataset.theme;
+    }
+  }
+  for (const button of buttons) button.addEventListener('click', () => document.dispatchEvent(new Event('waraq:theme-toggle')));
+  document.addEventListener('waraq:themechange', syncThemeButtons);
+  syncThemeButtons();
+</script>

@@ -1,0 +1,6 @@
+---
+import type { InlineText } from '../lib/announcement-text';
+interface Props { parts: InlineText[]; }
+const { parts } = Astro.props;
+---
+{parts.map(({ kind, text }) => kind === 'strong' ? <strong>{text}</strong> : kind === 'em' ? <em>{text}</em> : text)}

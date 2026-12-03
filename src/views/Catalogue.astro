@@ -1,0 +1,547 @@
+---
+import { getCollection } from 'astro:content';
+import { ChevronDown, LayoutGrid, List, Search } from '@lucide/astro';
+import SelectControl from '../components/SelectControl.astro';
+import Layout from '../layouts/Layout.astro';
+import ResourceCard from '../components/ResourceCard.astro';
+import WorkingResourceCard from '../components/WorkingResourceCard.astro';
+import { readingEditions } from '../data/reading-editions';
+import { accessLabels, catalogueMetadata } from '../lib/catalogue';
+import { localeFromPath, localeBase, useTranslations, resourceCount, term } from '../i18n/ui';
+
+const locale = localeFromPath(Astro.url.pathname);
+const t = useTranslations(locale);
+const base = localeBase(locale);
+const collator = new Intl.Collator('en', { sensitivity: 'base', numeric: true });
+const priorityScore = (entry: Awaited<ReturnType<typeof getCollection<'resources'>>>[number]) =>
+  (readingEditions[entry.id] || entry.data.access.localPdf ? 4 : 0) +
+  (entry.data.featured ? 2 : 0) +
+  (entry.data.cover ? 1 : 0);
+
+const resources = (await getCollection('resources')).sort((a, b) => {
+  const diff = priorityScore(b) - priorityScore(a);
+  return diff !== 0 ? diff : collator.compare(a.data.title, b.data.title);
+});
+
+const subjects = [...new Set(resources.flatMap(({ data }) => data.subjects))].sort();
+const formats = [...new Set(resources.map(({ data }) => data.format))].sort();
+const languages = [...new Map(resources.map(({ data }) => [data.language.code, data.language.name] as const)).entries()].sort((a, b) => a[1].localeCompare(b[1]));
+const accessTypes = [...new Set(resources.flatMap((resource) => catalogueMetadata(resource).access))].sort((a, b) => accessLabels[a].localeCompare(accessLabels[b]));
+const grades = [...new Set(resources.flatMap(({ data }) => Array.from({ length: data.grades.max - data.grades.min + 1 }, (_, index) => data.grades.min + index)))].sort((a, b) => a - b);
+
+const quickSubjects = ['Literature', 'History', 'Science', 'Mathematics', 'Geography', 'Computing', 'Arts'] as const;
+const curatedLabel = locale === 'ar' ? 'المختارة أولًا' : 'Curated';
+const readHereLabel = locale === 'ar' ? 'اقرأ في ورق' : 'Read in Waraq';
+const allLabel = locale === 'ar' ? 'الكل' : 'All';
+const gridLabel = locale === 'ar' ? 'عرض الشبكة' : 'Shelf view';
+const listLabel = locale === 'ar' ? 'عرض القائمة' : 'List view';
+const showMoreLabel = locale === 'ar' ? 'عرض المزيد من المصادر' : 'Show more resources';
+---
+<Layout title={t('catalogue')} description={t('catalogueDescription')} preconnectCovers={resources.some(({ data }) => data.cover?.id)}>
+  <div class="container catalogue-page">
+    <header class="page-intro catalogue-intro">
+      <h1>{t('catalogue')}</h1>
+      <a class="text-link" href="#export-title">{t('metadataExport')}</a>
+    </header>
+    {locale === 'ar' && <p class="metadata-note" id="catalogue-language-note">{t('englishContent')}</p>}
+
+    <form id="catalogue-form" class="catalogue-controls catalogue-panel" role="search" aria-label={t('searchCatalogue')} aria-describedby={locale === 'ar' ? 'catalogue-language-note' : undefined} action={`${base}catalogue/`} method="get" hidden>
+      <div class="catalogue-quick-filters" role="group" aria-label={t('waraqSubjects')}>
+        <button type="button" class="quick-pill" data-quick-filter="all" aria-pressed="true">{allLabel}</button>
+        <button type="button" class="quick-pill" data-quick-filter="local" aria-pressed="false">{readHereLabel}</button>
+        <button type="button" class="quick-pill" data-quick-filter="ara" aria-pressed="false">{term('Arabic', locale)}</button>
+        {quickSubjects.map((subj) => (
+          <button type="button" class="quick-pill" data-quick-subject={subj} aria-pressed="false">{term(subj, locale)}</button>
+        ))}
+      </div>
+
+      <div class="catalogue-toolbar">
+        <div>
+          <label for="catalogue-query">{t('searchResources')}</label>
+          <div class="search-row">
+            <input id="catalogue-query" name="q" type="search" dir="auto" placeholder={t('searchPlaceholder')} />
+            <button class="button" type="submit">{t('search')} <Search aria-hidden="true" /></button>
+          </div>
+        </div>
+        <div>
+          <label for="catalogue-subject">{t('waraqSubjects')}</label>
+          <SelectControl id="catalogue-subject" name="subject">
+            <option value="">{t('allSubjects')}</option>
+            {subjects.map((subject) => <option value={subject}>{term(subject, locale)}</option>)}
+          </SelectControl>
+        </div>
+        <fieldset class="grade-filter">
+          <legend id="grade-range-label">{t('gradeRange')}</legend>
+          <div class="grade-pair">
+            <div><label id="grade-min-label" for="grade-min">{t('from')}</label><SelectControl id="grade-min" name="gradeMin" aria-labelledby="grade-min-label grade-range-label"><option value="">{t('any')}</option>{grades.map((grade) => <option value={grade}>{grade}</option>)}</SelectControl></div>
+            <div><label id="grade-max-label" for="grade-max">{t('to')}</label><SelectControl id="grade-max" name="gradeMax" aria-labelledby="grade-max-label grade-range-label"><option value="">{t('any')}</option>{grades.map((grade) => <option value={grade}>{grade}</option>)}</SelectControl></div>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="catalogue-disclosures">
+        <details class="catalogue-filters">
+          <summary><ChevronDown class="disclosure-chevron" aria-hidden="true" />{t('moreFilters')} <span id="facet-count" hidden></span></summary>
+          <div class="filter-grid">
+            <div><label for="catalogue-sort">{t('sortBy')}</label><SelectControl id="catalogue-sort" name="sort">
+              <option value="featured">{curatedLabel}</option>
+              <option value="title">{t('titleAsc')}</option><option value="title-desc">{t('titleDesc')}</option>
+              <option value="creator">{t('creatorAsc')}</option><option value="creator-desc">{t('creatorDesc')}</option>
+              <option value="year-desc">{t('yearDesc')}</option><option value="year-asc">{t('yearAsc')}</option>
+            </SelectControl></div>
+            <div><label for="catalogue-type">{t('resourceType')}</label><SelectControl id="catalogue-type" name="type"><option value="">{t('allTypes')}</option>{formats.map((format) => <option value={format}>{term(format, locale)}</option>)}</SelectControl></div>
+            <div><label for="catalogue-access">{t('accessType')}</label><SelectControl id="catalogue-access" name="access"><option value="">{t('allAccess')}</option>{accessTypes.map((access) => <option value={access}>{t(`access.${access}`)}</option>)}</SelectControl></div>
+            <div><label for="catalogue-language">{t('language')}</label><SelectControl id="catalogue-language" name="language"><option value="">{t('allLanguages')}</option>{languages.map(([code, name]) => <option value={code}>{term(name, locale)} ({code})</option>)}</SelectControl></div>
+          </div>
+        </details>
+        <details id="advanced-search" class="catalogue-filters catalogue-advanced">
+          <summary><ChevronDown class="disclosure-chevron" aria-hidden="true" />{t('advanced')} <span id="advanced-count" hidden></span></summary>
+          <p class="filter-help" id="advanced-help">{t('advancedHelp')}</p>
+          <div class="advanced-grid" role="group" aria-label={t('fieldSearch')} aria-describedby="advanced-help">
+            <div><label for="search-title">{t('titleContains')}</label><input id="search-title" name="title" type="search" dir="auto" placeholder={t('titleExample')} /></div>
+            <div><label for="search-creator">{t('creatorContains')}</label><input id="search-creator" name="creator" type="search" dir="auto" placeholder={t('creatorExample')} /></div>
+            <div><label for="search-subject">{t('subjectContains')}</label><input id="search-subject" name="subjectTerms" type="search" dir="auto" placeholder={t('subjectExample')} aria-describedby="subject-help" /><p class="filter-help" id="subject-help">{t('subjectHelp')}</p></div>
+            <div><label for="search-identifier">{t('identifierLabel')}</label><input id="search-identifier" name="identifier" type="search" dir="ltr" placeholder={t('identifierExample')} aria-describedby="identifier-help" /><p class="filter-help" id="identifier-help">{t('identifierHelp')}</p></div>
+            <div><label for="search-ddc">{t('ddcBegins')}</label><input id="search-ddc" name="ddc" type="search" dir="ltr" inputmode="decimal" placeholder={t('ddcExample')} aria-describedby="ddc-help" /><p class="filter-help" id="ddc-help">{t('ddcHelp')}</p></div>
+          </div>
+        </details>
+      </div>
+      <ul class="active-filters" id="active-filters" aria-label={t('appliedAria')} hidden></ul>
+    </form>
+
+    <noscript><p class="collection-note">{t('noScript', { count: resources.length })}</p></noscript>
+    <p class="visually-hidden" id="result-status" role="status" aria-atomic="true"></p>
+
+    <section aria-label={t('searchResults')}>
+      <div class="results-heading">
+        <h2 id="result-count" tabindex="-1">{resourceCount(resources.length, locale)}</h2>
+        <div class="results-actions">
+          <button id="catalogue-reset" class="text-link filter-reset" type="reset" form="catalogue-form" hidden>{t('reset')}</button>
+          <div class="catalogue-view-toggle" role="group" aria-label={gridLabel}>
+            <button type="button" class="icon-button" data-view-mode="grid" aria-pressed="true" aria-label={gridLabel} title={gridLabel}><LayoutGrid aria-hidden="true" /></button>
+            <button type="button" class="icon-button" data-view-mode="list" aria-pressed="false" aria-label={listLabel} title={listLabel}><List aria-hidden="true" /></button>
+          </div>
+        </div>
+        <p id="sort-note" hidden></p>
+      </div>
+
+      <div class="catalogue-grid" id="catalogue-results" data-view="grid">
+        {resources.map((resource) => <ResourceCard resource={resource} catalogue />)}
+      </div>
+      <WorkingResourceCard />
+
+      <div class="catalogue-more" data-catalogue-more hidden>
+        <button type="button" class="button" data-show-more>{showMoreLabel}</button>
+      </div>
+
+      <div class="empty-results" id="empty-results" hidden>
+        <h3 id="no-results-title">{t('noResults')}</h3>
+        <p>{t('emptyHelp')}</p>
+        <button class="button" type="reset" form="catalogue-form">{t('reset')}</button>
+      </div>
+    </section>
+
+    <section class="catalogue-exports" aria-labelledby="export-title">
+      <h2 id="export-title" tabindex="-1">{t('metadataExport')}</h2>
+      <p>{t('exportHelp', { count: resources.length })} <a href={`${base}policies/#preservation`}>{t('exportDetails')}</a></p>
+      <div class="export-links">
+        <a class="text-link" href={`${import.meta.env.BASE_URL}exports/catalogue.json`} download="waraq-catalogue.json">{t('downloadJson')}</a>
+        <a class="text-link" href={`${import.meta.env.BASE_URL}exports/catalogue.csv`} download="waraq-catalogue.csv">{t('downloadCsv')}</a>
+      </div>
+    </section>
+  </div>
+</Layout>
+
+<script>
+  import { catalogueEntries, catalogueId, renderWorkingCard, watchCatalogue, workingResource } from '../lib/working-catalogue';
+  import { refreshBookmarks } from '../lib/personal-bookmarks';
+  import { normalizeSearch, normalizeIdentifier, normalizeClassification, type CatalogueSearchData } from '../lib/catalogue';
+  import { useTranslations, resourceCount, term } from '../i18n/ui';
+
+  const locale = document.documentElement.lang === 'ar' ? 'ar' : 'en';
+  const t = useTranslations(locale);
+  const form = document.querySelector<HTMLFormElement>('#catalogue-form')!;
+  const controls = {
+    q: document.querySelector<HTMLInputElement>('#catalogue-query')!,
+    title: document.querySelector<HTMLInputElement>('#search-title')!,
+    creator: document.querySelector<HTMLInputElement>('#search-creator')!,
+    subjectTerms: document.querySelector<HTMLInputElement>('#search-subject')!,
+    identifier: document.querySelector<HTMLInputElement>('#search-identifier')!,
+    ddc: document.querySelector<HTMLInputElement>('#search-ddc')!,
+    subject: document.querySelector<HTMLSelectElement>('#catalogue-subject')!,
+    gradeMin: document.querySelector<HTMLSelectElement>('#grade-min')!,
+    gradeMax: document.querySelector<HTMLSelectElement>('#grade-max')!,
+    type: document.querySelector<HTMLSelectElement>('#catalogue-type')!,
+    access: document.querySelector<HTMLSelectElement>('#catalogue-access')!,
+    language: document.querySelector<HTMLSelectElement>('#catalogue-language')!,
+    sort: document.querySelector<HTMLSelectElement>('#catalogue-sort')!,
+  };
+  type ControlName = keyof typeof controls;
+  const searchLabels = { q: t('search'), title: t('title'), creator: t('creator'), subjectTerms: t('catalogueSubject'), identifier: t('identifier'), ddc: t('dewey') } as const;
+  const advancedNames = ['title', 'creator', 'subjectTerms', 'identifier', 'ddc'] as const;
+  const results = document.querySelector<HTMLElement>('#catalogue-results')!;
+  const bundled = [...results.querySelectorAll<HTMLElement>('[data-resource]')];
+  const cardIndex = (elements: HTMLElement[]) => elements.map((element) => ({
+    element,
+    search: JSON.parse(element.dataset.search!) as CatalogueSearchData,
+    title: element.dataset.title || '',
+    creator: element.dataset.creator || '',
+    year: element.dataset.year ? Number(element.dataset.year) : null,
+    subjects: JSON.parse(element.dataset.subjects || '[]') as string[],
+    format: element.dataset.format,
+    access: JSON.parse(element.dataset.access || '[]') as string[],
+    language: element.dataset.language,
+    min: Number(element.dataset.gradeMin),
+    max: Number(element.dataset.gradeMax),
+    localRead: element.dataset.localRead === 'true',
+    score: Number(element.dataset.featuredScore || '0'),
+  }));
+  let cards = cardIndex(bundled);
+  const count = document.querySelector<HTMLElement>('#result-count')!;
+  const status = document.querySelector<HTMLElement>('#result-status')!;
+  let announcementTimer: number | undefined;
+  const empty = document.querySelector<HTMLElement>('#empty-results')!;
+  const active = document.querySelector<HTMLElement>('#active-filters')!;
+  const advancedCount = document.querySelector<HTMLElement>('#advanced-count')!;
+  const reset = document.querySelector<HTMLButtonElement>('#catalogue-reset')!;
+  const facetCount = document.querySelector<HTMLElement>('#facet-count')!;
+  const sortNote = document.querySelector<HTMLElement>('#sort-note')!;
+  const moreWrap = document.querySelector<HTMLElement>('[data-catalogue-more]')!;
+  const moreBtn = document.querySelector<HTMLButtonElement>('[data-show-more]')!;
+  const quickAllBtn = document.querySelector<HTMLButtonElement>('[data-quick-filter="all"]')!;
+  const quickLocalBtn = document.querySelector<HTMLButtonElement>('[data-quick-filter="local"]')!;
+  const quickAraBtn = document.querySelector<HTMLButtonElement>('[data-quick-filter="ara"]')!;
+  const quickSubjBtns = [...document.querySelectorAll<HTMLButtonElement>('[data-quick-subject]')];
+  const viewBtns = [...document.querySelectorAll<HTMLButtonElement>('[data-view-mode]')];
+
+  const collator = new Intl.Collator('en', { sensitivity: 'base', numeric: true });
+  const PAGE_SIZE = 24;
+  let visibleLimit = PAGE_SIZE;
+  let localOnly = false;
+  let lastSort = 'featured';
+  let editingText: ControlName | null = null;
+  let linkedSearch = '';
+
+  // View mode (Shelf Grid vs List)
+  const VIEW_KEY = 'waraq-catalogue-view';
+  function setView(mode: 'grid' | 'list') {
+    results.dataset.view = mode;
+    for (const btn of viewBtns) {
+      btn.setAttribute('aria-pressed', String(btn.dataset.viewMode === mode));
+    }
+    try { localStorage.setItem(VIEW_KEY, mode); } catch { /* Optional. */ }
+  }
+  try {
+    const saved = localStorage.getItem(VIEW_KEY);
+    if (saved === 'list' || saved === 'grid') setView(saved);
+  } catch { /* Optional. */ }
+  for (const btn of viewBtns) {
+    btn.addEventListener('click', () => setView(btn.dataset.viewMode as 'grid' | 'list'));
+  }
+
+  function syncQuickPills() {
+    const isAnyActive = localOnly || Boolean(controls.language.value || controls.subject.value);
+    quickAllBtn.setAttribute('aria-pressed', String(!isAnyActive));
+    quickLocalBtn.setAttribute('aria-pressed', String(localOnly));
+    quickAraBtn.setAttribute('aria-pressed', String(controls.language.value === 'ara'));
+    for (const btn of quickSubjBtns) {
+      btn.setAttribute('aria-pressed', String(controls.subject.value === btn.dataset.quickSubject));
+    }
+  }
+
+  quickAllBtn.addEventListener('click', () => {
+    localOnly = false;
+    controls.language.value = '';
+    controls.subject.value = '';
+    visibleLimit = PAGE_SIZE;
+    apply('push');
+  });
+
+  quickLocalBtn.addEventListener('click', () => {
+    localOnly = !localOnly;
+    visibleLimit = PAGE_SIZE;
+    apply('push');
+  });
+
+  quickAraBtn.addEventListener('click', () => {
+    controls.language.value = controls.language.value === 'ara' ? '' : 'ara';
+    visibleLimit = PAGE_SIZE;
+    apply('push');
+  });
+
+  for (const btn of quickSubjBtns) {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.quickSubject!;
+      controls.subject.value = controls.subject.value === target ? '' : target;
+      visibleLimit = PAGE_SIZE;
+      apply('push');
+    });
+  }
+
+  function writeUrl(mode: 'push' | 'replace') {
+    const url = new URL(location.href);
+    const search = new URLSearchParams();
+    for (const [name, control] of Object.entries(controls)) {
+      url.searchParams.delete(name);
+      const value = control.value.replace(/\s+/g, ' ').trim();
+      if (value && !(name === 'sort' && value === 'featured')) {
+        url.searchParams.set(name, value);
+        search.set(name, value);
+      }
+    }
+    url.searchParams.delete('local');
+    if (localOnly) {
+      url.searchParams.set('local', '1');
+      search.set('local', '1');
+    }
+    const nextSearch = search.toString();
+    if (linkedSearch !== nextSearch) {
+      linkedSearch = nextSearch;
+      for (const link of results.querySelectorAll<HTMLAnchorElement>('h3 a')) {
+        const detail = new URL(link.href);
+        if (linkedSearch) detail.searchParams.set('catalogue', linkedSearch);
+        else detail.searchParams.delete('catalogue');
+        link.href = detail.href;
+      }
+    }
+    if (url.href !== location.href) {
+      if (mode === 'push') history.pushState(null, '', url);
+      else history.replaceState(null, '', url);
+      window.dispatchEvent(new Event('waraq:urlchange'));
+    }
+  }
+
+  function focusResults() {
+    clearTimeout(announcementTimer);
+    status.textContent = '';
+    count.focus();
+  }
+
+  function correctGradeRange(changed?: ControlName) {
+    const { gradeMin, gradeMax } = controls;
+    if (!gradeMin.value || !gradeMax.value || Number(gradeMin.value) <= Number(gradeMax.value)) return '';
+    if (changed === 'gradeMin') gradeMax.value = gradeMin.value;
+    else if (changed === 'gradeMax') gradeMin.value = gradeMax.value;
+    else [gradeMin.value, gradeMax.value] = [gradeMax.value, gradeMin.value];
+    return t('gradeAdjusted', { min: gradeMin.value, max: gradeMax.value });
+  }
+
+  function sortCards(sort: string) {
+    if (sort === lastSort) return;
+    const direction = sort.endsWith('desc') ? -1 : 1;
+    const ordered = [...cards].sort((a, b) => {
+      const titleOrder = collator.compare(a.title, b.title);
+      if (sort === 'featured') {
+        const scoreDiff = b.score - a.score;
+        return scoreDiff !== 0 ? scoreDiff : titleOrder;
+      }
+      if (sort.startsWith('creator')) {
+        if (!a.creator !== !b.creator) return a.creator ? -1 : 1;
+        return direction * collator.compare(a.creator, b.creator) || titleOrder;
+      }
+      if (sort.startsWith('year')) {
+        if ((a.year === null) !== (b.year === null)) return a.year === null ? 1 : -1;
+        return direction * ((a.year ?? 0) - (b.year ?? 0)) || titleOrder;
+      }
+      return direction * titleOrder;
+    });
+    cards = ordered;
+    results.append(...ordered.map(({ element }) => element));
+    lastSort = sort;
+  }
+
+  function filterCards() {
+    const { q, subject, gradeMin, gradeMax, type, access, language, identifier, ddc } = controls;
+    const textConditions = ([['keywords', q.value], ['title', controls.title.value], ['creator', controls.creator.value], ['subjectTerms', controls.subjectTerms.value]] as const)
+      .map(([field, value]) => ({ field, words: normalizeSearch(value).split(' ').filter(Boolean) }));
+    const identifierNeedle = normalizeIdentifier(identifier.value);
+    const ddcNeedle = normalizeClassification(ddc.value);
+
+    let totalMatches = 0;
+    let shown = 0;
+    for (const card of cards) {
+      const matches = textConditions.every(({ field, words }) => words.every((word) => card.search[field].includes(word)))
+        && (!identifier.value.trim() || (Boolean(identifierNeedle) && card.search.identifiers.some((value) => value.includes(identifierNeedle))))
+        && (!ddc.value.trim() || (Boolean(ddcNeedle) && card.search.ddc.startsWith(ddcNeedle)))
+        && (!subject.value || card.subjects.includes(subject.value))
+        && (!gradeMin.value || card.max >= Number(gradeMin.value))
+        && (!gradeMax.value || card.min <= Number(gradeMax.value))
+        && (!type.value || card.format === type.value)
+        && (!access.value || card.access.includes(access.value))
+        && (!language.value || card.language === language.value)
+        && (!localOnly || card.localRead);
+
+      if (matches) {
+        totalMatches++;
+        const withinLimit = totalMatches <= visibleLimit;
+        card.element.hidden = !withinLimit;
+        if (withinLimit) shown++;
+      } else {
+        card.element.hidden = true;
+      }
+    }
+
+    moreWrap.hidden = totalMatches <= shown;
+    return totalMatches;
+  }
+
+  moreBtn.addEventListener('click', () => {
+    visibleLimit += PAGE_SIZE;
+    filterCards();
+  });
+
+  function renderAppliedFilters() {
+    const { subject, gradeMin, gradeMax, type, access, language, sort } = controls;
+    const applied: Array<{ name: ControlName | 'grades' | 'local'; label: string }> = [];
+    if (localOnly) applied.push({ name: 'local', label: locale === 'ar' ? 'اقرأ في ورق' : 'Read in Waraq' });
+    for (const [name, label] of Object.entries(searchLabels)) {
+      const value = controls[name as keyof typeof searchLabels].value.replace(/\s+/g, ' ').trim();
+      if (value) applied.push({ name: name as ControlName, label: `${label}: \u2068${value}\u2069` });
+    }
+    if (subject.value) applied.push({ name: 'subject', label: `${t('waraqSubjects')}: ${term(subject.value, locale)}` });
+    if (gradeMin.value || gradeMax.value) applied.push({ name: 'grades', label: gradeMin.value && gradeMax.value ? t('grades', { min: gradeMin.value, max: gradeMax.value }) : gradeMin.value ? t('gradeAbove', { grade: gradeMin.value }) : t('gradeBelow', { grade: gradeMax.value }) });
+    if (type.value) applied.push({ name: 'type', label: `${t('type')}: ${term(type.value, locale)}` });
+    if (access.value) applied.push({ name: 'access', label: `${t('access')}: ${access.selectedOptions[0].text}` });
+    if (language.value) applied.push({ name: 'language', label: `${t('language')}: ${language.selectedOptions[0].text}` });
+    active.replaceChildren();
+    for (const { name, label } of applied) {
+      const item = document.createElement('li');
+      const button = document.createElement('button');
+      const text = document.createElement('span');
+      button.type = 'button';
+      button.className = 'filter-tag';
+      button.setAttribute('aria-label', t('remove', { label }));
+      text.dir = 'auto';
+      text.textContent = label;
+      button.append(text);
+      button.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="m4 4 8 8m0-8-8 8" /></svg>');
+      button.addEventListener('click', () => {
+        const index = [...active.querySelectorAll('button')].indexOf(button);
+        if (name === 'grades') gradeMin.value = gradeMax.value = '';
+        else if (name === 'local') localOnly = false;
+        else controls[name].value = '';
+        editingText = null;
+        visibleLimit = PAGE_SIZE;
+        apply('push');
+        const remaining = active.querySelectorAll<HTMLButtonElement>('button');
+        (remaining[index] ?? remaining[index - 1] ?? controls.q).focus();
+      });
+      item.append(button);
+      active.append(item);
+    }
+    active.hidden = applied.length === 0;
+    const fields = advancedNames.filter((name) => controls[name].value.trim()).length;
+    const extraFilters = [type, access, language].filter((control) => control.value).length + Number(sort.value !== 'featured');
+    facetCount.hidden = extraFilters === 0;
+    facetCount.textContent = t('applied', { count: extraFilters });
+    advancedCount.hidden = fields === 0;
+    advancedCount.textContent = t(fields === 1 ? 'conditionOne' : 'conditionOther', { count: fields });
+    reset.hidden = applied.length === 0 && sort.value === 'featured';
+    return applied.length > 0;
+  }
+
+  function apply(mode: 'push' | 'replace' | false = false, changed?: ControlName, announce = Boolean(mode)) {
+    const { sort } = controls;
+    const gradeCorrection = correctGradeRange(changed);
+    sortCards(sort.value);
+    const visible = filterCards();
+    const filtered = renderAppliedFilters();
+    syncQuickPills();
+    const countText = resourceCount(visible, locale, filtered ? cards.length : undefined);
+    if (count.textContent !== countText) count.textContent = countText;
+    empty.hidden = visible !== 0;
+    sortNote.hidden = !sort.value.startsWith('year') && !sort.value.startsWith('creator');
+    sortNote.textContent = t(sort.value.startsWith('year') ? 'yearsLast' : 'creatorsLast');
+    const descriptions = [visible === 0 && 'no-results-title', !sortNote.hidden && 'sort-note'].filter(Boolean);
+    if (descriptions.length) count.setAttribute('aria-describedby', descriptions.join(' '));
+    else count.removeAttribute('aria-describedby');
+    clearTimeout(announcementTimer);
+    if (announce) {
+      const message = `${gradeCorrection ? `${gradeCorrection} ` : ''}${countText}. ${t('sortBy')}: ${sort.selectedOptions[0].text}.${visible === 0 ? ` ${t('noResults')}.` : ''}`;
+      announcementTimer = window.setTimeout(() => {
+        if (status.textContent !== message) status.textContent = message;
+      }, 400);
+    } else status.textContent = '';
+    if (mode) writeUrl(mode);
+  }
+
+  function restore(announce = false, revealFilters = false) {
+    const params = new URLSearchParams(location.search);
+    localOnly = params.get('local') === '1';
+    for (const [name, control] of Object.entries(controls)) {
+      let value = params.get(name) ?? (name === 'sort' ? 'featured' : '');
+      if (name === 'access') {
+        const legacy: Record<string, string> = { reading: 'read-online', files: 'download', interactive: 'external-resource', collection: 'external-resource' };
+        value = legacy[value] ?? value;
+      }
+      control.value = control instanceof HTMLSelectElement
+        ? ([...control.options].find((option) => normalizeSearch(option.value) === normalizeSearch(value))?.value ?? (name === 'sort' ? 'featured' : '')) : value;
+    }
+    editingText = null;
+    visibleLimit = PAGE_SIZE;
+    apply(false, undefined, announce);
+    if (revealFilters && !advancedCount.hidden) advancedCount.closest('details')!.open = true;
+    if (revealFilters && !facetCount.hidden) facetCount.closest('details')!.open = true;
+    writeUrl('replace');
+  }
+
+  let catalogueRun = 0;
+  watchCatalogue(async (records) => {
+    const run = ++catalogueRun;
+    if (!records.length && run === 1) return;
+    const seed = records.length ? await catalogueEntries().catch(() => []) : [];
+    if (run !== catalogueRun) return;
+    const template = document.querySelector<HTMLTemplateElement>('[data-working-card]')!;
+    const updated = records.filter(({ removed }) => !removed).map((record) => {
+      const id = catalogueId(record);
+      const original = bundled.find((card) => card.dataset.id === id);
+      const card = (original ?? template.content.firstElementChild!).cloneNode(true) as HTMLElement;
+      return renderWorkingCard(card, workingResource(record, seed.find((entry) => entry.id === id)), locale);
+    });
+    const overrides = new Set(records.map(catalogueId));
+    const nodes = [...bundled.filter((card) => !overrides.has(card.dataset.id!)), ...updated];
+    results.replaceChildren(...nodes);
+    cards = cardIndex(nodes);
+    lastSort = '';
+    linkedSearch = '\\0';
+    refreshBookmarks(results);
+    const languages = controls.language;
+    for (const record of records) if (![...languages.options].some((option) => option.value === record.data.languageCode)) languages.add(new Option(record.data.languageName, record.data.languageCode));
+    apply(false);
+    writeUrl('replace');
+  });
+
+  restore(false, true);
+  form.hidden = false;
+  const showAdvanced = () => {
+    if (location.hash !== '#advanced-search') return;
+    const advanced = advancedCount.closest('details')!;
+    advanced.open = true;
+    advanced.scrollIntoView({ block: 'start' });
+  };
+  showAdvanced();
+  window.addEventListener('hashchange', showAdvanced);
+  form.addEventListener('submit', (event) => { event.preventDefault(); editingText = null; visibleLimit = PAGE_SIZE; apply('push', undefined, false); focusResults(); });
+  for (const [name, control] of Object.entries(controls)) {
+    if (control instanceof HTMLInputElement) {
+      control.addEventListener('input', (event) => {
+        if (event instanceof InputEvent && event.isComposing) return;
+        visibleLimit = PAGE_SIZE;
+        apply(editingText === name ? 'replace' : 'push');
+        editingText = name as ControlName;
+      });
+      control.addEventListener('blur', () => { editingText = null; });
+    } else control.addEventListener('change', () => { editingText = null; visibleLimit = PAGE_SIZE; apply('push', name as ControlName); });
+  }
+  form.addEventListener('reset', (event) => {
+    event.preventDefault();
+    localOnly = false;
+    for (const [name, control] of Object.entries(controls)) control.value = name === 'sort' ? 'featured' : '';
+    editingText = null;
+    visibleLimit = PAGE_SIZE;
+    apply('push', undefined, false);
+    focusResults();
+  });
+  window.addEventListener('popstate', () => restore(true));
+  window.addEventListener('pageshow', (event) => { if (event.persisted) restore(); });
+</script>

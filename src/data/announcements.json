@@ -1,0 +1,117 @@
+[
+  {
+    "id": "arabic-and-gulf-heritage",
+    "category": "resources",
+    "state": "scheduled",
+    "publishOn": "2026-12-02",
+    "featured": true,
+    "en": {
+      "title": "New Arabic classics, Gulf maps, and manuscript collections",
+      "summary": "Explore open Arabic works from the Hindawi Foundation alongside historic maps of Oman and medieval scientific manuscripts from the Qatar Digital Library.",
+      "body": "Waraq’s catalogue now includes classical and modern Arabic literature, travel writing, and historical scholarship published openly by the Hindawi Foundation, paired with bilingual archival collections from the Qatar Digital Library.\n\n## Featured additions\n\n- Classical works including *Al-Ayyam*, *Al-Bukhala*, *Rihlat Ibn Battuta*, and *Muqaddimat Ibn Khaldun*.\n- Historic cartography of Muscat, Oman, and Indian Ocean maritime routes.\n- Medieval Arabic astronomy, astrolabe, and medicine manuscripts digitized with full archival context."
+    },
+    "ar": {
+      "title": "إضافات جديدة: روائع الأدب العربي وخرائط عُمان والمخطوطات التراثية",
+      "summary": "استكشف كتبًا عربية مفتوحة من مؤسسة هنداوي إلى جانب خرائط تاريخية لعُمان والخليج ومخطوطات علمية عربية من مكتبة قطر الرقمية.",
+      "body": "يضمّ فهرس ورق الآن باقة موسّعة من روائع الأدب العربي وكتب الرحلات والتاريخ المنشورة مجانًا عبر مؤسسة هنداوي، إلى جانب مجموعات أرشيفية ثنائية اللغة من مكتبة قطر الرقمية.\n\n## أبرز الإضافات\n\n- أعمال أدبية وتاريخية مثل *الأيام* و*البخلاء* و*رحلة ابن بطوطة* و*مقدمة ابن خلدون*.\n- خرائط تاريخية لمسقط وسواحل عُمان والملاحة في المحيط الهندي.\n- مخطوطات عربية في علم الفلك والأسطرلاب والطب مع بياناتها الوصفية الكاملة."
+    },
+    "links": [
+      { "href": "/catalogue/", "label": { "en": "Browse the catalogue", "ar": "تصفّح الفهرس" } }
+    ]
+  },
+  {
+    "id": "waraq-reading-room",
+    "category": "services",
+    "state": "scheduled",
+    "publishOn": "2026-12-02",
+    "featured": true,
+    "en": {
+      "title": "Read selected Arabic and English classics directly inside Waraq",
+      "summary": "Open cleared public-domain editions in our built-in reading room with chapter navigation, serif typography, and full reading-assistance support.",
+      "body": "Selected public-domain editions—including *Kalila wa Dimna*, *The Broken Wings*, *Alice’s Adventures in Wonderland*, and *Flatland*—now open directly in Waraq’s reading room alongside NASA’s *Earth As Art* PDF.\n\n## Designed for comfortable study\n\nEach reading edition preserves its source attribution and pairs cleanly with Waraq’s Focused Reading mode, Reading Ruler, and Click-to-Read narration."
+    },
+    "ar": {
+      "title": "اقرأ مختارات من الكتب العربية والإنجليزية مباشرة داخل مكتبة ورق",
+      "summary": "افتح طبعات الملكية العامة في غرفة القراءة المدمجة مع فهرس الفصول والخطوط المريحة ودعم كامل لأدوات القراءة المساندة.",
+      "body": "بات بإمكانك قراءة مختارات من كتب الملكية العامة—منها *كليلة ودمنة* و*الأجنحة المتكسرة* و*أليس في بلاد العجائب* و*الأرض المسطّحة*—مباشرة داخل غرفة قراءة ورق إلى جانب ملف *Earth As Art* من ناسا.\n\n## قراءة مريحة ومنظّمة\n\nتحفظ كل طبعة بيانات مصدرها الأصلي، وتعمل بسلاسة مع وضع القراءة بتركيز، ومسطرة القراءة، والنقر لقراءة النص بصوت عالٍ."
+    },
+    "links": [
+      { "href": "/read/kalila-wa-dimna-1816-wikisource/", "label": { "en": "Read Kalila wa Dimna", "ar": "اقرأ كليلة ودمنة" } },
+      { "href": "/read/alice-in-wonderland/", "label": { "en": "Read Alice in Wonderland", "ar": "اقرأ أليس في بلاد العجائب" } }
+    ]
+  },
+  {
+    "id": "accessibility-reading-tools",
+    "category": "services",
+    "state": "scheduled",
+    "publishOn": "2026-12-02",
+    "featured": true,
+    "en": {
+      "title": "Listen to any page with Click-to-Read and the Reading Ruler",
+      "summary": "Use the reading and narration bar (Alt+R) on every page to hear text aloud with word highlighting, read highlighted selections, or track lines with the ruler.",
+      "body": "Waraq’s reading tools now work across the entire library in both English and Arabic.\n\n- **Click text to read**: Turn on click mode in the narration bar and select any heading or paragraph to start listening from that sentence.\n- **Read selection**: Highlight any passage on the page to reveal the quick Read selection button.\n- **Reading ruler**: Choose Band or Focus Mask mode in Reading settings or the narration bar, and move it with your pointer or arrow keys."
+    },
+    "ar": {
+      "title": "استمع إلى أي صفحة بالنقر المباشر مع مسطرة القراءة",
+      "summary": "استخدم شريط القراءة والاستماع (Alt+R) في جميع صفحات المكتبة للاستماع إلى النصوص مع تمييز الكلمات، أو قراءة النص المحدّد، أو تتبّع السطور بالمسطرة.",
+      "body": "أصبحت أدوات القراءة في ورق متاحة في كل صفحات المكتبة باللغتين العربية والإنجليزية.\n\n- **النقر للقراءة**: فعّل وضع النقر من شريط القراءة وانقر على أي فقرة أو عنوان لبدء الاستماع من موضعها.\n- **قراءة النص المحدّد**: ظلّل أي جزء من النص ليظهر زر القراءة الفوري.\n- **مسطرة القراءة**: اختر وضع شريط القراءة أو قناع التركيز، وحرّكها بالمؤشر أو بالأسهم."
+    },
+    "links": [
+      { "href": "/tools/#tool-accessibility", "label": { "en": "Explore assistive tools", "ar": "استكشف أدوات إمكانية الوصول" } }
+    ]
+  },
+  {
+    "id": "my-library",
+    "category": "services",
+    "state": "scheduled",
+    "publishOn": "2026-12-02",
+    "featured": true,
+    "en": {
+      "title": "Save and share resources with My Library",
+      "summary": "Bookmark resources, organize them on bookshelves, and share a reading list.",
+      "body": "Use the bookmark next to a resource to save it for later. You can put saved resources on different bookshelves, such as one for a class and another for books you want to read.\n\n## Share a reading list\n\nOpen a bookshelf and choose **Share bookshelf** to copy its link. Anyone with the link can browse the list and copy it to their own library. The link does not include your bookshelf name, description or visit history.\n\nYour library is saved in this browser. If you use a shared computer, you can turn off visit recording or clear My Library before you leave."
+    },
+    "ar": {
+      "title": "احفظ المصادر وشاركها من «مكتبتي»",
+      "summary": "احفظ المصادر ورتّبها على رفوف، ثم شارك قائمة قراءة مع الآخرين.",
+      "body": "اضغط على علامة الحفظ بجانب أي مصدر لتعود إليه لاحقًا. يمكنك ترتيب المحفوظات على رفوف مختلفة، مثل رف لمادة دراسية وآخر للكتب التي تودّ قراءتها.\n\n## مشاركة قائمة قراءة\n\nافتح أحد الرفوف واختر **مشاركة الرف** لنسخ الرابط. يمكن لأي شخص لديه الرابط تصفّح القائمة ونسخها إلى مكتبته. ولا يتضمّن الرابط اسم الرف أو وصفه أو سجلّ زياراتك.\n\nتُحفظ مكتبتك في هذا المتصفح. إذا كنت تستخدم جهازًا مشتركًا، يمكنك إيقاف تسجيل الزيارات أو مسح بيانات «مكتبتي» قبل المغادرة."
+    },
+    "links": [{ "href": "/my-library/", "label": { "en": "Open My Library", "ar": "افتح مكتبتي" } }]
+  },
+  {
+    "id": "courses-and-learning-paths",
+    "category": "learning",
+    "state": "scheduled",
+    "publishOn": "2026-12-02",
+    "featured": true,
+    "en": {
+      "title": "Find courses and guided learning paths",
+      "summary": "Browse courses by subject, grade or language, or follow a learning path through Waraq resources.",
+      "body": "The Courses page brings together courses offered by other providers. Filter the list to find a course, then read its access notes before opening the provider’s site. Some providers may require an account.\n\nYou can also follow a guided learning path. Each path connects resources around a topic and suggests what to look for as you go."
+    },
+    "ar": {
+      "title": "تصفّح الدورات ومسارات التعلّم",
+      "summary": "ابحث عن دورة حسب الموضوع أو الصف أو اللغة، أو اتبع مسارًا يجمع مصادر من مكتبة ورق.",
+      "body": "تجمع صفحة الدورات خيارات من جهات مختلفة. استخدم التصفية لاختيار دورة، ثم اقرأ ملاحظات الوصول قبل فتح موقع الجهة المقدّمة. قد تطلب بعض الجهات إنشاء حساب.\n\nيمكنك أيضًا اتباع مسار تعلّم. يجمع كل مسار مصادر حول موضوع واحد ويقترح ما يمكنك التركيز عليه أثناء تصفّحها."
+    },
+    "links": [{ "href": "/courses/", "label": { "en": "Browse courses and learning paths", "ar": "تصفّح الدورات ومسارات التعلّم" } }]
+  },
+  {
+    "id": "useful-tools-directory",
+    "category": "news",
+    "state": "scheduled",
+    "publishOn": "2026-12-02",
+    "featured": false,
+    "en": {
+      "title": "Find a tool for your next assignment",
+      "summary": "Use the Useful Tools directory to find options for research, coding, mathematics and other schoolwork.",
+      "body": "Browse the directory by task or search for a tool by name. Each listing explains what the tool is for and records known account requirements, costs or age guidance. Check the provider’s terms and follow your teacher’s instructions before sharing any personal information."
+    },
+    "ar": {
+      "title": "اختر أداة تناسب واجبك",
+      "summary": "تجد في دليل الأدوات المفيدة خيارات للبحث والبرمجة والرياضيات وغيرها من المهام الدراسية.",
+      "body": "تصفّح الدليل حسب المهمة أو ابحث عن أداة باسمها. يوضّح كل سجل استخدام الأداة ويذكر ما هو معروف عن متطلبات الحساب أو التكلفة أو العمر المناسب. راجع شروط الجهة المقدّمة واتبع تعليمات معلّمك قبل مشاركة أي معلومات شخصية."
+    },
+    "links": [{ "href": "/tools/", "label": { "en": "Browse Useful Tools", "ar": "تصفّح الأدوات المفيدة" } }]
+  }
+]

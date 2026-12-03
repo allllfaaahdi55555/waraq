@@ -1,0 +1,94 @@
+---
+import { MousePointerClick, Pause, Play, SkipBack, SkipForward, Square, Volume2, X } from '@lucide/astro';
+import SelectControl from './SelectControl.astro';
+import { accessibilityCopy } from '../i18n/accessibility';
+import { localeFromPath } from '../i18n/ui';
+
+const locale = localeFromPath(Astro.url.pathname);
+const t = accessibilityCopy(locale);
+const speeds = ['0.75', '1', '1.25', '1.5', '1.75'];
+---
+<button
+  type="button"
+  class="selection-speak-pill button primary-reading"
+  data-selection-speak-pill
+  hidden
+>
+  <Volume2 aria-hidden="true" />
+  <span>{t.readSelection}</span>
+</button>
+
+<aside
+  id="accessibility-dock"
+  class="accessibility-dock"
+  aria-label={t.narrationDock}
+  data-accessibility-dock
+  hidden
+>
+  <div class="dock-header">
+    <div class="dock-title">
+      <Volume2 aria-hidden="true" />
+      <span>{t.narrationDock}</span>
+      <span class="dock-progress" data-dock-progress hidden></span>
+    </div>
+    <button type="button" class="icon-button dock-close" data-dock-close aria-label={t.close}>
+      <X aria-hidden="true" />
+    </button>
+  </div>
+
+  <div class="dock-transport" role="group" aria-label={t.aloud}>
+    <button type="button" class="button primary-reading dock-play" data-dock-play data-state="idle">
+      <Play class="dock-icon-play" aria-hidden="true" />
+      <Pause class="dock-icon-pause" aria-hidden="true" />
+      <span>{t.play}</span>
+    </button>
+    <button type="button" class="icon-button dock-step" data-dock-prev aria-label={t.previous} disabled>
+      <SkipBack class="direction-arrow" aria-hidden="true" />
+    </button>
+    <button type="button" class="icon-button dock-step" data-dock-next aria-label={t.next} disabled>
+      <SkipForward class="direction-arrow" aria-hidden="true" />
+    </button>
+    <button type="button" class="icon-button dock-step" data-dock-stop aria-label={t.stop} disabled>
+      <Square aria-hidden="true" />
+    </button>
+    <button type="button" class="button dock-click-toggle" data-dock-click-read aria-pressed="false">
+      <MousePointerClick aria-hidden="true" />
+      <span>{t.clickToRead}</span>
+    </button>
+  </div>
+
+  <div class="dock-options">
+    <div>
+      <label for="dock-ruler">{t.ruler}</label>
+      <SelectControl id="dock-ruler" name="ruler">
+        <option value="off">{t.rulerOff}</option>
+        <option value="band">{t.rulerBand}</option>
+        <option value="mask">{t.rulerMask}</option>
+      </SelectControl>
+    </div>
+    <div>
+      <label for="dock-speed">{t.speed}</label>
+      <SelectControl id="dock-speed" name="speed">
+        {speeds.map((s) => (
+          <option value={s} selected={s === '1'}>
+            {new Intl.NumberFormat(locale).format(Number(s))}×
+          </option>
+        ))}
+      </SelectControl>
+    </div>
+    <div>
+      <label for="dock-voice">{t.voice}</label>
+      <SelectControl id="dock-voice" name="voice">
+        <option value="">{t.automatic}</option>
+      </SelectControl>
+    </div>
+  </div>
+
+  <p class="metadata-note dock-status" role="status" aria-live="polite" data-dock-status></p>
+</aside>
+
+<script>
+  import { mountAccessibilityDock } from '../lib/accessibility-dock';
+  const dock = document.querySelector<HTMLElement>('[data-accessibility-dock]');
+  if (dock) mountAccessibilityDock(dock);
+</script>

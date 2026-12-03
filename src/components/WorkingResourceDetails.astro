@@ -1,0 +1,10 @@
+---
+import WorkingResourceCard from './WorkingResourceCard.astro';
+---
+<div data-working-detail hidden></div>
+<WorkingResourceCard />
+<script>
+  import { mountWorkingDetail } from '../lib/working-resource-detail';
+  const host = document.querySelector<HTMLElement>('[data-working-detail]');
+  if (host) mountWorkingDetail(host);
+</script>

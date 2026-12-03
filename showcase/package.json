@@ -1,0 +1,19 @@
+{
+  "name": "waraq-showcase",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "preview": "hyperframes preview --port 3333 --no-open",
+    "render": "hyperframes render --output out/waraq-proof-v2.mp4 --fps 30 --workers 2",
+    "capture": "node tools/capture.mjs",
+    "score": "node tools/score.mjs",
+    "style-frames": "node tools/style-frames.mjs"
+  },
+  "dependencies": {
+    "gsap": "3.15.1",
+    "hyperframes": "0.9.102"
+  },
+  "devDependencies": {
+    "puppeteer-core": "25.19.0"
+  }
+}

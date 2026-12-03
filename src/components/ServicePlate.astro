@@ -1,0 +1,23 @@
+---
+import { serviceMedia, type ServiceMediaKey } from '../data/service-media';
+import { localeFromPath } from '../i18n/ui';
+
+interface Props {
+  media: ServiceMediaKey;
+  class?: string;
+}
+
+const { media: key, class: className } = Astro.props;
+const locale = localeFromPath(Astro.url.pathname);
+const item = serviceMedia[key];
+---
+<figure class:list={['service-media-plate', className]}>
+  <img
+    src={item.src}
+    width={item.width}
+    height={item.height}
+    alt={item.alt[locale]}
+    loading="eager"
+    decoding="async"
+  />
+</figure>

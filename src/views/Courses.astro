@@ -1,0 +1,97 @@
+---
+import { ChevronDown, ChevronRight, ExternalLink } from '@lucide/astro';
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import ServicePlate from '../components/ServicePlate.astro';
+import LearningPaths from './LearningPaths.astro';
+import { learningPaths } from '../data/learning-paths';
+import SelectControl from '../components/SelectControl.astro';
+import { localeBase, localeFromPath, term } from '../i18n/ui';
+import { coursesCopy } from '../i18n/courses';
+import { courseProviders, courseProviderIds } from '../lib/course-providers';
+import ResourceBookmark from '../components/ResourceBookmark.astro';
+import { courseDuration, discoverCourses } from '../lib/course-discovery';
+import '../styles/courses.css';
+const locale = localeFromPath(Astro.url.pathname);
+const base = localeBase(locale);
+const t = coursesCopy(locale);
+const entries = await getCollection('resources');
+const courses = discoverCourses(entries);
+const pathResources = new Set(learningPaths.flatMap(({ steps }) => steps.map(({ resourceId }) => resourceId)));
+const preconnectCovers = entries.some(({ id, data }) => pathResources.has(id) && data.cover?.id);
+const subjects = [...new Set(courses.flatMap(({ entry }) => entry.data.subjects))].sort((a, b) => term(a, locale).localeCompare(term(b, locale), locale));
+const grades = Array.from({ length: 8 }, (_, i) => i + 5);
+const number = new Intl.NumberFormat(locale).format;
+const edraak = 'https://www.edraak.org/k12/';
+const collections = grades.map((grade) => ({ grade, url: `${edraak}grades/g${grade}/`, label: t.edraakOpen.replace('{grade}', number(grade)) }));
+---
+<Layout title={t.title} description={t.intro} preconnectCovers={preconnectCovers}>
+  <div class="container courses-page" data-courses-page>
+    <div class="editorial-page-header">
+      <header class="page-intro"><h1>{t.title}</h1><p>{t.intro}</p></header>
+      <ServicePlate media="courses" class="page-header-plate" />
+    </div>
+    <nav class="course-nav" aria-label={t.title}>
+      <a href="#individual-courses">{t.individual}</a><a href="#school-collections">{t.collections}</a><a href="#course-paths">{t.paths}</a>
+    </nav>
+    <section class="course-section" aria-labelledby="individual-courses">
+      <h2 id="individual-courses">{t.individual}</h2>
+      <p class="metadata-note" id="course-grade-note">{t.gradeNote}</p>
+      <form class="course-filters" data-course-filters hidden>
+        <div class="course-search"><label for="course-q">{t.search}</label><input id="course-q" name="q" type="search" dir="auto" maxlength="300" placeholder={t.placeholder} /></div>
+        <div class="course-filter-grid">
+          <div><label for="course-subject">{t.subject}</label><SelectControl id="course-subject" name="subject"><option value="">{t.all}</option>{subjects.map((subject) => <option value={subject}>{term(subject, locale)}</option>)}</SelectControl></div>
+          <div><label for="course-grade">{t.grade}</label><SelectControl id="course-grade" name="grade" aria-describedby="course-grade-note"><option value="">{t.all}</option>{grades.map((grade) => <option value={grade}>{number(grade)}</option>)}</SelectControl></div>
+          <div><label for="course-language">{t.language}</label><SelectControl id="course-language" name="language"><option value="">{t.all}</option><option value="eng">{term('English', locale)}</option><option value="ara">{term('Arabic', locale)}</option></SelectControl></div>
+          <div><label for="course-provider">{t.provider}</label><SelectControl id="course-provider" name="provider"><option value="">{t.all}</option>{courseProviderIds.map((id) => <option value={id} lang="en">{courseProviders[id].name}</option>)}</SelectControl></div>
+        </div>
+        <button type="reset" class="button">{t.reset}</button>
+      </form>
+      <p class="course-count" id="course-results" tabindex="-1" role="status" data-course-count>{t.count.replace('{count}', number(courses.length))}</p>
+      <div class="course-empty" data-course-empty hidden><p>{t.empty}</p><a class="text-link" href="#school-collections">{t.collections}<ChevronRight class="direction-arrow" aria-hidden="true" /></a></div>
+      <ul class="course-grid" role="list">
+        {courses.map(({ entry: { id, data }, provider, descriptionAr, index, featured, accessAr }) => {
+          const info = courseProviders[provider];
+          const course = data.course;
+          const range = data.grades.min === data.grades.max ? number(data.grades.min) : `${number(data.grades.min)}–${number(data.grades.max)}`;
+          return <li class="course-card" data-course-id={id} data-course-index={index} data-course-facets={JSON.stringify({ subjects: data.subjects, ...data.grades, language: data.language.code, provider })}>
+            {featured && <p class="course-featured">{t.featured}</p>}
+            <h3><bdi lang="en">{data.title}</bdi></h3>
+            <p class="metadata-note"><bdi lang="en">{info.name}</bdi> · {data.subjects.map((subject) => term(subject, locale)).join(locale === 'ar' ? '، ' : ', ')}</p>
+            <p class="course-facts">{t.grades.replace('{range}', `\u2066${range}\u2069`)} · {term(data.language.name, locale)}{course?.difficulty && ` · ${t.introductory}`}{course?.duration && ` · ${courseDuration(course.duration, locale)}`}</p>
+            <p data-course-description>{locale === 'ar' ? descriptionAr : data.description}</p>
+            {(locale === 'ar' ? course?.noteAr : course && data.note) && <p class="metadata-note">{locale === 'ar' ? course?.noteAr : data.note}</p>}
+            {data.access.availabilityNote && <p class="access-limitation">{t.availability}</p>}
+            {'cost' in info && <p class="metadata-note">{t.free}</p>}
+            <details class="course-access">
+              <summary><ChevronDown class="disclosure-chevron" aria-hidden="true" />{t.access}</summary>
+              {course && 'access' in info ? <p>{info.access[locale]}</p> : locale === 'ar' && accessAr ? <p>{accessAr}</p> : <p lang="en" dir="ltr">{data.access.note}</p>}
+              {course?.prerequisites && <p>{t.prerequisites}: {course.prerequisites[locale]}</p>}
+            </details>
+            <div class="course-actions">
+              <a class="button" href={data.source} data-course-visit={id} aria-label={`${t.view}: \u2066${data.title}\u2069`}><ExternalLink aria-hidden="true" />{t.view}</a>
+              <a class="text-link" href={`${base}resources/${id}/`} data-course-record aria-label={`${t.record}: \u2066${data.title}\u2069`}>{t.record}</a>
+            </div>
+            <ResourceBookmark id={id} title={data.title} />
+          </li>;
+        })}
+      </ul>
+    </section>
+    <section class="course-section edraak-collections" aria-labelledby="school-collections" data-edraak>
+      <h2 id="school-collections">{t.collections}</h2>
+      <h3>{t.edraak}</h3><p>{t.edraakIntro}</p>
+      <div class="edraak-controls" hidden data-edraak-picker>
+        <div><label for="edraak-grade">{t.edraakGrade}</label><SelectControl id="edraak-grade">{collections.map(({ grade, url, label }) => <option value={url} data-label={label}>{t.gradeOption.replace('{grade}', number(grade))}</option>)}</SelectControl></div>
+        <a class="button" href={collections[0].url} data-edraak-open>{collections[0].label}</a>
+      </div>
+      <details class="course-access" data-edraak-links><summary><ChevronDown class="disclosure-chevron" aria-hidden="true" />{t.edraakGrade}</summary><ul>{collections.map(({ url, label }) => <li><a class="text-link" href={url}>{label}</a></li>)}</ul></details>
+      <a class="text-link" href={edraak}>{t.edraakSource}</a>
+    </section>
+    <LearningPaths entries={entries} />
+  </div>
+</Layout>
+<script>
+  import { mountCourses, mountEdraak } from '../lib/course-filters';
+  const page = document.querySelector<HTMLElement>('[data-courses-page]');
+  if (page) { mountCourses(page); mountEdraak(page); }
+</script>

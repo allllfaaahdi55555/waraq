@@ -1,0 +1,90 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { ChevronRight } from '@lucide/astro';
+import ReadingTools from '../components/ReadingTools.astro';
+import ResourceCover from '../components/ResourceCover.astro';
+import { learningPaths } from '../data/learning-paths';
+import { localeFromPath, localeBase, useTranslations, nameLanguage } from '../i18n/ui';
+
+import { coursesCopy } from '../i18n/courses';
+import { toolsCopy } from '../i18n/tools';
+const locale = localeFromPath(Astro.url.pathname);
+const toolText = toolsCopy(locale);
+const t = useTranslations(locale);
+const base = localeBase(locale);
+interface Props { entries: CollectionEntry<'resources'>[] }
+const resources = new Map(Astro.props.entries.map((entry) => [entry.id, entry]));
+const paths = learningPaths.map((path) => {
+  const steps = path.steps.map((step) => {
+    const resource = resources.get(step.resourceId);
+    if (!resource) throw new Error(`Unknown learning path resource: ${step.resourceId}`);
+    return { resource, prompt: step.prompt[locale] };
+  });
+  const min = Math.max(...steps.map(({ resource }) => resource.data.grades.min));
+  const max = Math.min(...steps.map(({ resource }) => resource.data.grades.max));
+  return { ...path, steps, min, max };
+});
+const gradeLabel = (min: number, max: number) => min === max
+  ? t('gradeSingle', { grade: min })
+  : t('grades', { min: `\u2066${min}`, max: `${max}\u2069` });
+---
+  <section class="course-section guided-paths" aria-labelledby="course-paths" data-reading-page>
+    <header>
+      <h2 id="course-paths" data-speak>{t('learningPaths')}</h2>
+      <ReadingTools />
+      <p data-speak>{coursesCopy(locale).pathsNote} {t('pathsIntro')}</p>
+      {locale === 'ar' && <p class="metadata-note">{t('pathsResourceLanguage')}</p>}
+    </header>
+    <nav class="subject-links paths-index" aria-label={t('pathsTopics')}>
+      {paths.map(({ id, title }) => (
+        <a class="subject-link" href={`#${id}`}><span>{title[locale]}</span><ChevronRight class="direction-arrow" aria-hidden="true" /></a>
+      ))}
+    </nav>
+    {paths.map(({ id, title, introduction, steps, min, max }) => (
+      <section class="path" aria-labelledby={id} data-working-path={id}>
+        <h3 id={id} tabindex="-1" data-speak>{title[locale]}</h3>
+        <p class="path-introduction" data-speak>{introduction[locale]}</p>
+        <p class="metadata-note" data-path-grade hidden={min > max}>{min === max ? t('suggestedGrade', { grade: min }) : t('suggestedGrades', { min: `\u2066${min}`, max: `${max}\u2069` })}</p>
+        <ol class="path-steps">
+          {steps.map(({ resource, prompt }) => (
+            <li data-path-resource={resource.id}>
+              <div class="path-step">
+                {resource.data.cover && <ResourceCover resource={resource} class="path-cover" thumbnail />}
+                <div>
+                  <h4 data-speak><a href={`${base}resources/${resource.id}/`}><bdi lang={nameLanguage(resource.data.title)}>{resource.data.title}</bdi></a></h4>
+                  <p class="metadata-note" data-step-grade>{gradeLabel(resource.data.grades.min, resource.data.grades.max)}</p>
+                  <p data-speak data-step-prompt>{prompt}</p>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))}
+    <nav class="path-tool-links" aria-label={toolText.title}>
+      {(['programming', 'math', 'science'] as const).map((key) => <a href={`${base}tools/?category=${key}#tool-${key}`}>{toolText[key]}</a>)}
+    </nav>
+  </section>
+<script>
+  import { mountWorkingPaths } from '../lib/working-paths';
+  mountWorkingPaths();
+</script>
+<style>
+  .path-tool-links { flex-wrap: wrap; gap: 0 var(--space-2); border-block-start: 1px solid var(--line); }
+  .guided-paths { max-inline-size: 55rem; }
+  .path > h3 { font-size: 1.35rem; }
+  .paths-index { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-block: var(--space-3); }
+  .path { border-block-start: 1px solid var(--line); padding-block: var(--space-3); }
+  .path-introduction { margin-block-start: var(--space-1); }
+  .path-steps { margin-block: var(--space-2) 0; padding-inline-start: 1.75rem; }
+  .path-steps li { padding-block: var(--space-2); padding-inline-start: var(--space-1); border-block-start: 1px solid var(--line); }
+  .path-steps li::marker { color: var(--accent); font-weight: 500; }
+  .path-step h4 { margin: 0; font-size: 1.0625rem; font-weight: 500; line-height: 1.4; color: var(--accent); }
+  .path-step .metadata-note { margin-block: 0.25rem; }
+  .path-cover { inline-size: 3.5rem; }
+  .path-step:has(.path-cover) { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-1) var(--space-2); align-items: start; }
+  @media (max-width: 36rem) {
+    .paths-index { grid-template-columns: minmax(0, 1fr); }
+    .path-step:has(.path-cover) { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

@@ -46,14 +46,14 @@ const en: Record<InfoPageName, InfoCopy> = {
         'The school should appoint a librarian or maintainer to oversee the collection and review reports. Only authorized maintainers should publish changes. Before publishing, check the source for accuracy, suitability, rights, and bias. Verify corrections and replacement links, record the reasons for changes, and keep warnings that still apply. Archived CDC material is not current medical guidance.',
         'Waraq does not require student accounts. Search terms appear in the page address and may stay in browser history. Staff changes apply in the browser profile where they were made. They do not change what other visitors see. Keep personal information and passwords out of searches and drafts. External sites have their own privacy policies and may require sign-in.',
         'My Library keeps saved resources, bookshelves and recent visits in this browser profile. On a shared computer, you can turn off visit recording or clear My Library before you leave. This does not clear the browser’s own history. Shared reading-list links contain only public catalogue identifiers. Keep JSON backups private because they can include bookshelf names, descriptions and visits.',
-        'When the forms are available, <a href="https://formspree.io/legal/privacy-policy/">Formspree</a> processes and stores submissions and forwards them to the designated library contact. We use messages to review feedback or answer questions, not to publish them. Feedback does not ask for an email address. Ask a Librarian asks for one so we can reply. Do not send student names, IDs, school records, or passwords.',
+        '<a href="https://formspree.io/legal/privacy-policy/">Formspree</a> receives and stores messages sent through the library forms and forwards them to the library contact. We use the messages to review suggestions and reports or answer questions. We do not publish them. Only Ask a librarian requires an email address, so we can reply. Do not send student names, IDs, school records, or passwords.',
       ] },
       { id: 'ai', title: 'Responsible AI', paragraphs: [
         'AI can help suggest keywords, draft descriptions, extract text when permitted, or explain a topic alongside reliable sources. Do not send student information or restricted material to an AI service.',
         'Check AI-assisted material against original sources before publishing or sharing it. Cite the evidence, record significant AI assistance in the verification notes, and leave unverified facts blank. People decide what to publish and which grades to suggest. For example, check whether a resource is a single handout or a full course before describing it.',
       ] },
       { id: 'report', title: 'Contact & support', paragraphs: [
-        'Use Feedback or reports to suggest a resource or report a problem. Use Ask a librarian for help with research, citations, or using the library. If the forms are unavailable, ask your teacher or school librarian.',
+        'Use Feedback or reports to suggest a resource, report a broken link, or point out an error. Use Ask a librarian for help finding resources, researching a topic, or citing a source. If you cannot use the forms, ask your teacher or school librarian.',
       ] },
     ],
   },
@@ -99,14 +99,14 @@ const ar: Record<InfoPageName, InfoCopy> = {
         'على المدرسة تعيين أمين مكتبة أو مسؤول للإشراف على المجموعة ومراجعة البلاغات. ويقتصر نشر التعديلات على الأشخاص المخوّلين. قبل النشر، راجع دقة المصدر وملاءمته وحقوق استخدامه وأي تحيّز في محتواه. تحقّق من التصحيحات والروابط البديلة، وسجّل سبب كل تعديل وأبقِ على التحذيرات التي لا تزال سارية. ولا تُعدّ مواد مراكز مكافحة الأمراض والوقاية منها (CDC) المؤرشفة إرشادات طبية حديثة.',
         'لا تطلب مكتبة ورق من الطلاب إنشاء حساب. تظهر كلمات البحث في عنوان الصفحة وقد تبقى في سجل المتصفح. تسري تغييرات الموظفين في ملف المتصفح الذي أُجريت فيه، ولا تغيّر ما يراه الزوّار الآخرون. لا تكتب معلومات شخصية أو كلمات مرور في البحث أو المسودّات. للمواقع الخارجية سياسات خصوصية خاصة بها، وقد تطلب تسجيل الدخول.',
         'تحتفظ «مكتبتي» بالمصادر المحفوظة والرفوف والزيارات الأخيرة في ملف المتصفح الحالي. على جهاز مشترك، يمكنك إيقاف تسجيل الزيارات أو مسح بيانات «مكتبتي» قبل المغادرة. لا يؤدي ذلك إلى مسح سجل المتصفح نفسه. لا تتضمن روابط قوائم القراءة المشتركة سوى معرّفات المصادر في الفهرس العام. احتفظ بنسخ JSON في مكان خاص، فقد تتضمن أسماء الرفوف وأوصافها وسجل الزيارات.',
-        'عندما تكون النماذج متاحة، تعالج خدمة <a href="https://formspree.io/legal/privacy-policy/" lang="en" dir="ltr">Formspree</a> الرسائل وتحفظها وترسلها إلى جهة التواصل المحدّدة للمكتبة. نستخدم الرسائل لمراجعة الملاحظات أو الردّ على الأسئلة، ولا ننشرها. لا يطلب نموذج الملاحظات بريدًا إلكترونيًا، بينما يطلبه نموذج «اسأل أمين المكتبة» للردّ عليك. لا ترسل أسماء الطلاب أو أرقامهم أو سجلاتهم المدرسية أو كلمات المرور.',
+        'تستقبل خدمة <a href="https://formspree.io/legal/privacy-policy/" lang="en" dir="ltr">Formspree</a> الرسائل التي ترسلها عبر نماذج المكتبة وتحفظها وتحيلها إلى مسؤول التواصل. نستخدم الرسائل لمراجعة الملاحظات والبلاغات أو للإجابة عن الأسئلة، ولا ننشرها. لا نطلب بريدك الإلكتروني إلا في نموذج «اسأل أمين المكتبة» حتى نتمكن من الرد عليك. لا ترسل أسماء الطلاب أو أرقامهم أو سجلاتهم المدرسية أو كلمات المرور.',
       ] },
       { id: 'ai', title: 'الاستخدام المسؤول للذكاء الاصطناعي', paragraphs: [
         'يمكن استخدام الذكاء الاصطناعي لاقتراح كلمات مفتاحية وصياغة أوصاف أولية واستخراج النصوص عند السماح بذلك، أو لشرح موضوع إلى جانب الرجوع إلى مصادر موثوقة. لا ترسل بيانات الطلاب أو مواد لا يُسمح بمشاركتها إلى أي خدمة ذكاء اصطناعي.',
         'راجع المواد التي ساعد الذكاء الاصطناعي في إعدادها بالرجوع إلى المصادر الأصلية قبل نشرها أو مشاركتها. اذكر المراجع، ووضّح أي دور مهم للأداة في ملاحظات التحقّق، واترك البيانات غير المؤكدة فارغة. يقرّر المسؤولون عن المكتبة ما يُنشر والصفوف التي يُقترح لها كل مصدر. فعند وصف مصدر تعليمي، مثلًا، تأكّد مما إذا كان ورقة نشاط أم مقررًا كاملًا.',
       ] },
       { id: 'report', title: 'التواصل والدعم', paragraphs: [
-        'استخدم نموذج «ملاحظات أو بلاغات» لاقتراح مصدر أو الإبلاغ عن مشكلة، ونموذج «اسأل أمين المكتبة» للمساعدة في البحث أو توثيق المراجع أو استخدام المكتبة. إذا لم تتوفر النماذج، اسأل معلّمك أو أمين مكتبة مدرستك.',
+        'يمكنك اقتراح مصدر أو الإبلاغ عن رابط لا يعمل أو معلومة خاطئة عبر نموذج «ملاحظات أو بلاغات». وإذا احتجت إلى مساعدة في العثور على مصدر أو البحث في موضوع أو توثيق مرجع، فاستخدم نموذج «اسأل أمين المكتبة». إذا لم تتمكن من استخدام النماذج، اسأل معلّمك أو أمين مكتبة مدرستك.',
       ] },
     ],
   },

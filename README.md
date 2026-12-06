@@ -50,7 +50,7 @@ npm run dev
 
 The [deployment workflow](.github/workflows/deploy.yml) builds the site when changes are pushed to `main`. In **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions** so Pages uses the generated files rather than the Astro source.
 
-For a different site address, set the `SITE_URL` and `BASE_PATH` repository variables. The feedback and librarian forms can receive messages only after the corresponding `PUBLIC_FEEDBACK_FORM_ENDPOINT` and `PUBLIC_LIBRARIAN_FORM_ENDPOINT` variables are set.
+For a different site address, set the `SITE_URL` and `BASE_PATH` repository variables. The **Feedback or reports** and **Ask a librarian** forms use the Formspree endpoints set in `PUBLIC_FEEDBACK_FORM_ENDPOINT` and `PUBLIC_LIBRARIAN_FORM_ENDPOINT`, respectively. Set both variables before deploying a copy of the site.
 
 ## Staff demo account
 

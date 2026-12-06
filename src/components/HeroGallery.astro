@@ -25,8 +25,24 @@ const { covers, locale } = Astro.props;
   if (host) {
     const covers: HeroCoverItem[] = JSON.parse(host.dataset.covers!);
     const locale = host.dataset.locale === 'ar' ? 'ar' : 'en';
-    const start = () => { void mountHeroGallery(host, covers, locale); };
-    requestAnimationFrame(start);
+    let started = false;
+    let fallbackTimer = 0;
+
+    const start = () => {
+      if (started) return;
+      started = true;
+      window.clearTimeout(fallbackTimer);
+      window.removeEventListener('waraq:splash-done', start);
+      void mountHeroGallery(host, covers, locale);
+    };
+
+    const splash = document.getElementById('waraq-splash');
+    if (splash && !splash.hidden) {
+      window.addEventListener('waraq:splash-done', start, { once: true });
+      fallbackTimer = window.setTimeout(start, 1250);
+    } else {
+      requestAnimationFrame(start);
+    }
   }
 </script>
 <style>

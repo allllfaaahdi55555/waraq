@@ -45,7 +45,7 @@ const groups = toolOptions.category.map((category) => ({ category, Icon: icons[c
           <p>{tool.description[locale]}</p>
           <p class="metadata-note">{[tool.audience !== 'general' && t[tool.audience], tool.cost !== 'unknown' && t[tool.cost], tool.account !== 'unknown' && t[tool.account], tool.delivery !== 'web' && t[tool.delivery]].filter(Boolean).join(' · ')}</p>
           {category === 'ai' && tool.limits && <p class="metadata-note">{tool.limits[locale]}</p>}
-          <a href={tool.url} class="text-link tool-open"><ExternalLink aria-hidden="true" />{t[tool.delivery === 'download' ? 'getSoftware' : 'open']}</a>
+          <a href={tool.url} target="_blank" rel="noopener noreferrer" class="text-link tool-open"><ExternalLink aria-hidden="true" />{t[tool.delivery === 'download' ? 'getSoftware' : 'open']}</a>
           <details>
             <summary><ChevronDown class="disclosure-chevron" aria-hidden="true" />{t.details}</summary>
             {category !== 'ai' && tool.limits && <p>{tool.limits[locale]}</p>}
@@ -54,9 +54,9 @@ const groups = toolOptions.category.map((category) => ({ category, Icon: icons[c
             {!tool.limits && tool.minAge && <p>{t.minAge}: <bdi>{tool.minAge}</bdi></p>}
             {!tool.limits && tool.permissionUnder && <p>{t.permissionUnder} <bdi>{tool.permissionUnder}</bdi></p>}
             {!tool.limits && tool.recommendedAge && <p>{t.recommendedAge} <bdi>{tool.recommendedAge}+</bdi></p>}
-            {tool.alternativeUrl && <a class="text-link" href={tool.alternativeUrl}>{t.alternate}</a>}
+            {tool.alternativeUrl && <a class="text-link" href={tool.alternativeUrl} target="_blank" rel="noopener noreferrer">{t.alternate}</a>}
             {tool.resourceId && <a class="text-link" href={`${base}resources/${tool.resourceId}/`}>{t.related}</a>}
-            {tool.sources.map((url, i) => <a class="text-link" href={url}>{t.source} {i + 1} <bdi lang="en">({new URL(url).hostname})</bdi></a>)}
+            {tool.sources.map((url, i) => <a class="text-link" href={url} target="_blank" rel="noopener noreferrer">{t.source} {i + 1} <bdi lang="en">({new URL(url).hostname})</bdi></a>)}
             <p class="metadata-note">{t.reviewedOn}: <time datetime={tool.reviewedOn} dir="ltr">{tool.reviewedOn}</time></p>
           </details>
         </li>; })}

@@ -28,7 +28,7 @@ const entries = await getCollection('resources');
         <ul class="personal-resources" data-saved-list role="list"></ul>
       </section>
       <section class="personal-section" aria-labelledby="bookshelves">
-        <div class="personal-heading"><h2 id="bookshelves" tabindex="-1">{t.shelves}</h2><button type="button" class="button" data-create-shelf aria-haspopup="dialog">{t.create}</button></div>
+        <div class="personal-heading"><h2 id="bookshelves" tabindex="-1">{t.shelves}</h2><button type="button" class="button primary-reading" data-create-shelf aria-haspopup="dialog">{t.create}</button></div>
         <p data-shelf-empty>{t.emptyShelves}</p>
         <ul class="personal-shelf-index" data-shelf-index role="list"></ul>
         <template data-shelf-tile><li><button class="button personal-shelf-tile" type="button" aria-controls="personal-shelf" aria-pressed="false"><LibraryBig aria-hidden="true" /><bdi data-tile-name></bdi><small data-tile-count></small></button></li></template>

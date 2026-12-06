@@ -1,10 +1,10 @@
 import type { Locale } from './ui';
 const en = {
-  title: 'My Library', intro: 'Keep resources you want to come back to and organize them into bookshelves.', local: 'Saved on this device. Anyone using this browser profile can see your library.',
+  title: 'My Library', intro: 'Keep resources you want to come back to and organize them into bookshelves.', local: 'Stored in this browser profile only.',
   noScript: 'Turn on JavaScript to use My Library.', saved: 'Saved resources', shelves: 'My bookshelves', recent: 'Recently viewed', shared: 'Shared reading lists',
   save: 'Save', savedButton: 'Saved', addTo: 'Add to bookshelf', added: 'Added to bookshelf.', already: 'On this bookshelf', savedNotice: 'Saved to My Library.', unsaved: 'Removed from saved resources and bookshelves.',
-  emptySaved: 'Nothing saved yet. Look for the bookmark on a resource or course.', emptyShelves: 'Create a bookshelf for a class, topic or reading list.',
-  emptyRecent: 'Resources and courses you view will appear here. A visit does not mark an item as read.', historyNote: 'These are visits, not a record of what you read or completed.',
+  emptySaved: 'No saved items yet. Use the bookmark on any resource or course.', emptyShelves: 'Create a bookshelf for a class, topic or reading list.',
+  emptyRecent: 'Resources and courses you open will appear here.', historyNote: 'Records page visits only.',
   emptyShared: 'Open a reading-list link to see the resources and copy the list to your library.', missing: 'Resource no longer available', unavailableCount: 'Some items in this link are invalid or unavailable: {count}.', invalidLink: 'This reading-list link is invalid, incomplete or uses an unsupported version.',
   removedVisit: 'Removed from history.',
   browse: 'Browse the catalogue', create: 'Create bookshelf', name: 'Bookshelf name', description: 'Description (optional)', choose: 'Choose a bookshelf', newly: 'New bookshelf',
@@ -22,11 +22,11 @@ const en = {
   storageChanged: 'My Library changed in another tab. Try again.', limit: 'My Library or this bookshelf has reached its storage limit.', updated: 'Bookshelf updated.', deleted: 'Bookshelf deleted.',
 };
 const ar: typeof en = {
-  title: 'مكتبتي', intro: 'احتفظ بالمصادر التي تريد الرجوع إليها ونظّمها في رفوف.', local: 'تُحفظ مكتبتك على هذا الجهاز. يمكن لأي شخص يستخدم الملف الشخصي نفسه في المتصفح الاطّلاع عليها.',
+  title: 'مكتبتي', intro: 'احتفظ بالمصادر التي تريد الرجوع إليها ونظّمها في رفوف.', local: 'تُحفظ مكتبتك في هذا المتصفح فقط.',
   noScript: 'فعّل جافاسكربت لاستخدام مكتبتي.', saved: 'المصادر المحفوظة', shelves: 'رفوفي', recent: 'الزيارات الأخيرة', shared: 'قوائم القراءة المشتركة',
   save: 'حفظ', savedButton: 'تم الحفظ', addTo: 'إضافة إلى رف', added: 'أُضيف المصدر إلى الرف.', already: 'موجود على هذا الرف', savedNotice: 'حُفظ في مكتبتي.', unsaved: 'أُزيل المصدر من المحفوظات والرفوف.',
-  emptySaved: 'لا توجد مصادر محفوظة بعد. ابحث عن علامة الحفظ بجانب المصدر أو الدورة.', emptyShelves: 'أنشئ رفًا لمادة دراسية أو موضوع أو قائمة قراءة.',
-  emptyRecent: 'تظهر هنا المصادر والدورات التي تزورها. فتح المصدر لا يعني أنك قرأته.', historyNote: 'هذا سجل للزيارات، لا لما قرأته أو أكملته.',
+  emptySaved: 'لا توجد مصادر محفوظة بعد. استخدم علامة الحفظ بجانب أي مصدر أو دورة.', emptyShelves: 'أنشئ رفًا لمادة دراسية أو موضوع أو قائمة قراءة.',
+  emptyRecent: 'تظهر هنا المصادر والدورات التي تفتحها.', historyNote: 'يعرض هذا السجل الزيارات فقط.',
   emptyShared: 'افتح رابط قائمة قراءة لتصفّح المصادر ونسخ القائمة إلى مكتبتك.', missing: 'لم يعد المصدر متاحًا', unavailableCount: 'عدد المصادر غير المتاحة أو المعرّفات غير الصالحة في الرابط: {count}.', invalidLink: 'رابط قائمة القراءة غير صالح أو غير مكتمل، أو أُنشئ بإصدار غير مدعوم.',
   removedVisit: 'أُزيل المصدر من السجل.',
   browse: 'تصفّح الفهرس', create: 'إنشاء رف', name: 'اسم الرف', description: 'الوصف (اختياري)', choose: 'اختر رفًا', newly: 'رف جديد',

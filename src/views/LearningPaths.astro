@@ -49,7 +49,9 @@ const gradeLabel = (min: number, max: number) => min === max
           {steps.map(({ resource, prompt }) => (
             <li data-path-resource={resource.id}>
               <div class="path-step">
-                {resource.data.cover && <ResourceCover resource={resource} class="path-cover" thumbnail />}
+                <a class="path-cover-link" href={`${base}resources/${resource.id}/`} tabindex="-1" aria-hidden="true">
+                  <ResourceCover resource={resource} class="path-cover" thumbnail />
+                </a>
                 <div>
                   <h4 data-speak><a href={`${base}resources/${resource.id}/`}><bdi lang={nameLanguage(resource.data.title)}>{resource.data.title}</bdi></a></h4>
                   <p class="metadata-note" data-step-grade>{gradeLabel(resource.data.grades.min, resource.data.grades.max)}</p>
@@ -70,21 +72,37 @@ const gradeLabel = (min: number, max: number) => min === max
   mountWorkingPaths();
 </script>
 <style>
-  .path-tool-links { flex-wrap: wrap; gap: 0 var(--space-2); border-block-start: 1px solid var(--line); }
-  .guided-paths { max-inline-size: 55rem; }
+  .path-tool-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem var(--space-2);
+    margin-block-start: var(--space-3);
+    padding: 0.35rem var(--space-2);
+    background: var(--surface-paper);
+    border: 1px solid var(--line);
+  }
   .path > h3 { font-size: 1.35rem; }
   .paths-index { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-block: var(--space-3); }
-  .path { border-block-start: 1px solid var(--line); padding-block: var(--space-3); }
+  .path {
+    background: var(--surface-paper);
+    border: 1px solid var(--line);
+    padding: var(--space-3);
+    margin-block-start: var(--space-3);
+  }
   .path-introduction { margin-block-start: var(--space-1); }
   .path-steps { margin-block: var(--space-2) 0; padding-inline-start: 1.75rem; }
   .path-steps li { padding-block: var(--space-2); padding-inline-start: var(--space-1); border-block-start: 1px solid var(--line); }
   .path-steps li::marker { color: var(--accent); font-weight: 500; }
+  .path-step { display: grid; grid-template-columns: 4rem minmax(0, 1fr); gap: var(--space-1) var(--space-2); align-items: start; }
+  .path-cover-link { display: block; text-decoration: none; color: inherit; }
   .path-step h4 { margin: 0; font-size: 1.0625rem; font-weight: 500; line-height: 1.4; color: var(--accent); }
   .path-step .metadata-note { margin-block: 0.25rem; }
-  .path-cover { inline-size: 3.5rem; }
-  .path-step:has(.path-cover) { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-1) var(--space-2); align-items: start; }
+  .path-cover { inline-size: 4rem; }
+  :global(:root[data-reading-focus]) .path-cover-link { display: none; }
   @media (max-width: 36rem) {
+    .path { padding: var(--space-2); }
     .paths-index { grid-template-columns: minmax(0, 1fr); }
-    .path-step:has(.path-cover) { grid-template-columns: minmax(0, 1fr); }
+    .path-step { grid-template-columns: minmax(0, 1fr); }
+    .path-cover { inline-size: 5rem; }
   }
 </style>

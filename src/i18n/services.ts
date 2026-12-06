@@ -3,7 +3,7 @@ import type { Locale } from './ui';
 export type Service = 'feedback' | 'ask-a-librarian';
 
 const en = {
-  feedback: 'Feedback & suggestions', 'ask-a-librarian': 'Ask a librarian', report: 'Report a problem',
+  feedback: 'Feedback or reports', 'ask-a-librarian': 'Ask a librarian', report: 'Report a problem',
   feedbackIntro: 'Suggest a resource or tell us what needs fixing.',
   askIntro: 'Ask for help finding resources, doing research, or using the library.',
   category: 'What is this about?', choose: 'Choose a topic', optional: 'Optional',
@@ -12,7 +12,7 @@ const en = {
   finding: 'Finding books and resources', research: 'Research assistance', citations: 'Citations and referencing',
   using: 'Using the library', other: 'Other questions', resource: 'Resource', resourceTitle: 'Book or resource title',
   resourcePage: 'Affected page or link', reference: 'Source for the correction', suggestedLink: 'Link to the resource',
-  message: 'Your feedback', question: 'Your question', suggestDetails: 'Why would this resource be useful?',
+  message: 'Your message', question: 'Your question', suggestDetails: 'Why would this resource be useful?',
   incorrectDetails: 'What is incorrect, and what should it say?', brokenDetails: 'Which link failed, and what happened when you opened it?',
   improvementDetails: 'What would you change, and why?', email: 'Email for replies',
   privacy: 'Do not include student names, IDs, records, or passwords.', privacyLink: 'How we handle submissions',
@@ -25,7 +25,7 @@ const en = {
   invalidUrl: 'Enter a full link starting with https:// or http://.', invalid: 'Check this field.',
 };
 const ar: typeof en = {
-  feedback: 'الملاحظات والاقتراحات', 'ask-a-librarian': 'اسأل أمين المكتبة', report: 'الإبلاغ عن مشكلة',
+  feedback: 'ملاحظات أو بلاغات', 'ask-a-librarian': 'اسأل أمين المكتبة', report: 'الإبلاغ عن مشكلة',
   feedbackIntro: 'اقترح مصدرًا أو أخبرنا بما يحتاج إلى تصحيح.',
   askIntro: 'اطلب المساعدة في العثور على المصادر أو إجراء بحث أو استخدام المكتبة.',
   category: 'ما موضوع رسالتك؟', choose: 'اختر موضوعًا', optional: 'اختياري',
@@ -34,7 +34,7 @@ const ar: typeof en = {
   finding: 'العثور على كتب ومصادر', research: 'المساعدة في البحث', citations: 'الاقتباس وتوثيق المراجع',
   using: 'استخدام المكتبة', other: 'أسئلة أخرى', resource: 'المصدر', resourceTitle: 'عنوان الكتاب أو المصدر',
   resourcePage: 'الصفحة أو الرابط المعني', reference: 'مرجع التصحيح', suggestedLink: 'رابط المصدر',
-  message: 'ملاحظاتك', question: 'سؤالك', suggestDetails: 'كيف يمكن أن يفيد هذا المصدر القرّاء؟',
+  message: 'رسالتك', question: 'سؤالك', suggestDetails: 'كيف يمكن أن يفيد هذا المصدر القرّاء؟',
   incorrectDetails: 'ما المعلومة الخاطئة؟ وما التصحيح المقترح؟', brokenDetails: 'ما الرابط الذي لم يعمل؟ وماذا حدث عند فتحه؟',
   improvementDetails: 'ما الذي تقترح تغييره؟ ولماذا؟', email: 'البريد الإلكتروني للرد',
   privacy: 'لا تذكر أسماء الطلاب أو أرقامهم أو سجلاتهم أو كلمات المرور.', privacyLink: 'كيف نتعامل مع الرسائل',

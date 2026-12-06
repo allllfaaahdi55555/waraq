@@ -6399,5 +6399,5171 @@
     "rights": "Dedicated to the public domain in the United States via Standard Ebooks (CC0 1.0).",
     "rightsUrl": "https://standardebooks.org/about",
     "verifiedOn": "2026-12-03"
+  },
+  {
+    "id": "gutenberg-67098",
+    "title": "Winnie-the-Pooh",
+    "creator": "A. A. Milne",
+    "subjects": [
+      "Literature"
+    ],
+    "grades": {
+      "min": 5,
+      "max": 6
+    },
+    "description": "Christopher Robin and his friends have small adventures in the Hundred Acre Wood. The short chapters offer examples of dialogue, comic timing, and wordplay.",
+    "format": "Illustrated eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "2022-01-03"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "67098"
+    },
+    "source": "https://www.gutenberg.org/ebooks/67098",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/67098.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/67098.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/67098"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-289",
+    "title": "The Wind in the Willows",
+    "creator": "Kenneth Grahame",
+    "subjects": [
+      "Literature"
+    ],
+    "grades": {
+      "min": 5,
+      "max": 8
+    },
+    "description": "Mole and Rat explore life by the river, while Toad’s enthusiasm for motorcars leads to trouble. Compare the quiet nature writing with the fast-moving adventure scenes.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "1995-07-01"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "289"
+    },
+    "source": "https://www.gutenberg.org/ebooks/289",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/289.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/289.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/289"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-45",
+    "title": "Anne of Green Gables",
+    "creator": "L. M. Montgomery",
+    "subjects": [
+      "Literature"
+    ],
+    "grades": {
+      "min": 6,
+      "max": 9
+    },
+    "description": "Anne Shirley comes to live at Green Gables on Prince Edward Island. Her friendships, mistakes, and imagination shape this story about belonging.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "2008-06-27"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "45"
+    },
+    "source": "https://www.gutenberg.org/ebooks/45",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/45.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/45.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/45"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-1448",
+    "title": "Heidi",
+    "creator": "Johanna Spyri",
+    "subjects": [
+      "Literature"
+    ],
+    "grades": {
+      "min": 5,
+      "max": 7
+    },
+    "description": "Heidi moves between her grandfather’s home in the Swiss Alps and a household in Frankfurt. The two settings bring out the novel’s ideas about home, friendship, and care.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "1998-09-01"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "1448"
+    },
+    "source": "https://www.gutenberg.org/ebooks/1448",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/1448.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/1448.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/1448"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition. Translated by Marion Edwards."
+  },
+  {
+    "id": "gutenberg-146",
+    "title": "A Little Princess: Being the whole story of Sara Crewe now told for the first time",
+    "creator": "Frances Hodgson Burnett",
+    "subjects": [
+      "Literature"
+    ],
+    "grades": {
+      "min": 6,
+      "max": 8
+    },
+    "description": "Sara Crewe loses her comfortable place at a London boarding school. Her storytelling and friendships help her endure the change.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "1994-07-01"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "146"
+    },
+    "source": "https://www.gutenberg.org/ebooks/146",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/146.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/146.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/146"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-1450",
+    "title": "Pollyanna",
+    "creator": "Eleanor H. Porter",
+    "subjects": [
+      "Literature"
+    ],
+    "grades": {
+      "min": 5,
+      "max": 7
+    },
+    "description": "After moving in with her aunt, Pollyanna tries to find something good in difficult situations. Consider where her outlook helps and where it falls short.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "1998-09-01"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "1450"
+    },
+    "source": "https://www.gutenberg.org/ebooks/1450",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/1450.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/1450.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/1450"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-1874",
+    "title": "The Railway Children",
+    "creator": "E. Nesbit",
+    "subjects": [
+      "Literature"
+    ],
+    "grades": {
+      "min": 5,
+      "max": 8
+    },
+    "description": "Three siblings move to the countryside after their father disappears. A nearby railway becomes the centre of their adventures and gives them a way to help others.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "1999-08-01"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "1874"
+    },
+    "source": "https://www.gutenberg.org/ebooks/1874",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/1874.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/1874.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/1874"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-778",
+    "title": "Five Children and It",
+    "creator": "E. Nesbit",
+    "subjects": [
+      "Literature"
+    ],
+    "grades": {
+      "min": 5,
+      "max": 8
+    },
+    "description": "Five children meet a creature whose wishes last until sunset. Each wish gives readers a chance to predict what could go wrong.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "1997-01-01"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "778"
+    },
+    "source": "https://www.gutenberg.org/ebooks/778",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/778.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/778.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/778"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-708",
+    "title": "The Princess and the Goblin",
+    "creator": "George MacDonald",
+    "subjects": [
+      "Literature"
+    ],
+    "grades": {
+      "min": 5,
+      "max": 8
+    },
+    "description": "Princess Irene and a miner’s son discover a danger beneath a mountain. The novel uses suspense and contrasting viewpoints to build a fairy-tale adventure.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "1996-11-01"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "708"
+    },
+    "source": "https://www.gutenberg.org/ebooks/708",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/708.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/708.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/708"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-136",
+    "title": "A Child's Garden of Verses",
+    "creator": "Robert Louis Stevenson",
+    "subjects": [
+      "Literature"
+    ],
+    "grades": {
+      "min": 5,
+      "max": 7
+    },
+    "description": "Short poems about games, shadows, journeys, and bedtime use rhythm and rhyme to capture a child’s point of view.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "1994-06-01"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "136"
+    },
+    "source": "https://www.gutenberg.org/ebooks/136",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/136.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/136.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/136"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-13646",
+    "title": "A Book of Nonsense",
+    "creator": "Edward Lear",
+    "subjects": [
+      "Literature",
+      "Arts"
+    ],
+    "grades": {
+      "min": 5,
+      "max": 7
+    },
+    "description": "Edward Lear’s illustrated limericks pair a tight verse pattern with unlikely characters. Use them to study rhyme and experiment with writing a limerick.",
+    "format": "Illustrated eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "2004-10-08"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "13646"
+    },
+    "source": "https://www.gutenberg.org/ebooks/13646",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/13646.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/13646.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/13646"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-11339",
+    "title": "Aesop's Fables; a new translation",
+    "creator": "Aesop",
+    "subjects": [
+      "Literature"
+    ],
+    "grades": {
+      "min": 5,
+      "max": 7
+    },
+    "description": "Animal characters and brief conflicts carry the lessons in this collection of fables. Compare the stated morals with what the stories themselves suggest.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "2004-02-01"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "11339"
+    },
+    "source": "https://www.gutenberg.org/ebooks/11339",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/11339.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/11339.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/11339"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition. Translated by V. S. Vernon Jones."
+  },
+  {
+    "id": "gutenberg-503",
+    "title": "The Blue Fairy Book",
+    "creator": null,
+    "subjects": [
+      "Literature"
+    ],
+    "grades": {
+      "min": 5,
+      "max": 8
+    },
+    "description": "This collection brings together fairy tales from several traditions. Compare how the tales use repeated tasks, magical helpers, and reversals.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "2005-10-21"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "503"
+    },
+    "source": "https://www.gutenberg.org/ebooks/503",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/503.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/503.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/503"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition. Edited by Andrew Lang."
+  },
+  {
+    "id": "gutenberg-4018",
+    "title": "Japanese Fairy Tales",
+    "creator": "Yei Theodora Ozaki",
+    "subjects": [
+      "Literature"
+    ],
+    "grades": {
+      "min": 5,
+      "max": 8
+    },
+    "description": "Yei Theodora Ozaki retells Japanese folk stories in English. The tales offer points of comparison with other traditions, from animal helpers to tests of courage.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "2003-05-01"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "4018"
+    },
+    "source": "https://www.gutenberg.org/ebooks/4018",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/4018.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/4018.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/4018"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-38488",
+    "title": "Folk-Tales of Bengal",
+    "creator": "Lal Behari Day",
+    "subjects": [
+      "Literature"
+    ],
+    "grades": {
+      "min": 6,
+      "max": 9
+    },
+    "description": "Lal Behari Day records Bengali folktales in English, including stories of magical objects and difficult promises. Compare the storytelling patterns across several tales.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "2012-01-03"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "38488"
+    },
+    "source": "https://www.gutenberg.org/ebooks/38488",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/38488.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/38488.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/38488"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-8299",
+    "title": "Filipino Popular Tales",
+    "creator": null,
+    "subjects": [
+      "Literature",
+      "History"
+    ],
+    "grades": {
+      "min": 7,
+      "max": 10
+    },
+    "description": "Dean S. Fansler’s collection preserves English versions of folktales gathered in the Philippines. The editorial comparisons and the stories can be read separately.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "2005-06-01"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "8299"
+    },
+    "source": "https://www.gutenberg.org/ebooks/8299",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/8299.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/8299.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/8299"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition. Edited by Dean Spruill Fansler."
+  },
+  {
+    "id": "gutenberg-66443",
+    "title": "Wonder Tales from Tibet",
+    "creator": "Eleanore Myers Jewett",
+    "subjects": [
+      "Literature"
+    ],
+    "grades": {
+      "min": 6,
+      "max": 9
+    },
+    "description": "This historical English collection retells Tibetan wonder tales. Read it alongside another folktale collection to compare story openings, journeys, and endings.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "2021-10-01"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "66443"
+    },
+    "source": "https://www.gutenberg.org/ebooks/66443",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/66443.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/66443.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/66443"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-44622",
+    "title": "In the Days of Giants: A Book of Norse Tales",
+    "creator": "Abbie Farwell Brown",
+    "subjects": [
+      "Literature"
+    ],
+    "grades": {
+      "min": 6,
+      "max": 9
+    },
+    "description": "Stories about Odin, Thor, and other figures introduce the Norse mythic world. Read the retellings for their recurring conflicts between gods and giants.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "2014-01-08"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "44622"
+    },
+    "source": "https://www.gutenberg.org/ebooks/44622",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/44622.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/44622.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/44622"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-5186",
+    "title": "Kalevala: the Epic Poem of Finland — Complete",
+    "creator": null,
+    "subjects": [
+      "Literature",
+      "History"
+    ],
+    "grades": {
+      "min": 9,
+      "max": 12
+    },
+    "description": "This English translation of the Finnish epic follows singers, smiths, and rivals through a world shaped by song and magic. Read an episode to study repetition in epic verse.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "2004-02-01"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "5186"
+    },
+    "source": "https://www.gutenberg.org/ebooks/5186",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/5186.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/5186.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/5186"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition. Translated by John Martin Crawford. Compiled by Elias Lönnrot."
+  },
+  {
+    "id": "gutenberg-271",
+    "title": "Black Beauty: $b The autobiography of a horse",
+    "creator": "Anna Sewell",
+    "subjects": [
+      "Literature"
+    ],
+    "grades": {
+      "min": 6,
+      "max": 9
+    },
+    "description": "A horse narrates the story of his life with different owners. The novel asks readers to think about how everyday choices affect animals in their care.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "2006-01-16"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "271"
+    },
+    "source": "https://www.gutenberg.org/ebooks/271",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/271.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/271.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/271"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-215",
+    "title": "The call of the wild",
+    "creator": "Jack London",
+    "subjects": [
+      "Literature"
+    ],
+    "grades": {
+      "min": 8,
+      "max": 11
+    },
+    "description": "Buck is taken from California to work as a sled dog during the Klondike gold rush. The novel explores adaptation and survival and includes violence against animals.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "2008-07-02"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "215"
+    },
+    "source": "https://www.gutenberg.org/ebooks/215",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/215.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/215.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/215"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-964",
+    "title": "The Merry Adventures of Robin Hood",
+    "creator": "Howard Pyle",
+    "subjects": [
+      "Literature"
+    ],
+    "grades": {
+      "min": 6,
+      "max": 9
+    },
+    "description": "Robin Hood and his companions challenge powerful figures in a series of linked adventures. Compare how different episodes frame fairness, loyalty, and the law.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "2006-02-05"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "964"
+    },
+    "source": "https://www.gutenberg.org/ebooks/964",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/964.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/964.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/964"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-1837",
+    "title": "The Prince and the Pauper",
+    "creator": "Mark Twain",
+    "subjects": [
+      "Literature",
+      "History"
+    ],
+    "grades": {
+      "min": 7,
+      "max": 10
+    },
+    "description": "A Tudor prince and a poor boy trade places. Their experiences let readers compare how class and status shape the treatment each receives.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "2004-07-05"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "1837"
+    },
+    "source": "https://www.gutenberg.org/ebooks/1837",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/1837.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/1837.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/1837"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-12",
+    "title": "Through the Looking-Glass",
+    "creator": "Lewis Carroll",
+    "subjects": [
+      "Literature"
+    ],
+    "grades": {
+      "min": 6,
+      "max": 9
+    },
+    "description": "Alice enters a world laid out like a chessboard. Its invented words and reversed rules make it a useful companion to Alice’s Adventures in Wonderland.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "2008-06-25"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "12"
+    },
+    "source": "https://www.gutenberg.org/ebooks/12",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/12.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/12.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/12"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-46",
+    "title": "A Christmas Carol in Prose; Being a Ghost Story of Christmas",
+    "creator": "Charles Dickens",
+    "subjects": [
+      "Literature"
+    ],
+    "grades": {
+      "min": 7,
+      "max": 10
+    },
+    "description": "Three visitors lead Ebenezer Scrooge through scenes from his past, present, and future. The story connects personal choices with poverty and responsibility.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "2004-08-11"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "46"
+    },
+    "source": "https://www.gutenberg.org/ebooks/46",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/46.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/46.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/46"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-7256",
+    "title": "The Gift of the Magi",
+    "creator": "O. Henry",
+    "subjects": [
+      "Literature"
+    ],
+    "grades": {
+      "min": 7,
+      "max": 10
+    },
+    "description": "A couple with little money tries to find Christmas gifts for each other. This short story offers a compact example of irony and a surprise ending.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "2005-01-01"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "7256"
+    },
+    "source": "https://www.gutenberg.org/ebooks/7256",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/7256.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/7256.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/7256"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-60976",
+    "title": "Rip Van Winkle",
+    "creator": "Washington Irving",
+    "subjects": [
+      "Literature",
+      "History"
+    ],
+    "grades": {
+      "min": 7,
+      "max": 10
+    },
+    "description": "Rip Van Winkle returns after a long sleep to a community changed by the American Revolution. Compare the village before and after his absence.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "2019-12-20"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "60976"
+    },
+    "source": "https://www.gutenberg.org/ebooks/60976",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/60976.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/60976.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/60976"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-844",
+    "title": "The Importance of Being Earnest: A Trivial Comedy for Serious People",
+    "creator": "Oscar Wilde",
+    "subjects": [
+      "Literature",
+      "Arts"
+    ],
+    "grades": {
+      "min": 9,
+      "max": 12
+    },
+    "description": "Two men invent identities to escape social obligations. Wilde’s comedy uses mistaken names and witty dialogue to make fun of polite society.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "1997-03-01"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "844"
+    },
+    "source": "https://www.gutenberg.org/ebooks/844",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/844.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/844.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/844"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-1113",
+    "title": "A Midsummer Night's Dream",
+    "creator": "William Shakespeare",
+    "subjects": [
+      "Literature",
+      "Arts"
+    ],
+    "grades": {
+      "min": 8,
+      "max": 11
+    },
+    "description": "A group of young Athenians, a company of actors, and rival fairies collide in a forest. Read scenes aloud to explore the timing of the comedy.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "1997-11-01"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "1113"
+    },
+    "source": "https://www.gutenberg.org/ebooks/1113",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/1113.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/1113.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/1113"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-1135",
+    "title": "The Tempest",
+    "creator": "William Shakespeare",
+    "subjects": [
+      "Literature",
+      "Arts"
+    ],
+    "grades": {
+      "min": 9,
+      "max": 12
+    },
+    "description": "A storm brings Prospero’s former enemies to his island. The play offers contrasting perspectives on power, freedom, and forgiveness.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "1997-12-01"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "1135"
+    },
+    "source": "https://www.gutenberg.org/ebooks/1135",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/1135.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/1135.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/1135"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-1118",
+    "title": "Much Ado about Nothing",
+    "creator": "William Shakespeare",
+    "subjects": [
+      "Literature",
+      "Arts"
+    ],
+    "grades": {
+      "min": 8,
+      "max": 11
+    },
+    "description": "Friends scheme to bring Beatrice and Benedick together while a separate deception threatens another couple. Compare the effects of the two plots.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "1997-11-01"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "1118"
+    },
+    "source": "https://www.gutenberg.org/ebooks/1118",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/1118.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/1118.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/1118"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-1120",
+    "title": "Julius Caesar",
+    "creator": "William Shakespeare",
+    "subjects": [
+      "Literature",
+      "Citizenship"
+    ],
+    "grades": {
+      "min": 9,
+      "max": 12
+    },
+    "description": "Shakespeare dramatizes Caesar’s assassination and its aftermath. Compare Brutus’s and Antony’s speeches to see how speakers frame the same event differently.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "1997-11-01"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "1120"
+    },
+    "source": "https://www.gutenberg.org/ebooks/1120",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/1120.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/1120.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/1120"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-1112",
+    "title": "Romeo and Juliet",
+    "creator": "William Shakespeare",
+    "subjects": [
+      "Literature",
+      "Arts"
+    ],
+    "grades": {
+      "min": 9,
+      "max": 12
+    },
+    "description": "Two young people try to build a life together amid a family feud. The play includes violence and suicide; read it with that content in mind.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "1997-11-01"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "1112"
+    },
+    "source": "https://www.gutenberg.org/ebooks/1112",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/1112.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/1112.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/1112"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-573",
+    "title": "Tales from Shakespeare",
+    "creator": "Charles Lamb",
+    "contributors": [
+      "Mary Lamb"
+    ],
+    "subjects": [
+      "Literature",
+      "Arts"
+    ],
+    "grades": {
+      "min": 6,
+      "max": 9
+    },
+    "description": "Charles and Mary Lamb retell Shakespeare plays in prose. Use a retelling to get oriented before comparing a scene with the play itself.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "1996-06-01"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "573"
+    },
+    "source": "https://www.gutenberg.org/ebooks/573",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/573.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/573.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/573"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-550",
+    "title": "Silas Marner",
+    "creator": "George Eliot",
+    "subjects": [
+      "Literature"
+    ],
+    "grades": {
+      "min": 9,
+      "max": 12
+    },
+    "description": "An isolated weaver rebuilds his life after losing his savings and taking in a child. The novel contrasts isolation, wealth, and belonging.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "1996-06-01"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "550"
+    },
+    "source": "https://www.gutenberg.org/ebooks/550",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/550.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/550.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/550"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-394",
+    "title": "Cranford",
+    "creator": "Elizabeth Cleghorn Gaskell",
+    "subjects": [
+      "Literature",
+      "History"
+    ],
+    "grades": {
+      "min": 9,
+      "max": 12
+    },
+    "description": "A narrator recalls everyday life in a small English town. The episodes make it possible to study how humour and observation reveal social customs.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "1996-01-01"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "394"
+    },
+    "source": "https://www.gutenberg.org/ebooks/394",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/394.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/394.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/394"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-121",
+    "title": "Northanger Abbey",
+    "creator": "Jane Austen",
+    "subjects": [
+      "Literature"
+    ],
+    "grades": {
+      "min": 9,
+      "max": 12
+    },
+    "description": "Catherine Morland takes her love of Gothic novels with her on a visit to Northanger Abbey. The story asks where imagination helps a reader and where it misleads one.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "1994-04-01"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "121"
+    },
+    "source": "https://www.gutenberg.org/ebooks/121",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/121.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/121.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/121"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-155",
+    "title": "The Moonstone",
+    "creator": "Wilkie Collins",
+    "subjects": [
+      "Literature"
+    ],
+    "grades": {
+      "min": 9,
+      "max": 12
+    },
+    "description": "The theft of a diamond is told by a succession of witnesses. Compare what each narrator knows, overlooks, or chooses not to tell.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "2006-01-12"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "155"
+    },
+    "source": "https://www.gutenberg.org/ebooks/155",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/155.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/155.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/155"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-36",
+    "title": "The war of the worlds",
+    "creator": "H. G. Wells",
+    "subjects": [
+      "Literature",
+      "Science"
+    ],
+    "grades": {
+      "min": 8,
+      "max": 11
+    },
+    "description": "A Martian invasion turns familiar English landscapes into places of flight and uncertainty. This early science-fiction novel includes mass violence and loss.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "2004-10-01"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "36"
+    },
+    "source": "https://www.gutenberg.org/ebooks/36",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/36.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/36.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/36"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-60",
+    "title": "The Scarlet Pimpernel",
+    "creator": "Emmuska Orczy",
+    "subjects": [
+      "Literature",
+      "History"
+    ],
+    "grades": {
+      "min": 8,
+      "max": 11
+    },
+    "description": "A secretive rescuer helps people escape Revolutionary France. The adventure is fiction and can be read alongside historical accounts of the period.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "2006-03-08"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "60"
+    },
+    "source": "https://www.gutenberg.org/ebooks/60",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/60.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/60.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/60"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-7164",
+    "title": "Gitanjali",
+    "creator": "Rabindranath Tagore",
+    "subjects": [
+      "Literature"
+    ],
+    "grades": {
+      "min": 9,
+      "max": 12
+    },
+    "description": "Rabindranath Tagore’s English verse renderings explore devotion, work, and everyday life. Compare a short piece with another poem on the same theme.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "2004-12-01"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "7164"
+    },
+    "source": "https://www.gutenberg.org/ebooks/7164",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/7164.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/7164.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/7164"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-246",
+    "title": "The Rubaiyat of Omar Khayyam",
+    "creator": "Omar Khayyam",
+    "subjects": [
+      "Literature"
+    ],
+    "grades": {
+      "min": 9,
+      "max": 12
+    },
+    "description": "Edward FitzGerald’s English rendering presents short verse stanzas attributed to Omar Khayyam. Read it as a historical adaptation, not a literal guide to the Persian text.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "1995-04-01"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "246"
+    },
+    "source": "https://www.gutenberg.org/ebooks/246",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/246.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/246.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/246"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition. Translated by Edward FitzGerald."
+  },
+  {
+    "id": "gutenberg-1727",
+    "title": "The Odyssey: Rendered into English prose for the use of those who cannot read the original",
+    "creator": "Homer",
+    "subjects": [
+      "Literature",
+      "History"
+    ],
+    "grades": {
+      "min": 9,
+      "max": 12
+    },
+    "description": "In this English prose translation, Odysseus tries to get home after the Trojan War. Compare how different episodes use hospitality, disguise, or recognition.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "1999-04-01"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "1727"
+    },
+    "source": "https://www.gutenberg.org/ebooks/1727",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/1727.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/1727.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/1727"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition. Translated by Samuel Butler."
+  },
+  {
+    "id": "gutenberg-981",
+    "title": "Beowulf",
+    "creator": null,
+    "subjects": [
+      "Literature",
+      "History"
+    ],
+    "grades": {
+      "min": 9,
+      "max": 12
+    },
+    "description": "An English verse translation of the Old English poem follows Beowulf through his encounters with monsters. Read a passage for alliteration, heroic reputation, and storytelling.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "1997-07-01"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "981"
+    },
+    "source": "https://www.gutenberg.org/ebooks/981",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/981.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/981.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/981"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition. Translated by Francis Barton Gummere."
+  },
+  {
+    "id": "gutenberg-2397",
+    "title": "The Story of My Life: With her letters (1887-1901) and a supplementary account of her education, including passages from the reports and letters of her teacher, Anne Mansfield Sullivan, by John Albert Macy",
+    "creator": "Helen Keller",
+    "subjects": [
+      "Literature",
+      "History"
+    ],
+    "grades": {
+      "min": 7,
+      "max": 11
+    },
+    "description": "Helen Keller recalls learning to communicate and becoming a student. The volume also includes letters and supplementary material, distinct from the autobiography itself.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "2000-11-01"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "2397"
+    },
+    "source": "https://www.gutenberg.org/ebooks/2397",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/2397.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/2397.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/2397"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-944",
+    "title": "The Voyage of the Beagle",
+    "creator": "Charles Darwin",
+    "subjects": [
+      "Science",
+      "Geography",
+      "History"
+    ],
+    "grades": {
+      "min": 9,
+      "max": 12
+    },
+    "description": "Darwin records observations of landscapes, fossils, and animals during the Beagle voyage. Read it as a historical account that includes colonial-era language and assumptions.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "1997-06-01"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "944"
+    },
+    "source": "https://www.gutenberg.org/ebooks/944",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/944.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/944.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/944"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-27378",
+    "title": "The Story of the Heavens",
+    "creator": "Robert S. Ball",
+    "subjects": [
+      "Science",
+      "History"
+    ],
+    "grades": {
+      "min": 8,
+      "max": 12
+    },
+    "description": "Robert Stawell Ball surveys stars, planets, and historical observing methods. Compare the illustrations and explanations with a modern astronomy text.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "2008-12-01"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "27378"
+    },
+    "source": "https://www.gutenberg.org/ebooks/27378",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/27378.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/27378.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/27378"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-14474",
+    "title": "The Chemical History of a Candle",
+    "creator": "Michael Faraday",
+    "subjects": [
+      "Science",
+      "History"
+    ],
+    "grades": {
+      "min": 8,
+      "max": 12
+    },
+    "description": "Michael Faraday uses a candle to explain combustion and related observations. Read it as a historical science lecture, not as instructions for unsupervised experiments.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "2004-12-26"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "14474"
+    },
+    "source": "https://www.gutenberg.org/ebooks/14474",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/14474.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/14474.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/14474"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition. Edited by William Crookes."
+  },
+  {
+    "id": "gutenberg-43320",
+    "title": "The Wonder Book of Volcanoes and Earthquakes",
+    "creator": "Edwin J. Houston",
+    "subjects": [
+      "Science",
+      "Geography"
+    ],
+    "grades": {
+      "min": 7,
+      "max": 10
+    },
+    "description": "This historical introduction explains volcanoes and earthquakes using examples known to its author. Compare the explanations with modern plate tectonics.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "2013-07-27"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "43320"
+    },
+    "source": "https://www.gutenberg.org/ebooks/43320",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/43320.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/43320.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/43320"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-43946",
+    "title": "The Sea-beach at Ebb-tide: A Guide to the Study of the Seaweeds and the Lower Animal Life Found Between Tide-marks",
+    "creator": "Augusta Foote Arnold",
+    "subjects": [
+      "Science",
+      "Geography"
+    ],
+    "grades": {
+      "min": 8,
+      "max": 12
+    },
+    "description": "An illustrated historical field guide introduces organisms found along the North American shore. Species names and classifications may differ from modern guides.",
+    "format": "Illustrated eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "2013-10-13"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "43946"
+    },
+    "source": "https://www.gutenberg.org/ebooks/43946",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/43946.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/43946.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/43946"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-12762",
+    "title": "The Story of a Piece of Coal: What It Is, Whence It Comes, and Whither It Goes",
+    "creator": "Edward A. Martin",
+    "subjects": [
+      "Science",
+      "Geography",
+      "History"
+    ],
+    "grades": {
+      "min": 8,
+      "max": 12
+    },
+    "description": "The book traces coal from its geological formation to mining and manufacture. Pair it with current resources on energy, emissions, and working conditions.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "2004-06-28"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "12762"
+    },
+    "source": "https://www.gutenberg.org/ebooks/12762",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/12762.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/12762.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/12762"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-4710",
+    "title": "The Story of Electricity",
+    "creator": "John Munro",
+    "subjects": [
+      "Science",
+      "History"
+    ],
+    "grades": {
+      "min": 8,
+      "max": 12
+    },
+    "description": "This historical account follows the study of electricity into early applications such as telegraphy. Use modern sources for present-day electrical theory and safety guidance.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "2003-12-01"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "4710"
+    },
+    "source": "https://www.gutenberg.org/ebooks/4710",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/4710.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/4710.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/4710"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-18790",
+    "title": "The Insect Folk",
+    "creator": "Margaret Warner Morley",
+    "subjects": [
+      "Science"
+    ],
+    "grades": {
+      "min": 5,
+      "max": 8
+    },
+    "description": "Short lessons introduce insects through their appearance, habitats, and behaviour. Use a modern reference to check older species names or classifications.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "2006-07-08"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "18790"
+    },
+    "source": "https://www.gutenberg.org/ebooks/18790",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/18790.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/18790.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/18790"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-30000",
+    "title": "The Bird Book: Illustrating in natural colors more than seven hundred North American birds; also several hundred photographs of their nests and eggs.",
+    "creator": "Chester A. Reed",
+    "subjects": [
+      "Science",
+      "Arts"
+    ],
+    "grades": {
+      "min": 6,
+      "max": 10
+    },
+    "description": "Colour plates and descriptions present North American birds, their nests, and eggs. Read it as a historical reference rather than a current field guide.",
+    "format": "Illustrated eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "2009-09-15"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "30000"
+    },
+    "source": "https://www.gutenberg.org/ebooks/30000",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/30000.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/30000.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/30000"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-4511",
+    "title": "The Life of the Bee",
+    "creator": "Maurice Maeterlinck",
+    "subjects": [
+      "Science",
+      "Literature"
+    ],
+    "grades": {
+      "min": 8,
+      "max": 12
+    },
+    "description": "Maurice Maeterlinck combines observations of honeybees with reflections on life in a colony. Compare the literary account with modern biology.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "2003-10-01"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "4511"
+    },
+    "source": "https://www.gutenberg.org/ebooks/4511",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/4511.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/4511.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/4511"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition. Translated by Alfred Sutro."
+  },
+  {
+    "id": "gutenberg-1887",
+    "title": "The Life of the Spider",
+    "creator": "Jean-Henri Fabre",
+    "subjects": [
+      "Science"
+    ],
+    "grades": {
+      "min": 7,
+      "max": 11
+    },
+    "description": "Jean-Henri Fabre records observations of spiders and their webs and hunting habits. The work is a historical example of close observation rather than a current species guide.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "1999-09-01"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "1887"
+    },
+    "source": "https://www.gutenberg.org/ebooks/1887",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/1887.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/1887.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/1887"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition. Translated by Alexander Teixeira de Mattos."
+  },
+  {
+    "id": "gutenberg-2355",
+    "title": "The Formation of Vegetable Mould Through the Action of Worms: With Observations on Their Habits",
+    "creator": "Charles Darwin",
+    "subjects": [
+      "Science",
+      "History"
+    ],
+    "grades": {
+      "min": 8,
+      "max": 12
+    },
+    "description": "Darwin describes observations and experiments on how earthworms move soil and bury objects. Read a chapter to trace the connection between evidence and explanation.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "2000-10-01"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "2355"
+    },
+    "source": "https://www.gutenberg.org/ebooks/2355",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/2355.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/2355.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/2355"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-6019",
+    "title": "The Earth as Modified by Human Action",
+    "creator": "George P. Marsh",
+    "subjects": [
+      "Science",
+      "Geography",
+      "History"
+    ],
+    "grades": {
+      "min": 10,
+      "max": 12
+    },
+    "description": "George Perkins Marsh examines how human activity changes forests, waterways, and land. Use the book as a historical source on environmental thinking.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "2004-07-01"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "6019"
+    },
+    "source": "https://www.gutenberg.org/ebooks/6019",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/6019.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/6019.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/6019"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-54623",
+    "title": "The Common Objects of the Country",
+    "creator": "J. G. Wood",
+    "subjects": [
+      "Science"
+    ],
+    "grades": {
+      "min": 6,
+      "max": 9
+    },
+    "description": "A historical guide invites readers to notice common plants and animals. Compare how it describes an organism with the terminology in a modern field guide.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "2017-04-28"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "54623"
+    },
+    "source": "https://www.gutenberg.org/ebooks/54623",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/54623.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/54623.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/54623"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-64577",
+    "title": "The New Astronomy",
+    "creator": "S. P. Langley",
+    "subjects": [
+      "Science",
+      "History"
+    ],
+    "grades": {
+      "min": 9,
+      "max": 12
+    },
+    "description": "Samuel Pierpont Langley describes how instruments and measurements changed astronomy. Read it as an account of nineteenth-century research, not a current astronomy reference.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "2021-02-16"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "64577"
+    },
+    "source": "https://www.gutenberg.org/ebooks/64577",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/64577.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/64577.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/64577"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-20417",
+    "title": "The Outline of Science, Vol. 1 (of 4): A Plain Story Simply Told",
+    "creator": "J. Arthur Thomson",
+    "subjects": [
+      "Science",
+      "History"
+    ],
+    "grades": {
+      "min": 8,
+      "max": 12
+    },
+    "description": "The first volume of this illustrated science survey introduces several fields as understood in the early twentieth century. Use current sources to update its explanations.",
+    "format": "Illustrated eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "2007-01-22"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "20417"
+    },
+    "source": "https://www.gutenberg.org/ebooks/20417",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/20417.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/20417.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/20417"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-47059",
+    "title": "Meteorology: The Science of the Atmosphere",
+    "creator": "Charles Fitzhugh Talman",
+    "subjects": [
+      "Science",
+      "Geography"
+    ],
+    "grades": {
+      "min": 8,
+      "max": 12
+    },
+    "description": "A historical survey explains the atmosphere, winds, clouds, and weather observation. Compare its instruments and forecasts with present-day practice.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "2014-10-05"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "47059"
+    },
+    "source": "https://www.gutenberg.org/ebooks/47059",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/47059.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/47059.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/47059"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-3003",
+    "title": "Wild Flowers: An Aid to Knowledge of Our Wild Flowers and Their Insect Visitors",
+    "creator": "Neltje Blanchan",
+    "subjects": [
+      "Science",
+      "Arts"
+    ],
+    "grades": {
+      "min": 7,
+      "max": 11
+    },
+    "description": "This illustrated guide describes North American wildflowers and their relationships with insects. Check names and ranges against a contemporary botanical reference.",
+    "format": "Illustrated eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "2002-01-01"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "3003"
+    },
+    "source": "https://www.gutenberg.org/ebooks/3003",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/3003.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/3003.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/3003"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-30155",
+    "title": "Relativity: The Special and General Theory",
+    "creator": "Albert Einstein",
+    "subjects": [
+      "Science",
+      "Mathematics"
+    ],
+    "grades": {
+      "min": 11,
+      "max": 12
+    },
+    "description": "Einstein explains the ideas behind special and general relativity for non-specialists. The book is suitable for advanced enrichment, not a substitute for introductory physics.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "2009-10-01"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "30155"
+    },
+    "source": "https://www.gutenberg.org/ebooks/30155",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/30155.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/30155.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/30155"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition. Translated by Robert W. Lawson."
+  },
+  {
+    "id": "gutenberg-56311",
+    "title": "The Book of the Ocean",
+    "creator": "Ernest Ingersoll",
+    "subjects": [
+      "Geography",
+      "Science",
+      "History"
+    ],
+    "grades": {
+      "min": 8,
+      "max": 12
+    },
+    "description": "A historical survey discusses oceans, coastal life, and seafaring. Use it to compare past writing about the sea with modern oceanography and navigation.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "2018-01-05"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "56311"
+    },
+    "source": "https://www.gutenberg.org/ebooks/56311",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/56311.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/56311.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/56311"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-26839",
+    "title": "Mathematical Recreations and Essays",
+    "creator": "W. W. Rouse Ball",
+    "subjects": [
+      "Mathematics"
+    ],
+    "grades": {
+      "min": 9,
+      "max": 12
+    },
+    "description": "W. W. Rouse Ball collects mathematical recreations including puzzles and games. Choose a problem and compare its historical solution with your own approach.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "2008-10-08"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "26839"
+    },
+    "source": "https://www.gutenberg.org/ebooks/26839",
+    "access": {
+      "kind": "external-resource",
+      "provider": "Project Gutenberg",
+      "label": "Project Gutenberg eBook record",
+      "note": "Project Gutenberg lists a publisher-hosted PDF rather than an HTML edition.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg PDF",
+          "url": "https://www.gutenberg.org/files/26839/26839-pdf.pdf",
+          "format": "PDF"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/26839"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-16713",
+    "title": "Amusements in Mathematics",
+    "creator": "Henry Ernest Dudeney",
+    "subjects": [
+      "Mathematics"
+    ],
+    "grades": {
+      "min": 7,
+      "max": 12
+    },
+    "description": "Henry Dudeney presents number, arrangement, and geometric puzzles with solutions. The range lets readers choose problems of different difficulty.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "2005-09-17"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "16713"
+    },
+    "source": "https://www.gutenberg.org/ebooks/16713",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/16713.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/16713.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/16713"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-4763",
+    "title": "The Game of Logic",
+    "creator": "Lewis Carroll",
+    "subjects": [
+      "Mathematics"
+    ],
+    "grades": {
+      "min": 7,
+      "max": 10
+    },
+    "description": "Lewis Carroll introduces logical classification using diagrams and counters. Compare the claims a diagram supports with the claims it rules out.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "2003-12-01"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "4763"
+    },
+    "source": "https://www.gutenberg.org/ebooks/4763",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/4763.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/4763.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/4763"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-28696",
+    "title": "Symbolic Logic",
+    "creator": "Lewis Carroll",
+    "subjects": [
+      "Mathematics"
+    ],
+    "grades": {
+      "min": 10,
+      "max": 12
+    },
+    "description": "Carroll’s more extended logic text presents symbolic methods and exercises. It offers enrichment for students who want to move beyond the introductory Game of Logic.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "2009-05-05"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "28696"
+    },
+    "source": "https://www.gutenberg.org/ebooks/28696",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/28696.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/28696.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/28696"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-13309",
+    "title": "A First Book in Algebra",
+    "creator": "Wallace C. Boyden",
+    "subjects": [
+      "Mathematics"
+    ],
+    "grades": {
+      "min": 7,
+      "max": 10
+    },
+    "description": "A historical algebra textbook gives worked problems and practice with equations. Compare its methods and notation with a current school text.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "2004-08-27"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "13309"
+    },
+    "source": "https://www.gutenberg.org/ebooks/13309",
+    "access": {
+      "kind": "external-resource",
+      "provider": "Project Gutenberg",
+      "label": "Project Gutenberg eBook record",
+      "note": "Project Gutenberg lists a publisher-hosted PDF rather than an HTML edition.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg PDF",
+          "url": "https://www.gutenberg.org/files/13309/13309-pdf.pdf",
+          "format": "PDF"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/13309"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-13702",
+    "title": "Non-Euclidean Geometry",
+    "creator": "Henry Parker Manning",
+    "subjects": [
+      "Mathematics"
+    ],
+    "grades": {
+      "min": 11,
+      "max": 12
+    },
+    "description": "Henry Parker Manning introduces geometries that change Euclid’s parallel postulate. The book is advanced enrichment for readers comfortable with geometric proof.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "2004-10-10"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "13702"
+    },
+    "source": "https://www.gutenberg.org/ebooks/13702",
+    "access": {
+      "kind": "external-resource",
+      "provider": "Project Gutenberg",
+      "label": "Project Gutenberg eBook record",
+      "note": "Project Gutenberg lists a publisher-hosted PDF rather than an HTML edition.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg PDF",
+          "url": "https://www.gutenberg.org/files/13702/13702-pdf.pdf",
+          "format": "PDF"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/13702"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-33283",
+    "title": "Calculus Made Easy: Being a very-simplest introduction to those beautiful methods which are generally called by the terrifying names of the Differential Calculus and the Integral Calculus",
+    "creator": "Silvanus P. Thompson",
+    "subjects": [
+      "Mathematics"
+    ],
+    "grades": {
+      "min": 11,
+      "max": 12
+    },
+    "description": "Silvanus P. Thompson develops differentiation and integration through examples. Read it as a historical companion to a current calculus course.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "2010-07-28"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "33283"
+    },
+    "source": "https://www.gutenberg.org/ebooks/33283",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/33283.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/33283.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/33283"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-40624",
+    "title": "A Scrap-Book of Elementary Mathematics: Notes, Recreations, Essays",
+    "creator": "William Frank White",
+    "subjects": [
+      "Mathematics"
+    ],
+    "grades": {
+      "min": 8,
+      "max": 12
+    },
+    "description": "A collection of problems, recreations, and short notes presents elementary mathematics from several angles. Sections can be read independently.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "2012-08-30"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "40624"
+    },
+    "source": "https://www.gutenberg.org/ebooks/40624",
+    "access": {
+      "kind": "external-resource",
+      "provider": "Project Gutenberg",
+      "label": "Project Gutenberg eBook record",
+      "note": "Project Gutenberg lists a publisher-hosted PDF rather than an HTML edition.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg PDF",
+          "url": "https://www.gutenberg.org/files/40624/40624-pdf.pdf",
+          "format": "PDF"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/40624"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-34901",
+    "title": "On Liberty",
+    "creator": "John Stuart Mill",
+    "subjects": [
+      "Citizenship",
+      "History"
+    ],
+    "grades": {
+      "min": 10,
+      "max": 12
+    },
+    "description": "John Stuart Mill examines when society may limit individual freedom. Read a passage alongside another view of free expression or the limits of authority.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "2011-01-10"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "34901"
+    },
+    "source": "https://www.gutenberg.org/ebooks/34901",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/34901.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/34901.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/34901"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-3420",
+    "title": "A Vindication of the Rights of Woman: With Strictures on Political and Moral Subjects",
+    "creator": "Mary Wollstonecraft",
+    "subjects": [
+      "Citizenship",
+      "History"
+    ],
+    "grades": {
+      "min": 10,
+      "max": 12
+    },
+    "description": "Mary Wollstonecraft argues for women’s education and challenges assumptions about gender. Read it as a historical argument rather than a statement of current law.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "2002-09-01"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "3420"
+    },
+    "source": "https://www.gutenberg.org/ebooks/3420",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/3420.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/3420.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/3420"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-147",
+    "title": "Common Sense",
+    "creator": "Thomas Paine",
+    "subjects": [
+      "Citizenship",
+      "History"
+    ],
+    "grades": {
+      "min": 9,
+      "max": 12
+    },
+    "description": "Thomas Paine argues for American independence. Study how the pamphlet addresses its audience and distinguishes an argument for change from a neutral account of events.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "1994-07-01"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "147"
+    },
+    "source": "https://www.gutenberg.org/ebooks/147",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/147.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/147.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/147"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-4",
+    "title": "Lincoln's Gettysburg Address: Given November 19, 1863 on the battlefield near Gettysburg, Pennsylvania, USA",
+    "creator": "Abraham Lincoln",
+    "subjects": [
+      "Citizenship",
+      "History"
+    ],
+    "grades": {
+      "min": 7,
+      "max": 11
+    },
+    "description": "Abraham Lincoln’s short address links the Civil War dead to an argument about equality and self-government. Its brevity makes it useful for studying speech structure.",
+    "format": "Primary-source document",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "1973-11-01"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "4"
+    },
+    "source": "https://www.gutenberg.org/ebooks/4",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/4.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/4.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/4"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-815",
+    "title": "Democracy in America — Volume 1",
+    "creator": "Alexis de Tocqueville",
+    "subjects": [
+      "Citizenship",
+      "History"
+    ],
+    "grades": {
+      "min": 10,
+      "max": 12
+    },
+    "description": "The first volume of Tocqueville’s study considers institutions and political life in the United States. Compare his account with other perspectives from the period.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "2006-01-21"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "815"
+    },
+    "source": "https://www.gutenberg.org/ebooks/815",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/815.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/815.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/815"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition. Translated by Henry Reeve."
+  },
+  {
+    "id": "gutenberg-148",
+    "title": "The Autobiography of Benjamin Franklin",
+    "creator": "Benjamin Franklin",
+    "subjects": [
+      "History",
+      "Literature"
+    ],
+    "grades": {
+      "min": 8,
+      "max": 12
+    },
+    "description": "Benjamin Franklin recalls his training, printing work, and civic projects. Compare how autobiography presents a life with how a historian might write about it.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "1994-07-01"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "148"
+    },
+    "source": "https://www.gutenberg.org/ebooks/148",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/148.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/148.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/148"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition. Edited by Charles William Eliot."
+  },
+  {
+    "id": "gutenberg-23031",
+    "title": "Wonderful Adventures of Mrs. Seacole in Many Lands",
+    "creator": "Mary Seacole",
+    "subjects": [
+      "History",
+      "Literature"
+    ],
+    "grades": {
+      "min": 8,
+      "max": 12
+    },
+    "description": "Mary Seacole recounts her travels and her work during the Crimean War. The memoir offers a firsthand account with the language and perspectives of its period.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "2007-10-14"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "23031"
+    },
+    "source": "https://www.gutenberg.org/ebooks/23031",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/23031.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/23031.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/23031"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition. Edited by W. J. S.."
+  },
+  {
+    "id": "gutenberg-755",
+    "title": "A Lady's Life in the Rocky Mountains",
+    "creator": "Isabella L. Bird",
+    "subjects": [
+      "Geography",
+      "History"
+    ],
+    "grades": {
+      "min": 8,
+      "max": 12
+    },
+    "description": "Isabella Bird describes a journey through the Rocky Mountains in letters. Compare her observations about landscape and travel with the assumptions of a nineteenth-century visitor.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "1996-12-01"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "755"
+    },
+    "source": "https://www.gutenberg.org/ebooks/755",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/755.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/755.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/755"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-10636",
+    "title": "The Travels of Marco Polo — Volume 1",
+    "creator": "Marco Polo",
+    "contributors": [
+      "Rusticiano da Pisa"
+    ],
+    "subjects": [
+      "Geography",
+      "History"
+    ],
+    "grades": {
+      "min": 9,
+      "max": 12
+    },
+    "description": "The first volume of the English edition presents accounts of Marco Polo’s travels with editorial commentary. Treat the narrative as a historical source, not a modern description of the places.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "2004-01-01"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "10636"
+    },
+    "source": "https://www.gutenberg.org/ebooks/10636",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/10636.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/10636.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/10636"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition. Translated by Henry Yule. Edited by Henri Cordier."
+  },
+  {
+    "id": "gutenberg-2707",
+    "title": "The History of Herodotus — Volume 1",
+    "creator": "Herodotus",
+    "subjects": [
+      "History",
+      "Geography"
+    ],
+    "grades": {
+      "min": 9,
+      "max": 12
+    },
+    "description": "The first volume of Herodotus in English includes accounts of several ancient societies. Consider where the author distinguishes what he observed from what others told him.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "2001-07-01"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "2707"
+    },
+    "source": "https://www.gutenberg.org/ebooks/2707",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/2707.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/2707.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/2707"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition. Translated by G. C. Macaulay."
+  },
+  {
+    "id": "gutenberg-7142",
+    "title": "The History of the Peloponnesian War",
+    "creator": "Thucydides",
+    "subjects": [
+      "History",
+      "Citizenship"
+    ],
+    "grades": {
+      "min": 10,
+      "max": 12
+    },
+    "description": "Thucydides recounts the war between Athens and Sparta. Speeches and accounts of conflict offer material for comparing political arguments with military events.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "2004-12-01"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "7142"
+    },
+    "source": "https://www.gutenberg.org/ebooks/7142",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/7142.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/7142.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/7142"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition. Translated by Richard Crawley."
+  },
+  {
+    "id": "gutenberg-66070",
+    "title": "The Story of Greece: Told to Boys and Girls",
+    "creator": "Mary Macgregor",
+    "subjects": [
+      "History"
+    ],
+    "grades": {
+      "min": 6,
+      "max": 9
+    },
+    "description": "This early history for young readers narrates episodes from ancient Greece. Its emphasis and selection reflect the period in which it was written.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "2021-08-15"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "66070"
+    },
+    "source": "https://www.gutenberg.org/ebooks/66070",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/66070.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/66070.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/66070"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-66147",
+    "title": "The Story of Rome, From the Earliest Times to the Death of Augustus, Told to Boys and Girls",
+    "creator": "Mary Macgregor",
+    "subjects": [
+      "History"
+    ],
+    "grades": {
+      "min": 7,
+      "max": 10
+    },
+    "description": "A historical introduction follows Rome from its legendary beginnings to the early empire. Compare its founding stories with a current account of the evidence.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "2021-08-26"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "66147"
+    },
+    "source": "https://www.gutenberg.org/ebooks/66147",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/66147.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/66147.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/66147"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-18910",
+    "title": "Diary of a nursing sister on the Western Front, 1914-1915",
+    "creator": null,
+    "subjects": [
+      "History",
+      "Literature"
+    ],
+    "grades": {
+      "min": 9,
+      "max": 12
+    },
+    "description": "An anonymous nursing sister records her experiences on the Western Front. The diary gives a firsthand view of wartime care and includes accounts of injury and loss.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "2006-07-26"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "18910"
+    },
+    "source": "https://www.gutenberg.org/ebooks/18910",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/18910.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/18910.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/18910"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-70565",
+    "title": "A thousand miles up the Nile",
+    "creator": "Amelia B. Edwards",
+    "subjects": [
+      "History",
+      "Geography"
+    ],
+    "grades": {
+      "min": 9,
+      "max": 12
+    },
+    "description": "Amelia B. Edwards writes about a Nile journey and Egyptian archaeological sites. Read it alongside current Egyptian scholarship to compare viewpoints and terminology.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "2023-04-16"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "70565"
+    },
+    "source": "https://www.gutenberg.org/ebooks/70565",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/70565.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/70565.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/70565"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-15399",
+    "title": "The Interesting Narrative of the Life of Olaudah Equiano, Or Gustavus Vassa, The African: Written By Himself",
+    "creator": "Olaudah Equiano",
+    "subjects": [
+      "History",
+      "Citizenship",
+      "Literature"
+    ],
+    "grades": {
+      "min": 9,
+      "max": 12
+    },
+    "description": "Olaudah Equiano recounts enslavement, Atlantic voyages, and the purchase of his freedom. This primary source includes accounts of violence and exploitation.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "2005-03-17"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "15399"
+    },
+    "source": "https://www.gutenberg.org/ebooks/15399",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/15399.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/15399.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/15399"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-4200",
+    "title": "The Diary of Samuel Pepys — Complete",
+    "creator": "Samuel Pepys",
+    "subjects": [
+      "History",
+      "Literature"
+    ],
+    "grades": {
+      "min": 9,
+      "max": 12
+    },
+    "description": "Samuel Pepys records public events and ordinary life in Restoration London. Selected entries can support study of the Great Fire or the limits of a diarist’s viewpoint.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "2004-10-31"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "4200"
+    },
+    "source": "https://www.gutenberg.org/ebooks/4200",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/4200.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/4200.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/4200"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition. Translated by Mynors Bright. Edited by Richard Griffin Braybrooke; Henry B. Wheatley."
+  },
+  {
+    "id": "gutenberg-11030",
+    "title": "Incidents in the Life of a Slave Girl, Written by Herself",
+    "creator": "Harriet A. Jacobs",
+    "subjects": [
+      "History",
+      "Citizenship",
+      "Literature"
+    ],
+    "grades": {
+      "min": 10,
+      "max": 12
+    },
+    "description": "Harriet Jacobs describes her life under slavery and her efforts to protect her family and gain freedom. The memoir includes accounts of sexual coercion and abuse.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "2004-02-01"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "11030"
+    },
+    "source": "https://www.gutenberg.org/ebooks/11030",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/11030.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/11030.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/11030"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition. Edited by Lydia Maria Child."
+  },
+  {
+    "id": "gutenberg-14264",
+    "title": "The Practice and Science of Drawing",
+    "creator": "Harold Speed",
+    "subjects": [
+      "Arts"
+    ],
+    "grades": {
+      "min": 8,
+      "max": 12
+    },
+    "description": "Harold Speed discusses line, mass, and composition with visual examples. Compare his treatment of the same subject using line and tone.",
+    "format": "Illustrated eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "2004-12-06"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "14264"
+    },
+    "source": "https://www.gutenberg.org/ebooks/14264",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/14264.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/14264.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/14264"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-19499",
+    "title": "Music Notation and Terminology",
+    "creator": "Karl Wilson Gehrkens",
+    "subjects": [
+      "Arts"
+    ],
+    "grades": {
+      "min": 7,
+      "max": 12
+    },
+    "description": "A historical reference explains music notation and vocabulary. Consult an individual entry while reading a score, and check older terminology against current references.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "2006-10-08"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "19499"
+    },
+    "source": "https://www.gutenberg.org/ebooks/19499",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/19499.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/19499.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/19499"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-30325",
+    "title": "The Elements of Drawing, in Three Letters to Beginners",
+    "creator": "John Ruskin",
+    "subjects": [
+      "Arts"
+    ],
+    "grades": {
+      "min": 8,
+      "max": 12
+    },
+    "description": "John Ruskin presents drawing exercises in three letters. The book illustrates a historical approach to observation, line, and colour.",
+    "format": "Illustrated eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "2009-10-24"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "30325"
+    },
+    "source": "https://www.gutenberg.org/ebooks/30325",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/30325.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/30325.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/30325"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-5000",
+    "title": "The Notebooks of Leonardo Da Vinci — Complete",
+    "creator": "Leonardo da Vinci",
+    "subjects": [
+      "Arts",
+      "Science",
+      "History"
+    ],
+    "grades": {
+      "min": 9,
+      "max": 12
+    },
+    "description": "This English edition gathers Leonardo da Vinci’s notes on art, observation, and mechanics. Browse selected passages as historical primary sources rather than modern technical guidance.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "2004-01-01"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "5000"
+    },
+    "source": "https://www.gutenberg.org/ebooks/5000",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/5000.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/5000.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/5000"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition. Translated by Jean Paul Richter."
+  },
+  {
+    "id": "gutenberg-769",
+    "title": "The Book of Tea",
+    "creator": "Kakuzo Okakura",
+    "subjects": [
+      "Arts",
+      "History"
+    ],
+    "grades": {
+      "min": 9,
+      "max": 12
+    },
+    "description": "Okakura Kakuzō discusses tea, design, and aesthetics for an English-reading audience. Read the essay for its argument about how everyday arrangements can express artistic ideas.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "1997-01-01"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "769"
+    },
+    "source": "https://www.gutenberg.org/ebooks/769",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/769.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/769.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/769"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-22288",
+    "title": "Chinese Painters: A Critical Study",
+    "creator": "Raphaël Petrucci",
+    "subjects": [
+      "Arts",
+      "History"
+    ],
+    "grades": {
+      "min": 10,
+      "max": 12
+    },
+    "description": "Raphaël Petrucci presents a historical survey of Chinese painting. Read it alongside current museum or scholarly accounts to compare terminology and interpretation.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "2007-08-09"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "22288"
+    },
+    "source": "https://www.gutenberg.org/ebooks/22288",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/22288.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/22288.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/22288"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition. Translated by Frances Seaver."
+  },
+  {
+    "id": "gutenberg-13029",
+    "title": "The Art of the Moving Picture",
+    "creator": "Vachel Lindsay",
+    "subjects": [
+      "Arts",
+      "History"
+    ],
+    "grades": {
+      "min": 9,
+      "max": 12
+    },
+    "description": "Vachel Lindsay considers what moving images can express as a distinct art form. Compare his categories and examples from early cinema with contemporary films.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "2004-07-26"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "13029"
+    },
+    "source": "https://www.gutenberg.org/ebooks/13029",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/13029.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/13029.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/13029"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-32320",
+    "title": "The Art of Illustration",
+    "creator": "Henry Blackburn",
+    "subjects": [
+      "Arts",
+      "History"
+    ],
+    "grades": {
+      "min": 8,
+      "max": 12
+    },
+    "description": "Henry Blackburn surveys illustration and its reproduction for print. The historical examples show how publishing processes influenced what readers saw on the page.",
+    "format": "Illustrated eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "2010-05-10"
+    },
+    "edition": "2nd ed.",
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "32320"
+    },
+    "source": "https://www.gutenberg.org/ebooks/32320",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/32320.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/32320.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/32320"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
+  },
+  {
+    "id": "gutenberg-60816",
+    "title": "The Elements of Perspective: arranged for the use of schools and intended to be read in connection with the first three books of Euclid",
+    "creator": "John Ruskin",
+    "subjects": [
+      "Arts",
+      "Mathematics"
+    ],
+    "grades": {
+      "min": 8,
+      "max": 12
+    },
+    "description": "John Ruskin explains geometric perspective for drawing. Read selected exercises alongside a modern introduction to vanishing points and spatial construction.",
+    "format": "eBook",
+    "publication": {
+      "publisher": "Project Gutenberg",
+      "released": "2019-11-30"
+    },
+    "edition": null,
+    "language": {
+      "name": "English",
+      "code": "eng"
+    },
+    "identifiers": {
+      "gutenberg": "60816"
+    },
+    "source": "https://www.gutenberg.org/ebooks/60816",
+    "access": {
+      "kind": "read-online",
+      "provider": "Project Gutenberg",
+      "label": "Read at Project Gutenberg",
+      "readingUrl": "https://www.gutenberg.org/ebooks/60816.html.images",
+      "note": "The browser edition is hosted by Project Gutenberg. The source record lists other formats.",
+      "downloads": [
+        {
+          "label": "Project Gutenberg EPUB",
+          "url": "https://www.gutenberg.org/ebooks/60816.epub3.images",
+          "format": "EPUB"
+        }
+      ]
+    },
+    "rights": "Public domain in the United States, according to Project Gutenberg. Copyright may differ elsewhere; check local law and the Project Gutenberg license before reuse.",
+    "rightsUrl": "https://www.gutenberg.org/policy/license.html",
+    "verifiedOn": "2026-12-06",
+    "metadataSources": [
+      {
+        "label": "Project Gutenberg eBook record",
+        "url": "https://www.gutenberg.org/ebooks/60816"
+      }
+    ],
+    "verificationNote": "Bibliographic details and file formats come from Project Gutenberg’s RDF catalogue. The release date is for the digital edition."
   }
 ]

@@ -53,7 +53,7 @@ const en: Record<InfoPageName, InfoCopy> = {
         'Check AI-assisted material against original sources before publishing or sharing it. Cite the evidence, record significant AI assistance in the verification notes, and leave unverified facts blank. People decide what to publish and which grades to suggest. For example, check whether a resource is a single handout or a full course before describing it.',
       ] },
       { id: 'report', title: 'Contact & support', paragraphs: [
-        'Use Feedback &amp; suggestions to propose a resource or report a problem. Use Ask a librarian for help with research, citations, or using the library. If the forms are unavailable, ask your teacher or school librarian.',
+        'Use Feedback or reports to suggest a resource or report a problem. Use Ask a librarian for help with research, citations, or using the library. If the forms are unavailable, ask your teacher or school librarian.',
       ] },
     ],
   },
@@ -106,7 +106,7 @@ const ar: Record<InfoPageName, InfoCopy> = {
         'راجع المواد التي ساعد الذكاء الاصطناعي في إعدادها بالرجوع إلى المصادر الأصلية قبل نشرها أو مشاركتها. اذكر المراجع، ووضّح أي دور مهم للأداة في ملاحظات التحقّق، واترك البيانات غير المؤكدة فارغة. يقرّر المسؤولون عن المكتبة ما يُنشر والصفوف التي يُقترح لها كل مصدر. فعند وصف مصدر تعليمي، مثلًا، تأكّد مما إذا كان ورقة نشاط أم مقررًا كاملًا.',
       ] },
       { id: 'report', title: 'التواصل والدعم', paragraphs: [
-        'استخدم نموذج «الملاحظات والاقتراحات» لاقتراح مصدر أو الإبلاغ عن مشكلة، ونموذج «اسأل أمين المكتبة» للمساعدة في البحث أو توثيق المراجع أو استخدام المكتبة. إذا لم تتوفر النماذج، اسأل معلّمك أو أمين مكتبة مدرستك.',
+        'استخدم نموذج «ملاحظات أو بلاغات» لاقتراح مصدر أو الإبلاغ عن مشكلة، ونموذج «اسأل أمين المكتبة» للمساعدة في البحث أو توثيق المراجع أو استخدام المكتبة. إذا لم تتوفر النماذج، اسأل معلّمك أو أمين مكتبة مدرستك.',
       ] },
     ],
   },

@@ -1,10 +1,8 @@
 ---
-import { KeyRound, ShieldCheck } from '@lucide/astro';
 import Layout from '../layouts/Layout.astro';
 import ServicePlate from '../components/ServicePlate.astro';
 import { staffAuthCopy } from '../i18n/staff-auth';
 import { localeBase, localeFromPath } from '../i18n/ui';
-import { DEMO_STAFF_EMAIL, DEMO_STAFF_PASSCODE } from '../lib/staff-auth';
 
 const locale = localeFromPath(Astro.url.pathname);
 const base = localeBase(locale);
@@ -26,25 +24,6 @@ const t = staffAuthCopy(locale);
             <button type="button" class="button" data-auth-signout>{t.signOut}</button>
           </div>
         </div>
-
-        <section class="staff-demo-card" aria-labelledby="demo-account-title">
-          <h2 id="demo-account-title"><ShieldCheck aria-hidden="true" />{t.demoBannerTitle}</h2>
-          <p>{t.demoBannerNote}</p>
-          <dl class="staff-demo-credentials">
-            <div><dt>{t.email}</dt><dd dir="ltr"><code>{DEMO_STAFF_EMAIL}</code></dd></div>
-            <div><dt>{t.passcode}</dt><dd dir="ltr"><code>{DEMO_STAFF_PASSCODE}</code></dd></div>
-          </dl>
-          <button
-            type="button"
-            class="button"
-            data-fill-demo
-            data-demo-email={DEMO_STAFF_EMAIL}
-            data-demo-passcode={DEMO_STAFF_PASSCODE}
-          >
-            <KeyRound aria-hidden="true" />
-            <span>{t.fillDemo}</span>
-          </button>
-        </section>
 
         <form class="staff-auth-form" data-signin-form novalidate>
           <div>
@@ -77,18 +56,10 @@ const t = staffAuthCopy(locale);
     const form = host.querySelector<HTMLFormElement>('[data-signin-form]')!;
     const emailInput = host.querySelector<HTMLInputElement>('#staff-email')!;
     const passInput = host.querySelector<HTMLInputElement>('#staff-passcode')!;
-    const fillBtn = host.querySelector<HTMLButtonElement>('[data-fill-demo]')!;
     const status = host.querySelector<HTMLElement>('[data-signin-status]')!;
     const already = host.querySelector<HTMLElement>('[data-auth-already]')!;
     const alreadyText = host.querySelector<HTMLElement>('[data-auth-already-text]')!;
     const signOutBtn = host.querySelector<HTMLButtonElement>('[data-auth-signout]')!;
-
-    fillBtn.addEventListener('click', () => {
-      emailInput.value = fillBtn.dataset.demoEmail!;
-      passInput.value = fillBtn.dataset.demoPasscode!;
-      status.textContent = '';
-      form.querySelector<HTMLButtonElement>('button[type="submit"]')?.focus();
-    });
 
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
@@ -125,32 +96,6 @@ const t = staffAuthCopy(locale);
     align-items: start;
   }
   .staff-auth-panel { display: grid; gap: var(--space-3); }
-  .staff-auth-panel .editorial-kicker { margin-block-end: var(--space-1); }
-  .staff-demo-card {
-    padding: var(--space-2);
-    border: 1px solid var(--line);
-    border-inline-start: 3px solid var(--brass);
-    background: var(--surface-paper);
-    display: grid;
-    gap: var(--space-1);
-  }
-  .staff-demo-card h2 {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-size: 1.15rem;
-  }
-  .staff-demo-card h2 svg { inline-size: 1.1rem; block-size: 1.1rem; color: var(--brass); }
-  .staff-demo-card p { color: var(--ink-muted); font-size: 0.9rem; }
-  .staff-demo-credentials {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-1) var(--space-2);
-    margin: 0.25rem 0;
-  }
-  .staff-demo-credentials dt { font-size: 0.78rem; color: var(--ink-muted); }
-  .staff-demo-credentials dd { margin: 0; font-size: 0.9rem; }
-  .staff-demo-card .button { inline-size: fit-content; gap: var(--space-1); min-block-size: 2.6rem; }
   .staff-auth-form {
     padding: var(--space-3);
     border: 1px solid var(--line);
@@ -169,8 +114,5 @@ const t = staffAuthCopy(locale);
   @media (max-width: 56rem) {
     .staff-auth-grid { grid-template-columns: minmax(0, 1fr); }
     .staff-auth-plate { aspect-ratio: 16 / 9; }
-  }
-  @media (max-width: 36rem) {
-    .staff-demo-credentials { grid-template-columns: minmax(0, 1fr); }
   }
 </style>

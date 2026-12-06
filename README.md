@@ -1,17 +1,64 @@
-# Waraq
+# Waraq · ورق
 
-Waraq is a digital library for students in grades 5–12, teachers, and anyone looking for learning materials. The site is available in English and Arabic. Catalogue records describe resources in their original languages, and switching the interface language does not translate the materials.
+Waraq is a digital school library for students in grades 5–12, teachers, and other readers. Its English and Arabic interfaces share one catalogue, so readers can change the interface language without losing their place or changing the language of the materials.
 
-Readers can search the catalogue or browse by subject and grade. Each record explains how to access the resource and what is known about its source and reuse rights. Most materials open on the provider’s website. Some public-domain books can be read directly in Waraq, and NASA’s *Earth As Art* is available as a PDF. Learning paths bring related materials together in a suggested order, and the courses and tools pages point readers to other places to study and practise.
+[Open Waraq](https://allllfaaahdi55555.github.io/waraq/) · [Browse the catalogue](https://allllfaaahdi55555.github.io/waraq/catalogue/) · [تصفّح الفهرس](https://allllfaaahdi55555.github.io/waraq/ar/catalogue/)
 
-Readers can save resources and organise them into bookshelves without creating an account. These saves stay in the current browser unless readers choose to share or export them. The full catalogue is also available as JSON and CSV. These exports contain catalogue records, not copies of the materials.
+## A look at the catalogue
 
-## Running the site locally
+![Find a resource: the English catalogue shows an Earth search, subject and grade filters, and matching resources.](docs/screenshots/catalogue-en.webp)
 
-Waraq is built with Astro, TypeScript, and CSS. Use Node.js 24 and npm. Run `npm ci` to install dependencies, then `npm run dev` to start the local site. To generate the static files in `dist/`, run `npm run build`.
+The catalogue brings together books, articles, and interactive resources. Readers can narrow a search by subject, grade, or how a resource can be accessed. Each record explains where the material comes from, how to open it, and what is known about its reuse rights.
 
-## Publishing to GitHub Pages
+<details>
+<summary>See the Arabic catalogue</summary>
 
-The [deployment workflow](.github/workflows/deploy.yml) builds and publishes the site when changes are pushed to `main`. In the repository’s **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions**. Do not use **Deploy from a branch**: the root of `main` contains Astro source, not the generated site.
+![Browse in Arabic: the same Earth search appears in the right-to-left catalogue.](docs/screenshots/catalogue-ar.webp)
 
-The workflow defaults to `https://allllfaaahdi55555.github.io/waraq/`. For a different address, set the `SITE_URL` and `BASE_PATH` repository variables. The feedback and librarian forms require the optional `PUBLIC_FEEDBACK_FORM_ENDPOINT` and `PUBLIC_LIBRARIAN_FORM_ENDPOINT` variables before they can receive messages.
+</details>
+
+## Around the library
+
+### Find something to study
+
+![Explore a topic: the Learning Paths page shows suggested sequences of catalogue resources.](docs/screenshots/learning-paths.webp)
+
+The homepage highlights resources and library announcements. [Learning Paths](https://allllfaaahdi55555.github.io/waraq/learning-paths/) put related catalogue items in a suggested order, giving readers a place to start on an unfamiliar topic. The [Courses](https://allllfaaahdi55555.github.io/waraq/courses/) and [Useful Tools](https://allllfaaahdi55555.github.io/waraq/tools/) pages point to lessons and software outside the library.
+
+### Read and save resources
+
+![Read in Waraq: Alice’s Adventures in Wonderland is open in the Reading Room.](docs/screenshots/reading-room.webp)
+
+Most materials open on the provider’s website. Waraq also has an in-browser Reading Room for selected public-domain books and a PDF copy of NASA’s *Earth As Art*. Reading settings include text-to-speech and a reading ruler. In [My Library](https://allllfaaahdi55555.github.io/waraq/my-library/), readers can save resources, organise them into bookshelves, and share a snapshot of a shelf without an account. Saved items stay in the current browser.
+
+### Work with the collection
+
+The catalogue is available as [JSON](https://allllfaaahdi55555.github.io/waraq/exports/catalogue.json) and [CSV](https://allllfaaahdi55555.github.io/waraq/exports/catalogue.csv). Both exports contain records, not copies of the materials. The staff workspace lets users draft catalogue changes, manage announcements and homepage selections, and back up their work. Staff changes stay in the current browser and are not published to the shared site.
+
+## Run Waraq locally
+
+Waraq is built with Astro, TypeScript, and CSS. With Node.js 24 installed, run:
+
+```sh
+npm ci
+npm run dev
+```
+
+`npm run build` generates the static site in `dist/`.
+
+## Publish to GitHub Pages
+
+The [deployment workflow](.github/workflows/deploy.yml) builds the site when changes are pushed to `main`. In **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions** so Pages uses the generated files rather than the Astro source.
+
+For a different site address, set the `SITE_URL` and `BASE_PATH` repository variables. The feedback and librarian forms can receive messages only after the corresponding `PUBLIC_FEEDBACK_FORM_ENDPOINT` and `PUBLIC_LIBRARIAN_FORM_ENDPOINT` variables are set.
+
+## Staff demo account
+
+Open [Staff sign-in](https://allllfaaahdi55555.github.io/waraq/staff/sign-in/) (or `/staff/sign-in/` on the local site) and enter the following:
+
+| Field | Value |
+| --- | --- |
+| Email | `librarian@waraq.org` |
+| Passcode | `waraq-staff` |
+
+The demo profile appears as **Jihad Al-Fahdi**. This is a browser-only demo, not a secure staff login. Do not use it for private records.

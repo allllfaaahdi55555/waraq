@@ -9,10 +9,7 @@ export interface HeroCoverItem {
 }
 
 export function isDarkTheme(): boolean {
-  const explicit = document.documentElement.getAttribute('data-theme');
-  if (explicit === 'dark') return true;
-  if (explicit === 'light') return false;
-  return window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false;
+  return document.documentElement.dataset.theme === 'dark';
 }
 
 export function isReducedMotion(): boolean {
@@ -29,12 +26,7 @@ export function watchEnvironment(onChange: () => void): () => void {
     attributes: true,
     attributeFilter: ['data-theme', 'data-a11y-motion', 'data-a11y-contrast'],
   });
-  const media = window.matchMedia?.('(prefers-color-scheme: dark)');
-  media?.addEventListener?.('change', onChange);
-  return () => {
-    observer.disconnect();
-    media?.removeEventListener?.('change', onChange);
-  };
+  return () => observer.disconnect();
 }
 
 const TONE_PALETTE = {

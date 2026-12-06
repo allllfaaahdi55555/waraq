@@ -7,3 +7,11 @@ _backups/
 !.env.example
 .DS_Store
 *.log
+
+/AGENTS.md
+/CLAUDE.md
+/README.md
+/docs/preservation.md
+/scratchpad/
+/showcase/
+/waraq-svg-3-versions.zip

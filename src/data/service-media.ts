@@ -20,6 +20,8 @@ export type ServiceMediaItem = {
   sourceUrl: string;
 };
 
+// library-reading-area-*.webp: Leo Okuyama, Unsplash License.
+// https://unsplash.com/photos/books-on-shelves-in-a-modern-library-reading-area-kmVR1xWdSxs
 const base = import.meta.env.BASE_URL;
 
 export const serviceMedia: Record<ServiceMediaKey, ServiceMediaItem> = {

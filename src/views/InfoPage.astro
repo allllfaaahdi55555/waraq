@@ -10,6 +10,9 @@ const { page } = Astro.props;
 const locale = localeFromPath(Astro.url.pathname);
 const t = useTranslations(locale);
 const copy = infoCopy(page, locale);
+// Unsplash License: Daria Nepriakhina (book stack) and Patrick Tomasso (open books).
+// https://unsplash.com/photos/pile-of-assorted-title-books-xY55bL5MZAM
+// https://unsplash.com/photos/open-book-lot-Oaqk7qqNh_c
 const aboutPhotos: Partial<Record<string, string>> = {
   'mission-title': 'about-book-stack.webp',
   'scope-title': 'about-open-books.webp',
